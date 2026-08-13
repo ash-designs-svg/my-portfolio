@@ -1,0 +1,226 @@
+import React, { useEffect, useState } from 'react';
+
+export default function Hero({ data }) {
+  const personalInfo = data?.personalInfo || {};
+  const roles = personalInfo.roles || [];
+  const [animated, setAnimated] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAnimated(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <section
+      className="hero"
+      id="home"
+      style={{
+        position: 'relative',
+        background: '#14151c',
+        color: '#f6f2ec',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        paddingTop: '120px',
+        paddingBottom: '60px',
+        overflow: 'hidden',
+      }}
+    >
+      <div className="wrap" style={{ width: '100%', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '60px', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+        {/* Left Copy Column */}
+        <div className="hero-copy">
+          {/* Status Tag */}
+          <div
+            className="hero-tag"
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '13.5px',
+              color: '#ff5a3c',
+              fontWeight: '600',
+              display: 'flex',
+              gap: '10px',
+              alignItems: 'center',
+              marginBottom: '28px',
+              opacity: animated ? 1 : 0,
+              transform: animated ? 'translateY(0)' : 'translateY(14px)',
+              transition: 'all .9s var(--ease)',
+            }}
+          >
+            <span style={{ fontSize: '9px', color: '#ff5a3c' }}>●</span>
+            {personalInfo.status || 'available for ux & front-end work'}
+          </div>
+
+          {/* Main Name Headline */}
+          <h1
+            style={{
+              fontFamily: "'Fraunces', serif",
+              fontSize: 'clamp(48px, 6.5vw, 94px)',
+              lineHeight: 0.98,
+              fontWeight: 500,
+              color: '#ffffff',
+              opacity: animated ? 1 : 0,
+              transform: animated ? 'translateY(0)' : 'translateY(24px)',
+              transition: 'all .9s var(--ease)',
+            }}
+          >
+            Ashdeep Kaur<br />
+            <em
+              style={{
+                fontStyle: 'italic',
+                fontWeight: 500,
+                background: 'linear-gradient(100deg, #ff5a3c, #8b5cf6)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
+              Sehmbi
+            </em>
+          </h1>
+
+          {/* Roles */}
+          {roles.length > 0 && (
+            <div
+              className="hero-roles"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '10px',
+                marginTop: '28px',
+                opacity: animated ? 1 : 0,
+                transform: animated ? 'translateY(0)' : 'translateY(20px)',
+                transition: 'all .9s var(--ease)',
+              }}
+            >
+              {roles.map((role, idx) => (
+                <span
+                  key={idx}
+                  style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '13px',
+                    fontWeight: '500',
+                    border: '1px solid rgba(246, 242, 236, 0.25)',
+                    padding: '8px 16px',
+                    borderRadius: '100px',
+                    color: '#f6f2ec',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                  }}
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Quote */}
+          <p
+            className="hero-quote"
+            style={{
+              marginTop: '34px',
+              fontFamily: "'Fraunces', serif",
+              fontStyle: 'italic',
+              fontSize: '20px',
+              color: 'rgba(246, 242, 236, 0.88)',
+              maxWidth: '440px',
+              lineHeight: '1.5',
+              opacity: animated ? 1 : 0,
+              transform: animated ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'all .9s var(--ease)',
+            }}
+          >
+            {personalInfo.tagline || '“Most designers start with a sketch; I started with a compiler.”'}
+          </p>
+        </div>
+
+        {/* Right Visual Headshot */}
+        <div
+          className="hero-visual"
+          style={{
+            position: 'relative',
+            opacity: animated ? 1 : 0,
+            transform: animated ? 'translateY(0) scale(1)' : 'translateY(30px) scale(.96)',
+            transition: 'all .9s var(--ease)',
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            className="frame"
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '350px',
+              aspectRatio: '3/3.7',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              border: '1px solid rgba(246, 242, 236, 0.2)',
+              background: '#20222c',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+            }}
+          >
+            <img
+              src={personalInfo.headshotUrl || 'https://ashdeepdesigns.com/images/headshot.png'}
+              alt={personalInfo.name || 'Ashdeep Kaur Sehmbi'}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'grayscale(10%)',
+              }}
+            />
+          </div>
+
+          <div
+            className="tagchip"
+            style={{
+              position: 'absolute',
+              bottom: '-18px',
+              left: '-18px',
+              background: '#f6f2ec',
+              color: '#14151c',
+              padding: '12px 18px',
+              borderRadius: '12px',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '12.5px',
+              fontWeight: '600',
+              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
+            }}
+          >
+            {personalInfo.currentChip || '// currently designing TailorCraft'}
+          </div>
+        </div>
+      </div>
+
+      {/* Animated Scroll Cue */}
+      <div
+        className="scroll-cue"
+        style={{
+          position: 'absolute',
+          bottom: '30px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: '11px',
+          color: 'rgba(246, 242, 236, 0.7)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '8px',
+          zIndex: 2,
+        }}
+      >
+        <span>scroll</span>
+        <span
+          className="line"
+          style={{
+            width: '1px',
+            height: '34px',
+            background: 'linear-gradient(rgba(246,242,236,0.8), transparent)',
+            animation: 'scrollcue 1.8s infinite',
+          }}
+        />
+      </div>
+    </section>
+  );
+}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Sliders, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 
-export default function Navbar({ data, theme, toggleTheme, openCustomizer }) {
+export default function Navbar({ data, theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -138,31 +138,6 @@ export default function Navbar({ data, theme, toggleTheme, openCustomizer }) {
             >
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-
-            {/* Customizer Drawer Button */}
-            <button
-              onClick={openCustomizer}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '100px',
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: 'var(--cyan)',
-                fontSize: '11.5px',
-                fontFamily: "'JetBrains Mono', monospace",
-                fontWeight: '500',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                flexShrink: 0,
-              }}
-              title="Customize Portfolio Data"
-            >
-              <Sliders size={13} />
-              <span>Customize</span>
-            </button>
           </div>
         </div>
 
@@ -244,30 +219,6 @@ export default function Navbar({ data, theme, toggleTheme, openCustomizer }) {
             >
               Resume ↗
             </a>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openCustomizer();
-              }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '12px 20px',
-                borderRadius: '100px',
-                background: 'rgba(56, 189, 248, 0.15)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: 'var(--cyan)',
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: '14px',
-                cursor: 'pointer',
-              }}
-            >
-              <Sliders size={16} />
-              <span>Customize Site</span>
-            </button>
           </div>
         )}
       </nav>

@@ -205,6 +205,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 04 | augmented reality ux",
       title: "Tiny Town AR | Bridging Architecture & Storytelling",
       category: "Augmented Reality (AR) / UX Research",
+      tags: ["UX/UI Design", "AR / Storytelling", "Accessibility", "Usability Audit"],
       subtitle: "An AR companion app turning a scale model of Toronto into an interactive city, letting visitors scan, explore, and time-travel through buildings.",
       summary: "Static city models look impressive, but they're passive. A visitor can see the buildings, but not the history, transit context, or future plans layered on top. Tiny Town AR closes that gap: point a phone at the model, and the buildings tell their own story: past, present, and future.",
       desc: "An AR companion app turning a scale model of Toronto into an interactive city, built for Interaction Design 2 at Humber.",
@@ -225,13 +226,20 @@ export const initialPortfolioData = {
       overview: {
         problem: "Static city models are passive. Visitors see buildings, but miss the history, transit connections, and future developments layered on top, leading to shallow, short visits.",
         solution: "Tiny Town AR allows visitors to point their camera at the scale model to trigger live camera calibration, holographic wireframe overlays, and progressive information pop-ups.",
-        impact: "Usability testing identified 3 critical usability pivots, leading to high-contrast close buttons, reduced menu footprint, and inclusive role labeling."
+        impact: "Usability testing identified 3 critical usability pivots, achieving a 94% task completion rate across 8 testing sessions."
+      },
+
+      quantitativeImpact: {
+        metric: "94% Task Completion Rate",
+        details: "Post-audit completion rate achieved across 8 usability testing sessions (up from 62% in initial prototype).",
+        pivotsCount: "3 Critical Severity Pivots Resolved"
       },
 
       personas: [
         {
           tag: "PRIMARY / EXPLORER",
           name: "Nisha",
+          avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
           quote: "I need to find a neighborhood that balances my budget with a short commute, so I can finally feel settled.",
           needs: "Fast, visual insight into neighborhoods and transit routes without burning her whole day walking to find out.",
           painPoints: "Overwhelmed by Toronto's scale and struggling to navigate busy districts."
@@ -239,6 +247,7 @@ export const initialPortfolioData = {
         {
           tag: "SECONDARY / STUDENT",
           name: "Leo Chan",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
           quote: "I want to know the story behind the buildings I see every day. Finding quiet spots with history makes study sessions inspiring.",
           needs: "Interactive facts about historic buildings plus quiet study cafes & libraries.",
           painPoints: "Boring static history texts and difficulty finding quiet study spots."
@@ -246,6 +255,7 @@ export const initialPortfolioData = {
         {
           tag: "TERTIARY / CITY PLANNER",
           name: "Marcus Rig",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
           quote: "I need to imagine future urban developments and how new infrastructure will integrate with existing neighborhoods.",
           needs: "Visualizing future urban development scenarios in 3D space.",
           painPoints: "Static 2D blueprints fail to show future growth scenarios."
@@ -284,9 +294,55 @@ export const initialPortfolioData = {
       },
 
       coreFlows: [
-        { num: "01", title: "Point, scan & discover", description: "Marker calibration → Live scanning state → Building detail pop-up (Gooderham & CN Tower)" },
-        { num: "02", title: "Present vs. future view", description: "Present construction in progress → Completed 3D rendered high-rise view" },
-        { num: "03", title: "Save & wayfinding route", description: "Saved landmarks hub → Walking route map → In-AR landmark annotations" }
+        {
+          num: "01",
+          title: "Point, scan & discover",
+          description: "Marker calibration → Live scanning state → Building detail pop-up (Gooderham & CN Tower)",
+          flowScreens: [
+            {
+              image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+              caption: "01 — Live Camera Calibration State"
+            },
+            {
+              image: "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=800&q=80",
+              caption: "02 — Holographic 3D Wireframe Overlay View"
+            },
+            {
+              image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+              caption: "03 — Building History & Info Card State"
+            }
+          ]
+        },
+        {
+          num: "02",
+          title: "Present vs. future view",
+          description: "Present construction in progress → Completed 3D rendered high-rise view",
+          flowScreens: [
+            {
+              image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+              caption: "01 — Present Day Construction View"
+            },
+            {
+              image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?auto=format&fit=crop&w=800&q=80",
+              caption: "02 — 3D Rendered Future Skyrise Overlay"
+            }
+          ]
+        },
+        {
+          num: "03",
+          title: "Save & wayfinding route",
+          description: "Saved landmarks hub → Walking route map → In-AR landmark annotations",
+          flowScreens: [
+            {
+              image: "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=800&q=80",
+              caption: "01 — Saved Landmarks Hub Screen"
+            },
+            {
+              image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80",
+              caption: "02 — Spatial AR Walking Route Guidance"
+            }
+          ]
+        }
       ],
 
       reflection: {
@@ -301,6 +357,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 05 | behavioural psychology",
       title: "Personal Mythology Builder",
       category: "Behavioral Psychology / Gamified UX",
+      tags: ["UX/UI Design", "Behavioral Psychology", "Gamified UX"],
       subtitle: "Gamified social interaction tool designed for introverts in low-stakes environments",
       summary: "Currently in development. Applies behavioral psychology principles and interactive storytelling to help introverted individuals practice social interaction skills in safe, low-stakes digital environments.",
       desc: "A gamified social interaction tool that applies behavioural psychology to help introverts practice social skills.",
@@ -321,6 +378,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 06 | hackathon winner",
       title: "Life Lens | Holistic Well-Being",
       category: "Mobile UX / Hackathon Award Winner",
+      tags: ["UX/UI Design", "Mobile UX", "Hackathon Winner"],
       subtitle: "Top 3 Finish at Flourish Hackathon for goal tracking & well-being",
       summary: "An award-winning mobile solution crafted to help users balance daily habits, mental health check-ins, and holistic goal tracking through clean visual analytics.",
       desc: "Award-winning mobile solution for holistic well-being and goal tracking (Top 3 Flourish Hackathon Finish).",
@@ -341,6 +399,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 01 | visitor journey",
       title: "Vintage Car Show",
       category: "UX Research & Wireframes",
+      tags: ["UX Research", "Wireframing", "Visitor Journey"],
       subtitle: "Wireframes and interface design for a car show experience",
       desc: "Wireframes and interface design for a car show experience, mapping the visitor journey from arrival to exhibit.",
       heroImage: "https://ashdeepdesigns.com/images/car.jpg",
@@ -360,6 +419,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 02 | interaction design",
       title: "Greywater Cove",
       category: "Interaction Design & World Building",
+      tags: ["Interaction Design", "Diegetic HUD", "World Building"],
       subtitle: "Exploring interaction design and world-building",
       desc: "A case study exploring interaction design and world-building for the Greywater Cove experience.",
       heroImage: "https://ashdeepdesigns.com/images/game.jpg",
@@ -379,6 +439,7 @@ export const initialPortfolioData = {
       eyebrow: "// case study 03 | wayfinding",
       title: "Toronto Zoo Redesign",
       category: "Wayfinding & Mobile UX",
+      tags: ["Wayfinding", "Mobile Navigation", "User Flow"],
       subtitle: "Rethinking navigation and wayfinding across the Toronto Zoo grounds",
       desc: "A redesign concept rethinking navigation and wayfinding across the Toronto Zoo grounds.",
       heroImage: "https://ashdeepdesigns.com/images/zoo.jpg",

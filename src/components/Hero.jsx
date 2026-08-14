@@ -18,8 +18,7 @@ export default function Hero({ data }) {
       id="home"
       style={{
         position: 'relative',
-        background: '#14151c',
-        color: '#f6f2ec',
+        color: 'var(--text-main)',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
@@ -37,7 +36,7 @@ export default function Hero({ data }) {
             style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '13.5px',
-              color: '#ff5a3c',
+              color: 'var(--coral)',
               fontWeight: '600',
               display: 'flex',
               gap: '10px',
@@ -48,7 +47,7 @@ export default function Hero({ data }) {
               transition: 'all .9s var(--ease)',
             }}
           >
-            <span style={{ fontSize: '9px', color: '#ff5a3c' }}>●</span>
+            <span style={{ fontSize: '9px', color: 'var(--coral)' }}>●</span>
             {personalInfo.status || 'available for ux & front-end work'}
           </div>
 
@@ -59,7 +58,7 @@ export default function Hero({ data }) {
               fontSize: 'clamp(48px, 6.5vw, 94px)',
               lineHeight: 0.98,
               fontWeight: 500,
-              color: '#ffffff',
+              color: 'var(--text-main)',
               opacity: animated ? 1 : 0,
               transform: animated ? 'translateY(0)' : 'translateY(24px)',
               transition: 'all .9s var(--ease)',
@@ -70,7 +69,7 @@ export default function Hero({ data }) {
               style={{
                 fontStyle: 'italic',
                 fontWeight: 500,
-                background: 'linear-gradient(100deg, #ff5a3c, #8b5cf6)',
+                background: 'linear-gradient(100deg, var(--coral), var(--violet))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -100,11 +99,11 @@ export default function Hero({ data }) {
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '13px',
                     fontWeight: '500',
-                    border: '1px solid rgba(246, 242, 236, 0.25)',
+                    border: '1px solid var(--line)',
                     padding: '8px 16px',
                     borderRadius: '100px',
-                    color: '#f6f2ec',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    color: 'var(--text-main)',
+                    background: 'var(--bg-card)',
                   }}
                 >
                   {role}
@@ -121,7 +120,7 @@ export default function Hero({ data }) {
               fontFamily: "'Fraunces', serif",
               fontStyle: 'italic',
               fontSize: '20px',
-              color: 'rgba(246, 242, 236, 0.88)',
+              color: 'var(--text-muted)',
               maxWidth: '440px',
               lineHeight: '1.5',
               opacity: animated ? 1 : 0,
@@ -154,9 +153,9 @@ export default function Hero({ data }) {
               aspectRatio: '3/3.7',
               borderRadius: '16px',
               overflow: 'hidden',
-              border: '1px solid rgba(246, 242, 236, 0.2)',
-              background: '#20222c',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+              border: '1px solid var(--line)',
+              background: 'var(--bg-card)',
+              boxShadow: 'var(--shadow-glow)',
             }}
           >
             <img
@@ -177,14 +176,15 @@ export default function Hero({ data }) {
               position: 'absolute',
               bottom: '-18px',
               left: '-18px',
-              background: '#f6f2ec',
-              color: '#14151c',
+              background: 'var(--bg-card-hover)',
+              color: 'var(--text-main)',
+              border: '1px solid var(--line)',
               padding: '12px 18px',
               borderRadius: '12px',
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '12.5px',
               fontWeight: '600',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
+              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
             }}
           >
             {personalInfo.currentChip || '// currently designing TailorCraft'}
@@ -202,7 +202,7 @@ export default function Hero({ data }) {
           transform: 'translateX(-50%)',
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '11px',
-          color: 'rgba(246, 242, 236, 0.7)',
+          color: 'var(--text-dim)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -216,7 +216,7 @@ export default function Hero({ data }) {
           style={{
             width: '1px',
             height: '34px',
-            background: 'linear-gradient(rgba(246,242,236,0.8), transparent)',
+            background: 'linear-gradient(var(--coral), transparent)',
             animation: 'scrollcue 1.8s infinite',
           }}
         />

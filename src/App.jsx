@@ -4,15 +4,14 @@ import CursorBlob from './components/CursorBlob';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
+import CaseStudies from './components/CaseStudies';
 import About from './components/About';
 import DesignProcess from './components/DesignProcess';
 import SkillsTools from './components/SkillsTools';
 import Experience from './components/Experience';
-import CaseStudies from './components/CaseStudies';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
-import CustomizerModal from './components/CustomizerModal';
 
 export default function App() {
   const [data, setData] = useState(() => {
@@ -47,8 +46,49 @@ export default function App() {
     return localStorage.getItem('ashdeep_portfolio_theme') || 'dark';
   });
 
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
-  const [customizerOpen, setCustomizerOpen] = useState(false);
+  const [selectedCaseStudy, setSelectedCaseStudyState] = useState(null);
+
+  // 1. URL Deep-Linking & Routable Modal Architecture
+  const handleSelectCaseStudy = (caseStudy, shouldPushState = true) => {
+    setSelectedCaseStudyState(caseStudy);
+    if (shouldPushState) {
+      if (caseStudy) {
+        const url = new URL(window.location);
+        url.searchParams.set('project', caseStudy.id);
+        window.history.pushState({ projectId: caseStudy.id }, '', url);
+      } else {
+        const url = new URL(window.location);
+        url.searchParams.delete('project');
+        window.history.pushState({}, '', url);
+      }
+    }
+  };
+
+  // Auto-open case study if direct URL project parameter is present
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('project');
+    if (projectId) {
+      const found = data.caseStudies?.find(cs => cs.id === projectId);
+      if (found) {
+        setSelectedCaseStudyState(found);
+      }
+    }
+
+    const handlePopState = () => {
+      const currentParams = new URLSearchParams(window.location.search);
+      const currentProjectId = currentParams.get('project');
+      if (currentProjectId) {
+        const found = data.caseStudies?.find(cs => cs.id === currentProjectId);
+        setSelectedCaseStudyState(found || null);
+      } else {
+        setSelectedCaseStudyState(null);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [data]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -87,16 +127,6 @@ export default function App() {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
-  const handleSaveData = (newData) => {
-    setData(newData);
-    localStorage.setItem('ashdeep_portfolio_data', JSON.stringify(newData));
-  };
-
-  const handleResetData = () => {
-    setData(initialPortfolioData);
-    localStorage.removeItem('ashdeep_portfolio_data');
-  };
-
   return (
     <div className="app-container" style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)' }}>
       {/* Ambient Radial Background Glow */}
@@ -109,42 +139,34 @@ export default function App() {
         data={data}
         theme={theme}
         toggleTheme={toggleTheme}
-        openCustomizer={() => setCustomizerOpen(true)}
       />
 
       <main>
+        {/* 1. Hero Entrance */}
         <Hero data={data} />
         {data?.marqueeSkills && <Marquee skills={data.marqueeSkills} />}
         
-        {/* About Section Block (Includes Bio, UX Methodology, Skills & Tools, Experience & Honors) */}
+        {/* 2. Selected Work / Case Studies */}
+        <CaseStudies data={data} onSelectCaseStudy={(cs) => handleSelectCaseStudy(cs, true)} />
+
+        {/* 3. About, Methodology, Skills & Experience Flow */}
         <About data={data} />
         {data?.designProcess && <DesignProcess data={data} />}
         {data?.skills && <SkillsTools data={data} />}
         <Experience data={data} />
 
-        {/* Selected Work / Case Studies */}
-        <CaseStudies data={data} onSelectCaseStudy={setSelectedCaseStudy} />
-
-        {/* Testimonials */}
+        {/* 4. Testimonials */}
         {data?.testimonials && <Testimonials data={data} />}
 
-        {/* Contact */}
+        {/* 5. Contact */}
         <Contact data={data} />
       </main>
 
+      {/* Routable Case Study Deep-Dive Modal */}
       {selectedCaseStudy && (
         <CaseStudyModal
           caseStudy={selectedCaseStudy}
-          onClose={() => setSelectedCaseStudy(null)}
-        />
-      )}
-
-      {customizerOpen && (
-        <CustomizerModal
-          data={data}
-          onSave={handleSaveData}
-          onReset={handleResetData}
-          onClose={() => setCustomizerOpen(false)}
+          onClose={() => handleSelectCaseStudy(null, true)}
         />
       )}
     </div>

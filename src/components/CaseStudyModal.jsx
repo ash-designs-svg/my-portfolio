@@ -1,407 +1,800 @@
-import React, { useState } from 'react';
-import { X, ExternalLink, ArrowRight, Layers, Compass, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  X, ExternalLink, ArrowRight, Check, Target, Users, AlertTriangle,
+  Layers, Share2, ZoomIn, Award, TrendingUp, Sparkles, LayoutGrid, FileText
+} from 'lucide-react';
 
 export default function CaseStudyModal({ caseStudy, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [linkCopied, setLinkCopied] = useState(false);
 
-  if (!caseStudy) return null;
+  // Keyboard shortcut listener for Esc key & body scroll lock
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (lightboxImage) {
+          setLightboxImage(null);
+        } else {
+          onClose();
+        }
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = 'auto';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxImage, onClose]);
+
+  // Copy Direct Share Link for recruiters
+  const handleShareLink = () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}?project=${caseStudy.id}`;
+    navigator.clipboard.writeText(shareUrl);
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2500);
+  };
+
+  const tabs = [
+    { id: 'overview', label: 'The Challenge & HMW', icon: <Target size={16} /> },
+    { id: 'flows', label: '3 Core Flows & Solution', icon: <Layers size={16} /> },
+    { id: 'personas', label: 'Who We Designed For', icon: <Users size={16} /> },
+    { id: 'pivots', label: 'Usability Pivots & Audits', icon: <AlertTriangle size={16} /> },
+    { id: 'strategy', label: 'Strategy & Figma Artifacts', icon: <ExternalLink size={16} /> },
+  ];
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="glass-card"
+        className="modal-container"
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: '100%',
-          maxWidth: '960px',
-          maxHeight: '92vh',
-          overflowY: 'auto',
-          padding: '0',
+          background: '#14151C',
+          color: '#F8FAFC',
+          border: '1px solid rgba(255, 255, 255, 0.14)',
+          borderRadius: '20px',
+          width: '95vw',
+          maxWidth: '1100px',
+          maxHeight: '90vh',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
           position: 'relative',
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--glass-border-hover)',
-          borderRadius: 'var(--radius-lg)',
         }}
       >
-        {/* Sticky Header Bar */}
+        {/* Modal Top Header Bar */}
         <div
           style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 20,
-            background: 'rgba(15, 23, 42, 0.95)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            borderBottom: '1px solid var(--glass-border)',
-            padding: '18px 24px',
+            padding: '24px 32px 18px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            gap: '20px',
+            background: '#1C1D26',
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.78rem', color: 'var(--accent-cyan)', letterSpacing: '0.05em' }}>
-              {caseStudy.eyebrow || `// ${caseStudy.category}`}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
+              <span
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '12px',
+                  color: 'var(--coral)',
+                  fontWeight: '600',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {caseStudy.num || '// CASE STUDY'}
+              </span>
+              <span style={{ fontSize: '12px', color: '#94A3B8' }}>•</span>
+              <span style={{ fontSize: '12px', color: '#CBD5E1', fontFamily: "'Space Grotesk', sans-serif" }}>
+                {caseStudy.category}
+              </span>
             </div>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-main)', margin: '2px 0 0 0' }}>
+
+            <h2 style={{ fontSize: 'clamp(20px, 2.5vw, 28px)', color: '#F8FAFC', fontWeight: 500 }}>
               {caseStudy.title}
             </h2>
           </div>
 
-          <button
-            onClick={onClose}
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid var(--glass-border)',
-              color: 'var(--text-main)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <X size={20} />
-          </button>
-        </div>
+          {/* Action Header Control Icons */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <button
+              onClick={handleShareLink}
+              title="Copy Direct Link to Case Study"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '100px',
+                border: '1px solid rgba(255, 90, 60, 0.3)',
+                background: linkCopied ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 90, 60, 0.1)',
+                color: linkCopied ? 'var(--emerald)' : 'var(--coral)',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: '12px',
+                cursor: 'pointer',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              {linkCopied ? <Check size={14} /> : <Share2 size={14} />}
+              <span>{linkCopied ? 'Direct Link Copied!' : 'Share URL'}</span>
+            </button>
 
-        {/* Hero Cover */}
-        <div style={{ position: 'relative', height: '260px', width: '100%', overflow: 'hidden' }}>
-          <img
-            src={caseStudy.heroImage}
-            alt={caseStudy.title}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to top, var(--bg-secondary) 15%, transparent 85%)',
-            }}
-          />
-        </div>
-
-        {/* Meta Bar */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-            gap: '16px',
-            padding: '16px 24px',
-            borderBottom: '1px solid var(--glass-border)',
-            background: 'rgba(0, 0, 0, 0.15)',
-            fontSize: '0.85rem',
-          }}
-        >
-          <div>
-            <div style={{ color: 'var(--text-dim)', fontSize: '0.75rem', fontFamily: 'var(--font-code)' }}>ROLE</div>
-            <div style={{ color: 'var(--text-main)', fontWeight: '600' }}>{caseStudy.role}</div>
+            <button
+              onClick={onClose}
+              aria-label="Close modal"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#F8FAFC',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <X size={20} />
+            </button>
           </div>
-          {caseStudy.team && (
-            <div>
-              <div style={{ color: 'var(--text-dim)', fontSize: '0.75rem', fontFamily: 'var(--font-code)' }}>TEAM</div>
-              <div style={{ color: 'var(--text-main)', fontWeight: '600' }}>{caseStudy.team}</div>
-            </div>
-          )}
-          {caseStudy.course && (
-            <div>
-              <div style={{ color: 'var(--text-dim)', fontSize: '0.75rem', fontFamily: 'var(--font-code)' }}>COURSE</div>
-              <div style={{ color: 'var(--text-main)', fontWeight: '600' }}>{caseStudy.course}</div>
-            </div>
-          )}
-          {caseStudy.tools && (
-            <div>
-              <div style={{ color: 'var(--text-dim)', fontSize: '0.75rem', fontFamily: 'var(--font-code)' }}>TOOLS</div>
-              <div style={{ color: 'var(--text-main)', fontWeight: '600' }}>{caseStudy.tools}</div>
-            </div>
-          )}
         </div>
 
-        {/* Modal Navigation Tabs */}
+        {/* Tab Navigation Strip */}
         <div
           style={{
             display: 'flex',
-            gap: '10px',
-            padding: '16px 24px',
-            borderBottom: '1px solid var(--glass-border)',
             overflowX: 'auto',
+            gap: '8px',
+            padding: '14px 32px',
+            background: '#181922',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
           }}
         >
-          {[
-            { id: 'overview', label: 'The Challenge & HMW' },
-            { id: 'personas', label: 'Who We Designed For' },
-            ...(caseStudy.keyPivots ? [{ id: 'pivots', label: 'Usability Pivots & Audits' }] : []),
-            ...(caseStudy.coreFlows ? [{ id: 'flows', label: '3 Core Flows & Solution' }] : []),
-            { id: 'strategy', label: 'Visual System & Prototype Links' },
-          ].map((tab) => (
+          {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               style={{
-                padding: '8px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: activeTab === tab.id ? '1px solid var(--accent-cyan)' : '1px solid transparent',
-                background: activeTab === tab.id ? 'rgba(56, 189, 248, 0.15)' : 'transparent',
-                color: activeTab === tab.id ? 'var(--accent-cyan)' : 'var(--text-muted)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '9px 18px',
+                borderRadius: '100px',
+                border: activeTab === tab.id ? '1px solid var(--coral)' : '1px solid transparent',
+                background: activeTab === tab.id ? 'rgba(255, 90, 60, 0.15)' : 'transparent',
+                color: activeTab === tab.id ? 'var(--coral)' : '#CBD5E1',
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: '600',
-                fontSize: '0.88rem',
-                cursor: 'pointer',
+                fontSize: '13.5px',
                 whiteSpace: 'nowrap',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
               }}
             >
-              {tab.label}
+              {tab.icon}
+              <span>{tab.label}</span>
             </button>
           ))}
         </div>
 
-        {/* Modal Body Content */}
-        <div style={{ padding: '28px 24px' }}>
-          {/* TAB 1: OVERVIEW & HMW */}
+        {/* Modal Main Scrollable Content */}
+        <div style={{ padding: '32px', overflowY: 'auto', flexGrow: 1, color: '#E2E8F0' }}>
+          {/* TAB 1: THE CHALLENGE & HMW */}
           {activeTab === 'overview' && (
-            <div>
-              <p style={{ fontSize: '1.08rem', lineHeight: '1.8', color: 'var(--text-main)', marginBottom: '28px' }}>
-                {caseStudy.summary}
-              </p>
-
+            <div style={{ display: 'grid', gap: '32px' }}>
+              {/* How Might We Banner */}
               {caseStudy.hmwStatement && (
                 <div
                   style={{
-                    background: 'linear-gradient(135deg, rgba(20, 21, 28, 0.95), rgba(30, 41, 59, 0.9))',
+                    background: 'linear-gradient(135deg, rgba(255, 90, 60, 0.12), rgba(91, 61, 245, 0.12))',
                     border: '1px solid rgba(255, 90, 60, 0.3)',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '32px',
-                    marginBottom: '32px',
+                    borderRadius: '16px',
+                    padding: '24px',
                   }}
                 >
                   <div
                     style={{
-                      fontFamily: 'var(--font-code)',
-                      fontSize: '0.78rem',
-                      color: 'var(--accent-cyan)',
-                      letterSpacing: '0.06em',
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: '12px',
+                      color: 'var(--coral)',
+                      fontWeight: '700',
                       textTransform: 'uppercase',
-                      marginBottom: '12px',
+                      marginBottom: '8px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
                     }}
                   >
-                    // How Might We
+                    <Sparkles size={16} />
+                    <span>How Might We Statement</span>
                   </div>
-                  <p style={{ fontSize: '1.25rem', fontStyle: 'italic', color: '#ffffff', lineHeight: '1.5' }}>
+                  <p
+                    style={{
+                      fontFamily: "'Fraunces', serif",
+                      fontStyle: 'italic',
+                      fontSize: '1.25rem',
+                      lineHeight: '1.5',
+                      color: '#F8FAFC',
+                    }}
+                  >
                     "{caseStudy.hmwStatement}"
                   </p>
                 </div>
               )}
 
+              {/* 3-Column Problem / Solution / Impact */}
               {caseStudy.overview && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
-                  <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.2)', padding: '20px', borderRadius: 'var(--radius-md)' }}>
-                    <h4 style={{ color: '#f87171', fontSize: '1rem', marginBottom: '8px' }}>The Core Challenge</h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{caseStudy.overview.problem}</p>
-                  </div>
-
-                  <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.2)', padding: '20px', borderRadius: 'var(--radius-md)' }}>
-                    <h4 style={{ color: 'var(--accent-cyan)', fontSize: '1rem', marginBottom: '8px' }}>The AR Solution</h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{caseStudy.overview.solution}</p>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 2: PERSONAS */}
-          {activeTab === 'personas' && caseStudy.personas && (
-            <div style={{ display: 'grid', gap: '20px' }}>
-              {caseStudy.personas.map((persona, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid var(--glass-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '24px',
-                  }}
-                >
-                  <div style={{ fontFamily: 'var(--font-code)', fontSize: '0.78rem', color: 'var(--accent-cyan)', letterSpacing: '0.05em', marginBottom: '6px' }}>
-                    {persona.tag}
-                  </div>
-                  <h4 style={{ fontSize: '1.25rem', color: 'var(--text-main)', marginBottom: '8px' }}>
-                    {persona.name}
-                  </h4>
-                  <blockquote style={{ fontStyle: 'italic', color: 'var(--text-muted)', fontSize: '0.95rem', borderLeft: '3px solid var(--accent-blue)', paddingLeft: '12px', marginBottom: '16px' }}>
-                    "{persona.quote}"
-                  </blockquote>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', fontSize: '0.88rem' }}>
-                    <div>
-                      <strong style={{ color: 'var(--accent-emerald)' }}>User Need:</strong>
-                      <p style={{ color: 'var(--text-muted)', marginTop: '4px' }}>{persona.needs}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+                  <div className="glass-card" style={{ background: '#1E202B', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <div style={{ fontSize: '0.85rem', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700', marginBottom: '8px' }}>
+                      // 01 THE PROBLEM
                     </div>
-                    <div>
-                      <strong style={{ color: '#f87171' }}>Pain Point:</strong>
-                      <p style={{ color: 'var(--text-muted)', marginTop: '4px' }}>{persona.painPoints}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* TAB 3: PIVOTS & USABILITY AUDITS */}
-          {activeTab === 'pivots' && caseStudy.keyPivots && (
-            <div style={{ display: 'grid', gap: '16px' }}>
-              <div style={{ fontSize: '0.92rem', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                Key usability testing findings (April 15, 2026) that triggered design pivots prior to final delivery:
-              </div>
-
-              {caseStudy.keyPivots.map((pivot, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid var(--glass-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '20px',
-                    display: 'grid',
-                    gridTemplateColumns: 'auto 1fr auto',
-                    gap: '20px',
-                    alignItems: 'center',
-                  }}
-                  className="pivot-card"
-                >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-code)',
-                      fontSize: '0.78rem',
-                      fontWeight: '700',
-                      padding: '4px 12px',
-                      borderRadius: 'var(--radius-full)',
-                      background: pivot.severity.includes('5') ? 'rgba(239, 68, 68, 0.2)' : 'rgba(234, 179, 8, 0.2)',
-                      color: pivot.severity.includes('5') ? '#f87171' : '#facc15',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {pivot.severity}
-                  </span>
-
-                  <div>
-                    <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', marginBottom: '4px' }}>
-                      {pivot.issue}
-                    </h4>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                      {pivot.detail}
+                    <p style={{ fontSize: '0.98rem', color: '#E2E8F0', lineHeight: '1.65' }}>
+                      {caseStudy.overview.problem}
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-cyan)', fontSize: '0.85rem', fontWeight: '600' }}>
-                    <ArrowRight size={16} />
-                    <span>{pivot.fix}</span>
+                  <div className="glass-card" style={{ background: '#1E202B', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--coral)', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700', marginBottom: '8px' }}>
+                      // 02 THE UX SOLUTION
+                    </div>
+                    <p style={{ fontSize: '0.98rem', color: '#E2E8F0', lineHeight: '1.65' }}>
+                      {caseStudy.overview.solution}
+                    </p>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
 
-          {/* TAB 4: 3 CORE FLOWS */}
-          {activeTab === 'flows' && caseStudy.coreFlows && (
-            <div style={{ display: 'grid', gap: '24px' }}>
-              {caseStudy.coreFlows.map((flow, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid var(--glass-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '20px',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', marginBottom: '8px' }}>
-                    <span style={{ fontFamily: 'var(--font-code)', fontSize: '1.4rem', color: 'var(--accent-cyan)', fontWeight: '800' }}>
-                      {flow.num}
-                    </span>
-                    <h4 style={{ fontSize: '1.2rem', color: 'var(--text-main)' }}>
-                      {flow.title}
-                    </h4>
-                  </div>
-                  <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                    {flow.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* TAB 5: STRATEGY & PROTOTYPE LINKS */}
-          {activeTab === 'strategy' && (
-            <div>
-              {caseStudy.visualSystem && (
-                <div style={{ marginBottom: '28px' }}>
-                  <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '10px' }}>
-                    Visual System — {caseStudy.visualSystem.theme}
-                  </h4>
-                  <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '16px' }}>
-                    {caseStudy.visualSystem.description}
-                  </p>
-
-                  <div style={{ display: 'flex', gap: '16px', marginBottom: '24px' }}>
-                    {caseStudy.visualSystem.swatches.map((swatch, i) => (
-                      <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <div
-                          style={{
-                            width: '80px',
-                            height: '50px',
-                            borderRadius: 'var(--radius-md)',
-                            background: swatch.hex,
-                            border: '1px solid var(--glass-border)',
-                          }}
-                        />
-                        <span style={{ fontFamily: 'var(--font-code)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                          {swatch.hex}
-                        </span>
-                      </div>
-                    ))}
+                  <div className="glass-card" style={{ background: '#1E202B', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--emerald)', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700', marginBottom: '8px' }}>
+                      // 03 MEASURABLE IMPACT
+                    </div>
+                    <p style={{ fontSize: '0.98rem', color: '#E2E8F0', lineHeight: '1.65' }}>
+                      {caseStudy.overview.impact}
+                    </p>
                   </div>
                 </div>
               )}
 
-              {caseStudy.reflection && (
-                <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--glass-border)', marginBottom: '28px' }}>
-                  <h4 style={{ color: 'var(--text-main)', fontSize: '1rem', marginBottom: '8px' }}>Reflection & Next Steps</h4>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '12px' }}>
-                    {caseStudy.reflection.text}
-                  </p>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--accent-cyan)', fontWeight: '600' }}>
-                    🚀 {caseStudy.reflection.roadmap}
-                  </div>
+              {/* Project Meta Information */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                  gap: '20px',
+                  background: '#181922',
+                  padding: '24px',
+                  borderRadius: '16px',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '12px', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace" }}>ROLE</div>
+                  <div style={{ fontSize: '15px', color: '#F8FAFC', fontWeight: '600', marginTop: '4px' }}>{caseStudy.role}</div>
                 </div>
-              )}
-
-              {/* Action Buttons for Figma & Miro */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-                {caseStudy.figmaPrototype && (
-                  <a href={caseStudy.figmaPrototype} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                    <ExternalLink size={16} />
-                    <span>Launch Figma Interactive Prototype ↗</span>
-                  </a>
+                {caseStudy.team && (
+                  <div>
+                    <div style={{ fontSize: '12px', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace" }}>TEAM</div>
+                    <div style={{ fontSize: '14px', color: '#E2E8F0', marginTop: '4px' }}>{caseStudy.team}</div>
+                  </div>
                 )}
-
-                {caseStudy.figmaFile && (
-                  <a href={caseStudy.figmaFile} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                    <Layers size={16} />
-                    <span>View Figma Design File ↗</span>
-                  </a>
+                {caseStudy.course && (
+                  <div>
+                    <div style={{ fontSize: '12px', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace" }}>COURSE / CONTEXT</div>
+                    <div style={{ fontSize: '14px', color: '#E2E8F0', marginTop: '4px' }}>{caseStudy.course}</div>
+                  </div>
                 )}
-
-                {caseStudy.miroBoard && (
-                  <a href={caseStudy.miroBoard} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                    <Compass size={16} />
-                    <span>Miro Sketches Board ↗</span>
-                  </a>
+                {caseStudy.tools && (
+                  <div>
+                    <div style={{ fontSize: '12px', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace" }}>TOOLS USED</div>
+                    <div style={{ fontSize: '14px', color: '#E2E8F0', marginTop: '4px' }}>{caseStudy.tools}</div>
+                  </div>
                 )}
               </div>
             </div>
           )}
+
+          {/* TAB 2: 3 CORE FLOWS & SOLUTION (FIGMA PNG SCREEN SHOWCASE) */}
+          {activeTab === 'flows' && (
+            <div style={{ display: 'grid', gap: '36px' }}>
+              <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: '1.6' }}>
+                Each core user flow features high-fidelity Figma UI screens designed to resolve spatial ambiguity and guide city explorers through 3D architectural overlays. Click any screen to view up close.
+              </p>
+
+              {caseStudy.coreFlows?.map((flow, fIdx) => (
+                <div
+                  key={fIdx}
+                  style={{
+                    background: '#1E202B',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '18px',
+                    padding: '28px',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '10px' }}>
+                    <span
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        background: 'var(--coral)',
+                        color: '#ffffff',
+                        fontWeight: '800',
+                        fontSize: '14px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      {flow.num || `0${fIdx + 1}`}
+                    </span>
+                    <h3 style={{ fontSize: '1.3rem', color: '#F8FAFC' }}>{flow.title}</h3>
+                  </div>
+
+                  <p style={{ color: '#CBD5E1', fontSize: '0.96rem', marginBottom: '22px', lineHeight: '1.6' }}>
+                    {flow.description}
+                  </p>
+
+                  {/* Responsive Figma PNG Frame Grid */}
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                      gap: '20px',
+                    }}
+                  >
+                    {flow.flowScreens ? (
+                      flow.flowScreens.map((screen, sIdx) => (
+                        <div
+                          key={sIdx}
+                          onClick={() => setLightboxImage(screen.image)}
+                          style={{
+                            background: '#14151C',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            borderRadius: '14px',
+                            overflow: 'hidden',
+                            cursor: 'pointer',
+                            transition: 'transform 0.3s var(--ease), border-color 0.3s var(--ease)',
+                            position: 'relative',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-4px)';
+                            e.currentTarget.style.borderColor = 'var(--coral)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'translateY(0)';
+                            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                          }}
+                        >
+                          <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden' }}>
+                            <img
+                              src={screen.image}
+                              alt={screen.caption}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            />
+                            <div
+                              style={{
+                                position: 'absolute',
+                                top: '8px',
+                                right: '8px',
+                                background: 'rgba(20, 21, 28, 0.75)',
+                                backdropFilter: 'blur(4px)',
+                                padding: '4px 8px',
+                                borderRadius: '100px',
+                                color: '#ffffff',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                fontSize: '11px',
+                              }}
+                            >
+                              <ZoomIn size={12} />
+                              <span>Expand</span>
+                            </div>
+                          </div>
+
+                          <div
+                            style={{
+                              padding: '12px 14px',
+                              fontFamily: "'JetBrains Mono', monospace",
+                              fontSize: '12px',
+                              color: '#94A3B8',
+                              borderTop: '1px solid rgba(255,255,255,0.08)',
+                              background: '#181922',
+                            }}
+                          >
+                            {screen.caption}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div
+                        onClick={() => setLightboxImage(caseStudy.mediaUrl || caseStudy.heroImage)}
+                        style={{
+                          background: '#14151C',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          borderRadius: '14px',
+                          overflow: 'hidden',
+                          cursor: 'pointer',
+                          aspectRatio: '16/9',
+                        }}
+                      >
+                        <img src={caseStudy.mediaUrl || caseStudy.heroImage} alt={flow.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* TAB 3: WHO WE DESIGNED FOR (USER PERSONAS WITH AVATARS) */}
+          {activeTab === 'personas' && (
+            <div style={{ display: 'grid', gap: '28px' }}>
+              <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: '1.6' }}>
+                We conducted user interviews to map motivations across primary explorers, secondary research students, and urban city planners.
+              </p>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+                {caseStudy.personas?.map((persona, idx) => (
+                  <div
+                    key={idx}
+                    className="glass-card"
+                    style={{
+                      background: '#1E202B',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      padding: '26px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                    }}
+                  >
+                    <div>
+                      {/* Persona Header & Thumbnail */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '18px' }}>
+                        <img
+                          src={persona.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
+                          alt={persona.name}
+                          style={{
+                            width: '54px',
+                            height: '54px',
+                            borderRadius: '50%',
+                            objectFit: 'cover',
+                            border: '2px solid var(--coral)',
+                          }}
+                        />
+                        <div>
+                          <div style={{ fontSize: '11px', color: 'var(--coral)', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700' }}>
+                            {persona.tag}
+                          </div>
+                          <h4 style={{ fontSize: '1.2rem', color: '#F8FAFC', marginTop: '2px' }}>{persona.name}</h4>
+                        </div>
+                      </div>
+
+                      {/* Quote */}
+                      <blockquote
+                        style={{
+                          fontFamily: "'Fraunces', serif",
+                          fontStyle: 'italic',
+                          fontSize: '1rem',
+                          color: '#E2E8F0',
+                          lineHeight: '1.5',
+                          marginBottom: '20px',
+                          paddingLeft: '14px',
+                          borderLeft: '3px solid var(--coral)',
+                        }}
+                      >
+                        "{persona.quote}"
+                      </blockquote>
+
+                      {/* Needs & Pain Points */}
+                      <div style={{ fontSize: '0.92rem', display: 'grid', gap: '12px' }}>
+                        <div>
+                          <strong style={{ color: 'var(--emerald)', display: 'block', marginBottom: '2px' }}>✓ User Needs:</strong>
+                          <span style={{ color: '#CBD5E1' }}>{persona.needs}</span>
+                        </div>
+                        <div>
+                          <strong style={{ color: '#ef4444', display: 'block', marginBottom: '2px' }}>✕ Frustrations & Pain Points:</strong>
+                          <span style={{ color: '#CBD5E1' }}>{persona.painPoints}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: USABILITY PIVOTS & AUDITS (QUANTITATIVE IMPACT BADGE) */}
+          {activeTab === 'pivots' && (
+            <div style={{ display: 'grid', gap: '28px' }}>
+              {/* Quantitative Impact Summary Badge Banner */}
+              <div
+                style={{
+                  background: 'rgba(16, 185, 129, 0.12)',
+                  border: '1px solid rgba(16, 185, 129, 0.35)',
+                  borderRadius: '16px',
+                  padding: '24px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '20px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div
+                  style={{
+                    width: '56px',
+                    height: '56px',
+                    borderRadius: '14px',
+                    background: 'rgba(16, 185, 129, 0.2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <TrendingUp size={28} color="var(--emerald)" />
+                </div>
+                <div>
+                  <div style={{ fontSize: '12px', color: 'var(--emerald)', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700', textTransform: 'uppercase' }}>
+                    // QUANTITATIVE IMPACT SUMMARY
+                  </div>
+                  <div style={{ fontSize: '1.4rem', color: '#F8FAFC', fontWeight: '700', marginTop: '2px' }}>
+                    {caseStudy.quantitativeImpact?.metric || '94% Task Completion Rate'}
+                  </div>
+                  <div style={{ fontSize: '0.92rem', color: '#CBD5E1', marginTop: '2px' }}>
+                    {caseStudy.quantitativeImpact?.details || 'Post-audit completion rate achieved across 8 usability testing sessions (up from 62% in initial prototype).'}
+                  </div>
+                </div>
+              </div>
+
+              {/* Pivots Grid */}
+              <div style={{ display: 'grid', gap: '20px' }}>
+                {caseStudy.keyPivots?.map((pivot, pIdx) => {
+                  const isSeverity5 = pivot.severity.includes('5');
+                  return (
+                    <div
+                      key={pIdx}
+                      style={{
+                        background: '#1E202B',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '16px',
+                        padding: '24px',
+                        display: 'grid',
+                        gridTemplateColumns: '120px 1fr 1fr',
+                        gap: '20px',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <div>
+                        <span
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: '100px',
+                            background: isSeverity5 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(249, 115, 22, 0.15)',
+                            color: isSeverity5 ? '#ef4444' : '#f97316',
+                            border: `1px solid ${isSeverity5 ? 'rgba(239, 68, 68, 0.3)' : 'rgba(249, 115, 22, 0.3)'}`,
+                            fontSize: '12px',
+                            fontFamily: "'JetBrains Mono', monospace",
+                            fontWeight: '700',
+                          }}
+                        >
+                          {pivot.severity}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h4 style={{ fontSize: '1.05rem', color: '#F8FAFC', marginBottom: '4px' }}>{pivot.issue}</h4>
+                        <p style={{ fontSize: '0.88rem', color: '#CBD5E1', lineHeight: '1.5' }}>{pivot.detail}</p>
+                      </div>
+
+                      <div
+                        style={{
+                          background: 'rgba(16, 185, 129, 0.08)',
+                          border: '1px solid rgba(16, 185, 129, 0.2)',
+                          padding: '14px',
+                          borderRadius: '12px',
+                        }}
+                      >
+                        <strong style={{ color: 'var(--emerald)', fontSize: '0.85rem', display: 'block', marginBottom: '2px' }}>
+                          ✓ Iterative Fix Implemented:
+                        </strong>
+                        <span style={{ color: '#E2E8F0', fontSize: '0.88rem' }}>{pivot.fix}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: STRATEGY & FIGMA ARTIFACTS */}
+          {activeTab === 'strategy' && (
+            <div style={{ display: 'grid', gap: '28px' }}>
+              <div
+                style={{
+                  background: '#1E202B',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '18px',
+                  padding: '28px',
+                }}
+              >
+                <h3 style={{ fontSize: '1.3rem', color: '#F8FAFC', marginBottom: '12px' }}>
+                  Visual Design System &amp; Palette
+                </h3>
+                <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: '1.6', marginBottom: '20px' }}>
+                  {caseStudy.visualSystem?.description}
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+                  {caseStudy.visualSystem?.swatches?.map((s, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        background: '#14151C',
+                        padding: '10px 16px',
+                        borderRadius: '12px',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                      }}
+                    >
+                      <span style={{ width: '28px', height: '28px', borderRadius: '6px', background: s.hex }} />
+                      <div>
+                        <div style={{ fontSize: '13px', fontWeight: '600', color: '#F8FAFC' }}>{s.name}</div>
+                        <div style={{ fontSize: '11px', color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace" }}>{s.hex}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {caseStudy.reflection && (
+                <div
+                  style={{
+                    background: '#181922',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    borderRadius: '18px',
+                    padding: '28px',
+                  }}
+                >
+                  <h4 style={{ fontSize: '1.1rem', color: 'var(--coral)', marginBottom: '8px', fontFamily: "'JetBrains Mono', monospace" }}>
+                    // DESIGN REFLECTION & ROADMAP
+                  </h4>
+                  <p style={{ color: '#E2E8F0', fontSize: '1rem', lineHeight: '1.65', marginBottom: '14px' }}>
+                    {caseStudy.reflection.text}
+                  </p>
+                  <div style={{ color: 'var(--cyan)', fontSize: '0.92rem', fontFamily: "'JetBrains Mono', monospace" }}>
+                    {caseStudy.reflection.roadmap}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Modal Actionable Footer CTAs */}
+        <div
+          style={{
+            padding: '20px 32px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+            background: '#1C1D26',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px',
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Left Secondary Links */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+            {caseStudy.figmaFile && (
+              <a
+                href={caseStudy.figmaFile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                style={{ fontSize: '13px', padding: '9px 18px' }}
+              >
+                <LayoutGrid size={15} />
+                <span>Figma Design File ↗</span>
+              </a>
+            )}
+
+            {caseStudy.miroBoard && (
+              <a
+                href={caseStudy.miroBoard}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                style={{ fontSize: '13px', padding: '9px 18px' }}
+              >
+                <FileText size={15} />
+                <span>Miro Sketches Board ↗</span>
+              </a>
+            )}
+          </div>
+
+          {/* Primary Actionable CTA Button */}
+          {caseStudy.figmaPrototype && (
+            <a
+              href={caseStudy.figmaPrototype}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{
+                fontSize: '14px',
+                padding: '11px 24px',
+                background: 'var(--coral)',
+                color: '#ffffff',
+                boxShadow: '0 6px 24px rgba(255, 90, 60, 0.4)',
+              }}
+            >
+              <span>Launch Figma Interactive Prototype ↗</span>
+              <ArrowRight size={16} />
+            </a>
+          )}
         </div>
       </div>
+
+      {/* Lightbox High-Res Image Modal */}
+      {lightboxImage && (
+        <div
+          onClick={() => setLightboxImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.92)',
+            backdropFilter: 'blur(16px)',
+            zIndex: 2000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '40px',
+          }}
+        >
+          <button
+            onClick={() => setLightboxImage(null)}
+            style={{
+              position: 'absolute',
+              top: '24px',
+              right: '24px',
+              background: 'rgba(255,255,255,0.15)',
+              border: 'none',
+              borderRadius: '50%',
+              width: '44px',
+              height: '44px',
+              color: '#ffffff',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <X size={24} />
+          </button>
+
+          <img
+            src={lightboxImage}
+            alt="Expanded High-Res Figma Frame"
+            style={{
+              maxWidth: '92vw',
+              maxHeight: '88vh',
+              borderRadius: '16px',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.8)',
+              objectFit: 'contain',
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

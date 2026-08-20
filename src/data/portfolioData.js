@@ -200,9 +200,75 @@ export const initialPortfolioData = {
 
   caseStudies: [
     {
+      id: "sharrae-lyon",
+      num: "Case Study 01",
+      eyebrow: "// case study 01 | conversion rate optimization & funnel redesign",
+      title: "Sharrae Lyon — Creative Wellness Landing Page & Funnel Redesign",
+      category: "CRO / Landing Page & Funnel Architecture",
+      tags: ["UX/UI Design", "CRO & Funnels", "GoHighLevel", "Lead Capture"],
+      subtitle: "A conversion-focused landing page and lead generation funnel redesign transforming a low-converting digital touchpoint into a structured, high-trust acquisition channel.",
+      summary: "A conversion-focused landing page and lead generation funnel redesign for creative wellness entrepreneur Sharrae Lyon, transforming a low-converting digital touchpoint into a structured, high-trust acquisition channel.",
+      desc: "A conversion-focused landing page and lead generation funnel redesign transforming a low-converting digital touchpoint into a high-trust acquisition channel.",
+      heroImage: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+      mediaUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+      role: "Lead UX & UI Designer",
+      team: "Client Founder (Sharrae Lyon), Internship Supervisor (Nik-Keisha), NMCD Venture Team",
+      date: "May – June 2026",
+      course: "NMCD Inc. Client Engagement",
+      tools: "Figma, Whimsical, GoHighLevel, WCAG Contrast Tools",
+      
+      hmwStatement: "When looking for personalized wellness and creative coaching services, how might we help prospective clients quickly understand the practitioner's approach, evaluate credibility, and easily book an introductory session without getting overwhelmed?",
+
+      overview: {
+        problem: "High bounce rates and low lead capture caused by an unclear above-the-fold value proposition, buried social proof, competing calls to action, and non-mobile-optimized layouts.",
+        solution: "5-stage conversion framework, consolidated CTAs, scannable testimonial cards, and a streamlined 3-field consultation intake form built natively for GoHighLevel.",
+        impact: "Achieved 57% form friction reduction (7 to 3 fields), 100% mobile touch parity, and modular client handoff."
+      },
+
+      quantitativeImpact: {
+        metric: "57% Form Friction Reduction",
+        details: "Streamlined capture form from 7 fields to 3 essential fields, cutting drop-offs.",
+        pivotsCount: "5-Stage Conversion Architecture Deployed"
+      }
+    },
+
+    {
+      id: "the-dynasty-shop",
+      num: "Case Study 02",
+      eyebrow: "// case study 02 | e-commerce accessibility & usability overhaul",
+      title: "The Dynasty Shop — Usability & WCAG 2.1 Overhaul",
+      category: "Usability Audit / WCAG 2.1 AA Accessibility",
+      tags: ["UX/UI Design", "WCAG 2.1 AA Accessibility", "Usability Audit", "E-Commerce Architecture"],
+      subtitle: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction, resolve navigation loops, and streamline service booking flows.",
+      summary: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction, resolve navigation loops, and streamline service booking flows without requiring a costly total platform migration.",
+      desc: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction and navigation loops.",
+      heroImage: "https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=1200&q=80",
+      mediaUrl: "https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=1200&q=80",
+      role: "Lead UX Designer & Usability Evaluator",
+      team: "Business Founder (Monique), UX Internship Supervisor (Nik-Keisha), NMCD Venture Team",
+      date: "July – August 2026",
+      course: "NMCD Inc. Client Engagement",
+      tools: "Figma, NN/g Usability Framework, WebAIM Contrast Checker, HTML5/CSS3",
+      
+      hmwStatement: "When seeking natural feminine wellness remedies or booking holistic care treatments, how might we help users evaluate product benefits, verify safety information, and reserve appointments with confidence without navigating confusing loops or deciphering hard-to-read text?",
+
+      overview: {
+        problem: "High traffic drop-offs across catalog and booking funnels caused by low-contrast UI elements failing accessibility standards (1.4:1 ratio), misleading navigation loops, and fragmented service booking paths.",
+        solution: "High-contrast accessible design system with solid #831843 interactive components, streamlined e-commerce taxonomy, single-view treatment menu, and scannable educational resource feed.",
+        impact: "Achieved 100% WCAG 2.1 AA compliance (contrast 7.8:1), 0% navigation loops, and 100% stakeholder buy-in."
+      },
+
+      quantitativeImpact: {
+        metric: "100% WCAG 2.1 AA Compliance",
+        details: "Raised button contrast ratios from 1.4:1 to 7.8:1; 0% navigation loops achieved.",
+        pivotsCount: "3 Major UX Pivots Implemented"
+      }
+    },
+
+    {
       id: "tiny-town-ar",
-      num: "Case Study 04",
-      eyebrow: "// case study 04 | augmented reality ux",
+      num: "Case Study 03",
+      eyebrow: "// case study 03 | augmented reality ux",
       title: "Tiny Town AR | Bridging Architecture & Storytelling",
       category: "Augmented Reality (AR) / UX Research",
       tags: ["UX/UI Design", "AR / Storytelling", "Accessibility", "Usability Audit"],
@@ -348,108 +414,6 @@ export const initialPortfolioData = {
       reflection: {
         text: "Designing for an AR viewport meant designing for a screen I couldn't fully control, sunlight, camera angle, and a physical model all changed what the interface needed to do.",
         roadmap: "Release 2 Roadmap: Traffic & live-event overlays, plus field testing at museum installations."
-      }
-    },
-
-    {
-      id: "personal-mythology-builder",
-      num: "Case Study 05",
-      eyebrow: "// case study 05 | behavioural psychology",
-      title: "Personal Mythology Builder",
-      category: "Behavioral Psychology / Gamified UX",
-      tags: ["UX/UI Design", "Behavioral Psychology", "Gamified UX"],
-      subtitle: "Gamified social interaction tool designed for introverts in low-stakes environments",
-      summary: "Currently in development. Applies behavioral psychology principles and interactive storytelling to help introverted individuals practice social interaction skills in safe, low-stakes digital environments.",
-      desc: "A gamified social interaction tool that applies behavioural psychology to help introverts practice social skills.",
-      heroImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      mediaUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      role: "Lead UX Researcher & Behavioral Designer",
-      date: "In Progress (2026)",
-      overview: {
-        problem: "Introverted adults often experience social friction and anxiety in unpredictable networking or social situations.",
-        solution: "A gamified narrative-driven app using archetypal storytelling where users unlock social confidence micro-challenges.",
-        impact: "Pioneering low-anxiety interaction patterns backed by psychological framing techniques."
-      }
-    },
-
-    {
-      id: "life-lens",
-      num: "Case Study 06",
-      eyebrow: "// case study 06 | hackathon winner",
-      title: "Life Lens | Holistic Well-Being",
-      category: "Mobile UX / Hackathon Award Winner",
-      tags: ["UX/UI Design", "Mobile UX", "Hackathon Winner"],
-      subtitle: "Top 3 Finish at Flourish Hackathon for goal tracking & well-being",
-      summary: "An award-winning mobile solution crafted to help users balance daily habits, mental health check-ins, and holistic goal tracking through clean visual analytics.",
-      desc: "Award-winning mobile solution for holistic well-being and goal tracking (Top 3 Flourish Hackathon Finish).",
-      heroImage: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
-      mediaUrl: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
-      role: "UX/UI Designer",
-      date: "2024",
-      overview: {
-        problem: "Traditional habit trackers focus heavily on rigid metrics, causing user burnout.",
-        solution: "Life Lens introduces intuitive visual progress rings, mood reflection logs, and gentle micro-nudges.",
-        impact: "Awarded Top 3 Finish at the Flourish Hackathon for exceptional user-centric design."
-      }
-    },
-
-    {
-      id: "vintage-car-show",
-      num: "Case Study 01",
-      eyebrow: "// case study 01 | visitor journey",
-      title: "Vintage Car Show",
-      category: "UX Research & Wireframes",
-      tags: ["UX Research", "Wireframing", "Visitor Journey"],
-      subtitle: "Wireframes and interface design for a car show experience",
-      desc: "Wireframes and interface design for a car show experience, mapping the visitor journey from arrival to exhibit.",
-      heroImage: "https://ashdeepdesigns.com/images/car.jpg",
-      mediaUrl: "https://ashdeepdesigns.com/images/car.jpg",
-      role: "UX/UI Lead Designer",
-      date: "2025",
-      overview: {
-        problem: "Automotive show visitors struggle to navigate exhibit halls and locate specific rare vehicle showcases.",
-        solution: "Interactive venue map, schedule bookmarks, and high-contrast vehicle spec sheets.",
-        impact: "Streamlined visitor navigation and exhibition engagement."
-      }
-    },
-
-    {
-      id: "greywater-cove",
-      num: "Case Study 02",
-      eyebrow: "// case study 02 | interaction design",
-      title: "Greywater Cove",
-      category: "Interaction Design & World Building",
-      tags: ["Interaction Design", "Diegetic HUD", "World Building"],
-      subtitle: "Exploring interaction design and world-building",
-      desc: "A case study exploring interaction design and world-building for the Greywater Cove experience.",
-      heroImage: "https://ashdeepdesigns.com/images/game.jpg",
-      mediaUrl: "https://ashdeepdesigns.com/images/game.jpg",
-      role: "Interaction Designer",
-      date: "2025",
-      overview: {
-        problem: "Creating immersive environmental feedback loops without cluttering player viewports.",
-        solution: "Contextual HUD elements and diegetic interactive triggers.",
-        impact: "Enhanced immersion and intuitive control mapping."
-      }
-    },
-
-    {
-      id: "toronto-zoo-redesign",
-      num: "Case Study 03",
-      eyebrow: "// case study 03 | wayfinding",
-      title: "Toronto Zoo Redesign",
-      category: "Wayfinding & Mobile UX",
-      tags: ["Wayfinding", "Mobile Navigation", "User Flow"],
-      subtitle: "Rethinking navigation and wayfinding across the Toronto Zoo grounds",
-      desc: "A redesign concept rethinking navigation and wayfinding across the Toronto Zoo grounds.",
-      heroImage: "https://ashdeepdesigns.com/images/zoo.jpg",
-      mediaUrl: "https://ashdeepdesigns.com/images/zoo.jpg",
-      role: "UX Designer",
-      date: "2025",
-      overview: {
-        problem: "Park visitors frequently get lost in large zoo zones with limited sign visibility.",
-        solution: "Mobile offline wayfinding map with interactive trail filters and animal feeding schedules.",
-        impact: "Simplified park exploration for families and tourist groups."
       }
     }
   ]

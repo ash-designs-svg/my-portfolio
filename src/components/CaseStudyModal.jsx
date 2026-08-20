@@ -3,6 +3,9 @@ import {
   X, ExternalLink, ArrowRight, Check, Target, Users, AlertTriangle,
   Layers, Share2, ZoomIn, Award, TrendingUp, Sparkles, LayoutGrid, FileText
 } from 'lucide-react';
+import DynastyShopCaseStudy from './DynastyShopCaseStudy';
+import TinyTownCaseStudy from './TinyTownCaseStudy';
+import SharraeLyonCaseStudy from './SharraeLyonCaseStudy';
 
 export default function CaseStudyModal({ caseStudy, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
@@ -37,6 +40,87 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 2500);
   };
+
+  // Dedicated layout rendering for Sharrae Lyon CRO
+  if (caseStudy?.id === 'sharrae-lyon') {
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div
+          className="modal-container"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: '#FAF8F5',
+            color: '#1E293B',
+            borderRadius: '20px',
+            width: '96vw',
+            maxWidth: '1200px',
+            maxHeight: '92vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflowY: 'auto',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+            position: 'relative',
+          }}
+        >
+          <SharraeLyonCaseStudy onClose={onClose} />
+        </div>
+      </div>
+    );
+  }
+
+  // Dedicated layout rendering for Tiny Town AR
+  if (caseStudy?.id === 'tiny-town-ar') {
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div
+          className="modal-container"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: '#14151C',
+            color: '#F8FAFC',
+            borderRadius: '20px',
+            width: '96vw',
+            maxWidth: '1200px',
+            maxHeight: '92vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflowY: 'auto',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+            position: 'relative',
+          }}
+        >
+          <TinyTownCaseStudy onClose={onClose} />
+        </div>
+      </div>
+    );
+  }
+
+  // Dedicated layout rendering for Dynasty Shop
+  if (caseStudy?.id === 'the-dynasty-shop') {
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div
+          className="modal-container"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: '#FFF5F7',
+            color: '#1E293B',
+            borderRadius: '20px',
+            width: '96vw',
+            maxWidth: '1200px',
+            maxHeight: '92vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflowY: 'auto',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+            position: 'relative',
+          }}
+        >
+          <DynastyShopCaseStudy onClose={onClose} />
+        </div>
+      </div>
+    );
+  }
 
   const tabs = [
     { id: 'overview', label: 'The Challenge & HMW', icon: <Target size={16} /> },
@@ -301,7 +385,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
             </div>
           )}
 
-          {/* TAB 2: 3 CORE FLOWS & SOLUTION (FIGMA PNG SCREEN SHOWCASE) */}
+          {/* TAB 2: 3 CORE FLOWS & SOLUTION */}
           {activeTab === 'flows' && (
             <div style={{ display: 'grid', gap: '36px' }}>
               <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: '1.6' }}>
@@ -342,7 +426,6 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                     {flow.description}
                   </p>
 
-                  {/* Responsive Figma PNG Frame Grid */}
                   <div
                     style={{
                       display: 'grid',
@@ -435,7 +518,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
             </div>
           )}
 
-          {/* TAB 3: WHO WE DESIGNED FOR (USER PERSONAS WITH AVATARS) */}
+          {/* TAB 3: WHO WE DESIGNED FOR */}
           {activeTab === 'personas' && (
             <div style={{ display: 'grid', gap: '28px' }}>
               <p style={{ color: '#CBD5E1', fontSize: '1rem', lineHeight: '1.6' }}>
@@ -457,7 +540,6 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                     }}
                   >
                     <div>
-                      {/* Persona Header & Thumbnail */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '18px' }}>
                         <img
                           src={persona.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
@@ -478,7 +560,6 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                         </div>
                       </div>
 
-                      {/* Quote */}
                       <blockquote
                         style={{
                           fontFamily: "'Fraunces', serif",
@@ -494,14 +575,13 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                         "{persona.quote}"
                       </blockquote>
 
-                      {/* Needs & Pain Points */}
                       <div style={{ fontSize: '0.92rem', display: 'grid', gap: '12px' }}>
                         <div>
                           <strong style={{ color: 'var(--emerald)', display: 'block', marginBottom: '2px' }}>✓ User Needs:</strong>
                           <span style={{ color: '#CBD5E1' }}>{persona.needs}</span>
                         </div>
                         <div>
-                          <strong style={{ color: '#ef4444', display: 'block', marginBottom: '2px' }}>✕ Frustrations & Pain Points:</strong>
+                          <strong style={{ color: '#ef4444', display: 'block', marginBottom: '2px' }}>✕ Frustrations &amp; Pain Points:</strong>
                           <span style={{ color: '#CBD5E1' }}>{persona.painPoints}</span>
                         </div>
                       </div>
@@ -512,10 +592,9 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
             </div>
           )}
 
-          {/* TAB 4: USABILITY PIVOTS & AUDITS (QUANTITATIVE IMPACT BADGE) */}
+          {/* TAB 4: USABILITY PIVOTS & AUDITS */}
           {activeTab === 'pivots' && (
             <div style={{ display: 'grid', gap: '28px' }}>
-              {/* Quantitative Impact Summary Badge Banner */}
               <div
                 style={{
                   background: 'rgba(16, 185, 129, 0.12)',
@@ -550,12 +629,11 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                     {caseStudy.quantitativeImpact?.metric || '94% Task Completion Rate'}
                   </div>
                   <div style={{ fontSize: '0.92rem', color: '#CBD5E1', marginTop: '2px' }}>
-                    {caseStudy.quantitativeImpact?.details || 'Post-audit completion rate achieved across 8 usability testing sessions (up from 62% in initial prototype).'}
+                    {caseStudy.quantitativeImpact?.details || 'Post-audit completion rate achieved across 8 usability testing sessions.'}
                   </div>
                 </div>
               </div>
 
-              {/* Pivots Grid */}
               <div style={{ display: 'grid', gap: '20px' }}>
                 {caseStudy.keyPivots?.map((pivot, pIdx) => {
                   const isSeverity5 = pivot.severity.includes('5');
@@ -667,7 +745,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
                   }}
                 >
                   <h4 style={{ fontSize: '1.1rem', color: 'var(--coral)', marginBottom: '8px', fontFamily: "'JetBrains Mono', monospace" }}>
-                    // DESIGN REFLECTION & ROADMAP
+                    // DESIGN REFLECTION &amp; ROADMAP
                   </h4>
                   <p style={{ color: '#E2E8F0', fontSize: '1rem', lineHeight: '1.65', marginBottom: '14px' }}>
                     {caseStudy.reflection.text}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Briefcase, GraduationCap, Award, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, Calendar, CheckCircle2 } from 'lucide-react';
+import RoleCardList from './RoleCardList';
 
 export default function Experience({ data }) {
   const experience = data?.experience || [];
@@ -12,11 +13,11 @@ export default function Experience({ data }) {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="eyebrow">05 / experience & honors</div>
+            <div className="eyebrow">05 / experience &amp; honors</div>
             <h2>Track Record &amp;<br />Achievements.</h2>
           </div>
           <p>
-            Combining design system leadership, heuristic UX audits, digital marketing operations, and academic honours.
+            Combining UX internship execution, accessibility auditing, design system leadership, and academic honours.
           </p>
         </div>
 
@@ -54,31 +55,7 @@ export default function Experience({ data }) {
 
         {/* WORK EXPERIENCE TAB */}
         {activeTab === 'experience' && (
-          <div style={{ display: 'grid', gap: '24px' }}>
-            {experience.map((item, idx) => (
-              <div key={idx} className="glass-card" style={{ opacity: 1 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
-                  <div>
-                    <h3 style={{ fontSize: '1.25rem', color: 'var(--text-main)' }}>{item.role}</h3>
-                    <div style={{ fontSize: '1rem', color: 'var(--coral)', fontWeight: '600' }}>{item.company}</div>
-                  </div>
-                  
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.85rem', color: 'var(--text-dim)', fontFamily: "'JetBrains Mono', monospace" }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Calendar size={14} /> {item.period}
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <MapPin size={14} /> {item.location}
-                    </span>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: '1.7' }}>
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <RoleCardList items={experience} badgeLabel="UX Internship" />
         )}
 
         {/* EDUCATION TAB */}
@@ -124,6 +101,18 @@ export default function Experience({ data }) {
                   <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '8px', lineHeight: '1.3' }}>
                     {item.title}
                   </h4>
+
+                  {item.issuer && (
+                    <div style={{ fontSize: '0.84rem', color: 'var(--coral)', fontWeight: '600', marginBottom: '4px' }}>
+                      {item.issuer}
+                    </div>
+                  )}
+
+                  {item.terms && (
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)', fontFamily: "'JetBrains Mono', monospace", marginBottom: '8px' }}>
+                      {item.terms}
+                    </div>
+                  )}
 
                   {item.desc && (
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>

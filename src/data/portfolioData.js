@@ -116,46 +116,41 @@ export const initialPortfolioData = {
 
   experience: [
     {
-      company: "HumberMentors",
-      role: "Design System Lead",
-      period: "May 2026 / Present",
-      location: "Toronto, ON",
-      description: "Established and maintained the visual identity and UI component library for all club initiatives. Created scalable design assets and brand guidelines to accelerate production of digital and print media."
+      company: "Botanicus Art Ensemble",
+      role: "UX Design Intern",
+      period: "October 2026 – November 2026",
+      description: "Executed a full heuristic website audit, developed a cohesive brand style and design system, and redesigned the organization's web experience in Wix."
     },
     {
       company: "NMCD Inc. (Nik-Keisha Moodie Coaching & Development)",
-      role: "UX Designer",
-      period: "March 2026 / Present",
+      role: "UX Design Intern",
+      period: "March 2026 – August 2026",
       location: "Remote",
-      description: "Conducted usability audits of landing pages and dashboards using heuristic principles to eliminate conversion friction. Redesigned web interfaces for WCAG legibility and facilitated live 1-hour interactive virtual user journey workshops."
+      description: "Conducted WCAG 2.1 accessibility audits and heuristic evaluations, redesigned client landing pages and conversion funnels (The Dynasty Shop, Sharrae Lyon), and co-facilitated founder UX workshops."
+    }
+  ],
+
+  leadershipExperience: [
+    {
+      company: "Humber UX Society",
+      role: "Vice President",
+      period: "September 2026 – Present",
+      location: "Humber Polytechnic",
+      description: "Lead executive club operations, coordinate fall UX training sessions, and spearhead visual design systems and launch campaigns for the student design community."
     },
     {
-      company: "Elixir Real Estate",
-      role: "Office Administrator & Digital Marketing",
-      period: "Dec 2023 / Present",
-      location: "Mississauga, ON",
-      description: "Optimized lead generation by 55% through in-depth market research and data-driven database management. Engineered communication workflows achieving 40% increase in operational data accuracy."
+      company: "HumberMentors (Humber Polytechnic First Year Experience)",
+      role: "Design System Lead",
+      period: "2026",
+      location: "Toronto, ON",
+      description: "Built standardized visual templates and design assets to support peer mentorship communications and campus engagement initiatives."
     },
     {
-      company: "Humber College - Panjabi Student Association",
+      company: "Panjabi Student Association (Humber Polytechnic)",
       role: "Design Lead",
-      period: "Jan 2026 / May 2026",
+      period: "2026",
       location: "Etobicoke, ON",
-      description: "Spearheaded visual design and social media strategy using UX principles, increasing audience reach by 70% among non-followers in the first month."
-    },
-    {
-      company: "Ravi Singh Godara Realty Inc.",
-      role: "Project Design Coordinator",
-      period: "May 2024 / Dec 2024",
-      location: "Mississauga, ON",
-      description: "Implemented a digital filing system improving record-keeping efficiency by 30%. Designed email and marketing campaigns resulting in 25% increase in buyer inquiries and 40% faster client response times."
-    },
-    {
-      company: "Tandoori Flame Restaurants",
-      role: "Service Operations Supervisor",
-      period: "Jan 2019 / May 2024",
-      location: "Mississauga, ON",
-      description: "Modernized fulfillment workflows resulting in 20% increase in operational efficiency and driving a 70% increase in catering revenue."
+      description: "Directed event branding, promotional poster systems, and social media campaigns for campus cultural events including Rangla Punjab."
     }
   ],
 
@@ -165,7 +160,7 @@ export const initialPortfolioData = {
       degree: "Bachelor of Design | User Experience Design",
       period: "August 2024 / Present",
       location: "Toronto, Canada",
-      notes: "Maintained a spot on the Humber Dean’s Honour List (Winter 2025 & Fall 2025) while balancing full-time studies and professional design roles. Focused on Interaction Design, Accessibility (WCAG/AODA), and Spatial Computing."
+      notes: "Maintained a spot on the Humber Dean’s Honour List (Winter 2025, Fall 2025, and Winter 2026) while balancing full-time studies and professional design roles. Focused on Interaction Design, Accessibility (WCAG/AODA), and Spatial Computing."
     },
     {
       institution: "Sheridan College",
@@ -177,9 +172,15 @@ export const initialPortfolioData = {
   ],
 
   honorsAndCertifications: [
-    { title: "Humber Dean's Honour List (Winter 2025 & Fall 2025)", category: "Academic Honour", desc: "Awarded for maintaining top academic performance in the Bachelor of Design UX program." },
+    {
+      title: "Dean's Honour List — Bachelor of Design (User Experience)",
+      category: "Academic Honour",
+      issuer: "Humber Polytechnic (Faculty of Media & Creative Arts)",
+      terms: "Winter 2025, Fall 2025, Winter 2026",
+      desc: "Awarded for maintaining top academic performance across three consecutive terms in the Bachelor of Design UX program."
+    },
     { title: "Top 3 Finish | Flourish Hackathon (Life Lens AR/Mobile)", category: "Design Award", desc: "Recognized for designing 'Life Lens,' a mobile solution for holistic well-being and goal tracking." },
-    { title: "Humber Administration Award 2025", category: "Academic Award", desc: "Awarded for outstanding leadership and organizational excellence at Humber College." },
+    { title: "Administration Award 2025 — Elixir Real Estate", category: "Workplace Award", desc: "Awarded for outstanding administrative leadership and organizational excellence at Elixir Real Estate." },
     { title: "Promising Star Award (2024 & 2023)", category: "Honour Award", desc: "Consecutive annual recognition for initiative and creative leadership." },
     { title: "UX Foundations: Information Architecture", category: "Certification", desc: "Certified in Information Architecture and navigation taxonomy design." },
     { title: "Understanding Information Architecture", category: "Certification", desc: "Comprehensive training in content hierarchy and user Mental Models." },
@@ -190,19 +191,39 @@ export const initialPortfolioData = {
 
   testimonials: [
     {
-      quote: `"Had the chance to work with Ash and it's been a great experience so far. She is always ready to learn and always there to help others."`,
-      name: "Aman",
-      avatar: "https://ashdeepdesigns.com/images/aman.jpg"
+      name: "Lorraine",
+      role: "Client, Botanicus Art Ensemble",
+      source: "Google Review",
+      initials: "L",
+      quote: "Ashdeep was exceptional to work with! She quickly grasped our vision and provided brilliant suggestions to modernize and update our website. She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors. Her attention to detail was fastidious, and the final result exceeded all our expectations. Highly recommended!"
     },
     {
-      quote: `"Got a logo designed by Ashdeep and it was amazing how she finished not only on time, but did such an amazing job."`,
-      name: "Arsh",
-      avatar: "https://ashdeepdesigns.com/images/arsh.jpg"
+      name: "Nik-Keisha Moodie",
+      role: "Founder, NMCD Inc. (UX Internship Supervisor)",
+      source: "LinkedIn Recommendation",
+      initials: "NM",
+      quote: "I had the pleasure of having Ashdeep Kaur Sehmbi join NMCD Inc. as a UX Design Intern, and throughout her internship, I watched her grow beyond simply completing UX design tasks into thinking more strategically about how user experience supports business goals. Ashdeep contributed to several projects, including UX research and user testing, heuristic evaluations, landing page optimization, design systems, and user journey mapping."
     },
     {
-      quote: `"I've been working with Ash for two years now, she's always there for you and tries to help in every way possible."`,
-      name: "Param",
-      avatar: "https://ashdeepdesigns.com/images/param.jpg"
+      name: "Sharrae Lyon",
+      role: "CEO, YAYE Inc. (NMCD Venture Client)",
+      source: "LinkedIn Recommendation",
+      initials: "SL",
+      quote: "Participating in Nik-Keisha Moodie’s Build a Dream Readiness Pathway program gave me the incredible opportunity to receive a UI/UX design audit from Ashdeep. Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online. Can't wait to launch the new look!"
+    },
+    {
+      name: "Monique Evans",
+      role: "Founder, The Dynasty Shop (NMCD Venture Client)",
+      source: "LinkedIn Recommendation",
+      initials: "ME",
+      quote: "I highly recommend Ashdeep for UX and website design work. She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website."
+    },
+    {
+      name: "Gurkanwal Toor",
+      role: "Team Colleague",
+      source: "LinkedIn Recommendation",
+      initials: "GT",
+      quote: "Working with Ashdeep is truly a pleasure. Your professionalism, leadership, and dedication consistently set a high standard. You handle every challenge with confidence and efficiency while always supporting those around you. Your commitment to excellence makes you a valued leader and an outstanding professional."
     }
   ],
 

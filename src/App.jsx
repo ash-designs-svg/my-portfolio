@@ -9,6 +9,7 @@ import About from './components/About';
 import DesignProcess from './components/DesignProcess';
 import SkillsTools from './components/SkillsTools';
 import Experience from './components/Experience';
+import LeadershipVolunteer from './components/LeadershipVolunteer';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
@@ -27,6 +28,7 @@ export default function App() {
             skills: { ...initialPortfolioData.skills, ...(parsed.skills || {}) },
             caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : initialPortfolioData.caseStudies,
             experience: parsed.experience?.length ? parsed.experience : initialPortfolioData.experience,
+            leadershipExperience: parsed.leadershipExperience?.length ? parsed.leadershipExperience : initialPortfolioData.leadershipExperience,
             education: parsed.education?.length ? parsed.education : initialPortfolioData.education,
             honorsAndCertifications: parsed.honorsAndCertifications?.length ? parsed.honorsAndCertifications : initialPortfolioData.honorsAndCertifications,
             marqueeSkills: parsed.marqueeSkills?.length ? parsed.marqueeSkills : initialPortfolioData.marqueeSkills,
@@ -154,6 +156,7 @@ export default function App() {
         {data?.designProcess && <DesignProcess data={data} />}
         {data?.skills && <SkillsTools data={data} />}
         <Experience data={data} />
+        <LeadershipVolunteer data={data} />
 
         {/* 4. Testimonials */}
         {data?.testimonials && <Testimonials data={data} />}

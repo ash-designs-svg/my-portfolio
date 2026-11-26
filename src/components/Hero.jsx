@@ -48,7 +48,7 @@ export default function Hero({ data }) {
             }}
           >
             <span style={{ fontSize: '9px', color: 'var(--coral)' }}>●</span>
-            {personalInfo.status || 'available for ux & front-end work'}
+            {personalInfo.status || 'open to ux / product design roles'}
           </div>
 
           {/* Main Name Headline */}
@@ -128,7 +128,7 @@ export default function Hero({ data }) {
               transition: 'all .9s var(--ease)',
             }}
           >
-            {personalInfo.tagline || '“Most designers start with a sketch; I started with a compiler.”'}
+            {personalInfo.tagline || '“Designing intuitive, accessible digital experiences—backed by the technical fluency to bring them to life.”'}
           </p>
         </div>
 
@@ -154,18 +154,18 @@ export default function Hero({ data }) {
               borderRadius: '16px',
               overflow: 'hidden',
               border: '1px solid var(--line)',
-              background: 'var(--bg-card)',
+              background: '#242429',
               boxShadow: 'var(--shadow-glow)',
             }}
           >
             <img
-              src={personalInfo.headshotUrl || 'https://ashdeepdesigns.com/images/headshot.png'}
+              src={personalInfo.headshotUrl || '/images/hero-portrait.png'}
               alt={personalInfo.name || 'Ashdeep Kaur Sehmbi'}
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                filter: 'grayscale(10%)',
+                objectPosition: 'center top',
               }}
             />
           </div>
@@ -187,7 +187,7 @@ export default function Hero({ data }) {
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
             }}
           >
-            {personalInfo.currentChip || '// currently designing TailorCraft'}
+            {personalInfo.currentChip || '// currently building ESP32-S3 Tamagotchi Companion'}
           </div>
         </div>
       </div>

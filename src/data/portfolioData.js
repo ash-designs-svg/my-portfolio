@@ -4,8 +4,8 @@ export const initialPortfolioData = {
     title: "UX/UI Designer & Creative Technologist",
     headline: "Bridging Programming & Human-Centred Design",
     subtitle: "UX/UI Design Intern | Expert in Figma & Adobe Creative Suite | Dean's Honour List | AI & Behavioural Psychology Enthusiast",
-    tagline: "“Most designers start with a sketch; I started with a compiler.”",
-    currentChip: "// currently building Personal Mythology Builder",
+    tagline: "“Designing intuitive, accessible digital experiences—backed by the technical fluency to bring them to life.”",
+    currentChip: "// currently building ESP32-S3 Tamagotchi Companion",
     quote: "With a foundational background in Computer Programming from Sheridan College, I transitioned into User Experience Design at Humber College to solve a specific problem: making emerging technologies feel human, accessible, and intuitive.",
     location: "Greater Toronto Area, Canada",
     email: "ashdeep.humber@gmail.com",
@@ -14,10 +14,10 @@ export const initialPortfolioData = {
     instagram: "https://www.instagram.com/ashdeepdesigns/",
     portfolio: "https://g.dev/ashdeepdesigns",
     resumeLink: "https://www.linkedin.com/in/ashdeepsehmbi/",
-    status: "available for ux & front-end work",
-    headshotUrl: "https://ashdeepdesigns.com/images/headshot.png",
+    status: "open to ux / product design roles",
+    headshotUrl: "/images/hero-portrait.png",
     languages: ["English (Full Professional)", "Punjabi (Native)", "Hindi (Native)"],
-    roles: ["UX/UI Designer", "Computer Programmer", "Design Student at Humber College"]
+    roles: ["UX/UI Designer", "Product Designer", "Design Systems & Front-End"]
   },
 
   marqueeSkills: [
@@ -200,8 +200,40 @@ export const initialPortfolioData = {
 
   caseStudies: [
     {
-      id: "sharrae-lyon",
+      id: "nmcd-internship",
       num: "Case Study 01",
+      eyebrow: "// case study 01 | venture studio ux & accessibility",
+      title: "NMCD — UX Design Internship & Venture Redesigns",
+      category: "UX Diagnostics / Accessibility & Venture Redesigns",
+      tags: ["UX Design", "Heuristic Audit", "WCAG 2.1 AA", "Venture Studio", "Workshop Facilitation"],
+      subtitle: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures across a 4-month design internship.",
+      summary: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures across a 4-month design internship.",
+      desc: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures.",
+      heroImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      mediaUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      role: "UX Design Intern & Lead Usability Evaluator",
+      team: "NMCD Venture Studio, Venture Founders, Internship Supervisor",
+      date: "May – August 2026",
+      course: "NMCD Venture Studio Internship",
+      tools: "Figma, Nielsen Norman Group Framework, WCAG Contrast Checkers, HTML5/CSS3, Miro",
+      
+      hmwStatement: "How might we empower early-stage venture founders to eliminate conversion friction, achieve 100% WCAG AA compliance, and optimize lead capture funnels within their existing technical stack?",
+
+      overview: {
+        problem: "Early-stage small businesses and founders in the venture studio were facing high traffic drop-offs, accessibility compliance gaps, and fragmented user funnels, but lacked the resources for full-scale platform migrations.",
+        solution: "Conducted rigorous NN/g heuristic audits, refactored high-friction client landing pages (The Dynasty Shop & Sharrae Lyon), and facilitated founder alignment workshops.",
+        impact: "Achieved 100% WCAG AA accessibility compliance, >50% reduction in form friction, zero navigation loops, and delivered production-ready CSS blueprints."
+      },
+
+      quantitativeImpact: {
+        metric: "100% WCAG AA Compliance",
+        details: "Elevated key client touchpoints to full contrast compliance; >50% form friction reduction.",
+        pivotsCount: "Multi-Venture Studio Redesign & Handoff"
+      }
+    },
+    {
+      id: "sharrae-lyon",
+      num: "Case Study 02",
       eyebrow: "// case study 01 | conversion rate optimization & funnel redesign",
       title: "Sharrae Lyon — Creative Wellness Landing Page & Funnel Redesign",
       category: "CRO / Landing Page & Funnel Architecture",

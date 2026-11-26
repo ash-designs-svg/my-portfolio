@@ -6,6 +6,7 @@ import {
 import DynastyShopCaseStudy from './DynastyShopCaseStudy';
 import TinyTownCaseStudy from './TinyTownCaseStudy';
 import SharraeLyonCaseStudy from './SharraeLyonCaseStudy';
+import NmcdCaseStudy from './NmcdCaseStudy';
 
 export default function CaseStudyModal({ caseStudy, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
@@ -40,6 +41,33 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 2500);
   };
+
+  // Dedicated layout rendering for NMCD Internship
+  if (caseStudy?.id === 'nmcd-internship') {
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div
+          className="modal-container"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: '#FAF8F5',
+            color: '#1E293B',
+            borderRadius: '20px',
+            width: '96vw',
+            maxWidth: '1200px',
+            maxHeight: '92vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflowY: 'auto',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+            position: 'relative',
+          }}
+        >
+          <NmcdCaseStudy onClose={onClose} />
+        </div>
+      </div>
+    );
+  }
 
   // Dedicated layout rendering for Sharrae Lyon CRO
   if (caseStudy?.id === 'sharrae-lyon') {

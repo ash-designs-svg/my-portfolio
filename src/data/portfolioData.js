@@ -89,20 +89,28 @@ export const initialPortfolioData = {
 
   skills: {
     uxResearch: [
-      "Usability Testing", "Accessibility Auditing (WCAG 2.1 / AODA)", 
-      "Heuristic Evaluation", "User Persona Creation", 
-      "Task Flow Diagrams", "Scope & Feature Prioritization", 
-      "Information Architecture", "Interaction Design"
+      "Usability Testing",
+      "Accessibility Auditing (WCAG 2.1 / AODA)",
+      "Heuristic Evaluation",
+      "Scope & Feature Prioritization",
+      "Information Architecture",
+      "Interaction Design"
     ],
     designTools: [
-      "Figma (Component Libraries & Tokens)", "Adobe Photoshop", 
-      "Adobe Illustrator", "Adobe Premiere Pro", 
-      "Miro", "FigJam", "Canva"
+      "Figma",
+      "Figma Make",
+      "Adobe Illustrator",
+      "Adobe Firefly",
+      "Adobe Premiere Pro",
+      "Miro",
+      "Canva"
     ],
-    programming: [
-      "HTML5 / Modern CSS3", "JavaScript (ES6+)", 
-      "Java", "C# / .NET", "SQL Database Management", 
-      "Linux/Unix Administration", "Git Version Control"
+    aiPrototypingFrontend: [
+      "HTML5 / Modern CSS3",
+      "Google Antigravity",
+      "Lovable",
+      "Claude Code",
+      "GitHub & Vercel"
     ]
   },
 

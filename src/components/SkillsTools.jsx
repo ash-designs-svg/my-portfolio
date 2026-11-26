@@ -3,32 +3,53 @@ import { Search, PenTool, Code, Check } from 'lucide-react';
 
 export default function SkillsTools({ data }) {
   const skills = data?.skills || {};
-  const uxResearch = skills.uxResearch || [];
-  const designTools = skills.designTools || [];
-  const programming = skills.programming || [];
+  const uxResearch = skills.uxResearch || [
+    'Usability Testing',
+    'Accessibility Auditing (WCAG 2.1 / AODA)',
+    'Heuristic Evaluation',
+    'Scope & Feature Prioritization',
+    'Information Architecture',
+    'Interaction Design',
+  ];
+  const designTools = skills.designTools || [
+    'Figma',
+    'Figma Make',
+    'Adobe Illustrator',
+    'Adobe Firefly',
+    'Adobe Premiere Pro',
+    'Miro',
+    'Canva',
+  ];
+  const aiPrototypingFrontend = skills.aiPrototypingFrontend || [
+    'HTML5 / Modern CSS3',
+    'Google Antigravity',
+    'Lovable',
+    'Claude Code',
+    'GitHub & Vercel',
+  ];
 
   const categories = [
     {
-      title: "UX Research & Methodology",
+      title: 'UX Research & Methodology',
       icon: <Search size={22} color="var(--coral)" />,
       items: uxResearch,
-      color: "rgba(255, 90, 60, 0.1)",
-      borderColor: "rgba(255, 90, 60, 0.3)"
+      color: 'rgba(255, 90, 60, 0.1)',
+      borderColor: 'rgba(255, 90, 60, 0.3)',
     },
     {
-      title: "Design Software & Systems",
+      title: 'Design Software & Systems',
       icon: <PenTool size={22} color="var(--violet)" />,
       items: designTools,
-      color: "rgba(91, 61, 245, 0.1)",
-      borderColor: "rgba(91, 61, 245, 0.3)"
+      color: 'rgba(91, 61, 245, 0.1)',
+      borderColor: 'rgba(91, 61, 245, 0.3)',
     },
     {
-      title: "Development & Engineering",
+      title: 'AI Prototyping & Front-End',
       icon: <Code size={22} color="var(--emerald)" />,
-      items: programming,
-      color: "rgba(16, 185, 129, 0.1)",
-      borderColor: "rgba(16, 185, 129, 0.3)"
-    }
+      items: aiPrototypingFrontend,
+      color: 'rgba(16, 185, 129, 0.1)',
+      borderColor: 'rgba(16, 185, 129, 0.3)',
+    },
   ];
 
   return (
@@ -36,11 +57,11 @@ export default function SkillsTools({ data }) {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="eyebrow">04 / skills & toolkit</div>
+            <div className="eyebrow">04 / skills &amp; toolkit</div>
             <h2>Technical &amp;<br />Design Toolkit.</h2>
           </div>
           <p>
-            A multi-disciplinary stack combining strategic UX research, Figma design systems, and real programming capabilities.
+            A multi-disciplinary UX stack combining human-centred research, design systems, and rapid AI prototyping with front-end fluency.
           </p>
         </div>
 
@@ -64,6 +85,7 @@ export default function SkillsTools({ data }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
                   {cat.icon}
@@ -71,7 +93,7 @@ export default function SkillsTools({ data }) {
                 <h3 style={{ fontSize: '1.25rem', color: 'var(--text-main)' }}>{cat.title}</h3>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', flexGrow: 1 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignContent: 'flex-start', flexGrow: 1 }}>
                 {cat.items.map((item, i) => (
                   <div
                     key={i}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { initialPortfolioData } from './data/portfolioData';
 import CursorBlob from './components/CursorBlob';
 import Navbar from './components/Navbar';
@@ -15,13 +15,21 @@ import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
 
 export default function App() {
-  const [data, setData] = useState(() => {
-    const saved = localStorage.getItem('ashdeep_portfolio_data');
-    if (saved) {
-      try {
+  const [data, setData] = useState(initialPortfolioData);
+  const [theme, setTheme] = useState('dark');
+  const [selectedCaseStudy, setSelectedCaseStudyState] = useState(null);
+  const hasLoadedPrefs = useRef(false);
+
+  // Restore saved client preferences after hydration so initial client render matches SSR HTML
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    try {
+      const saved = window.localStorage.getItem('ashdeep_portfolio_data');
+      if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
-          return {
+          setData({
             ...initialPortfolioData,
             ...parsed,
             personalInfo: { ...initialPortfolioData.personalInfo, ...(parsed.personalInfo || {}) },
@@ -37,23 +45,25 @@ export default function App() {
             educationList: parsed.educationList?.length ? parsed.educationList : initialPortfolioData.educationList,
             testimonials: parsed.testimonials?.length ? parsed.testimonials : initialPortfolioData.testimonials,
             designProcess: parsed.designProcess?.length ? parsed.designProcess : initialPortfolioData.designProcess,
-          };
+          });
         }
-      } catch (e) {}
-    }
-    return initialPortfolioData;
-  });
+      }
+    } catch {}
 
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('ashdeep_portfolio_theme') || 'dark';
-  });
+    try {
+      const savedTheme = window.localStorage.getItem('ashdeep_portfolio_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        setTheme(savedTheme);
+      }
+    } catch {}
 
-  const [selectedCaseStudy, setSelectedCaseStudyState] = useState(null);
+    hasLoadedPrefs.current = true;
+  }, []);
 
   // 1. URL Deep-Linking & Routable Modal Architecture
   const handleSelectCaseStudy = (caseStudy, shouldPushState = true) => {
     setSelectedCaseStudyState(caseStudy);
-    if (shouldPushState) {
+    if (shouldPushState && typeof window !== 'undefined') {
       if (caseStudy) {
         const url = new URL(window.location);
         url.searchParams.set('project', caseStudy.id);
@@ -68,6 +78,8 @@ export default function App() {
 
   // Auto-open case study if direct URL project parameter is present
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get('project');
     if (projectId) {
@@ -93,14 +105,21 @@ export default function App() {
   }, [data]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('ashdeep_portfolio_theme', theme);
+    if (hasLoadedPrefs.current && typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem('ashdeep_portfolio_theme', theme);
+      } catch {}
+    }
   }, [theme]);
 
   // Scroll reveal IntersectionObserver
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
+    if (reduceMotion || typeof IntersectionObserver === 'undefined') {
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
       return;
     }

@@ -11,16 +11,16 @@ const MONOGRAM_ACCENTS = [
 
 export default function Testimonials({ data }) {
   const testimonials = data?.testimonials || [];
-  const [cardsPerView, setCardsPerView] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 860 ? 1 : 2
-  );
+  const [cardsPerView, setCardsPerView] = useState(2);
   const [currentIndex, setCurrentIndex] = useState(0);
   const touchStartX = useRef(null);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const handleResize = () => {
       setCardsPerView(window.innerWidth < 860 ? 1 : 2);
     };
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);

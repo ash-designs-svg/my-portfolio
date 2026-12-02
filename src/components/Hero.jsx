@@ -6,6 +6,10 @@ export default function Hero({ data }) {
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAnimated(true);
+      return;
+    }
     const timer = setTimeout(() => {
       setAnimated(true);
     }, 100);
@@ -32,7 +36,7 @@ export default function Hero({ data }) {
         <div className="hero-copy">
           {/* Status Tag */}
           <div
-            className="hero-tag"
+            className={`hero-tag hero-anim ${animated ? 'in' : ''}`}
             style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '13.5px',
@@ -42,8 +46,6 @@ export default function Hero({ data }) {
               gap: '10px',
               alignItems: 'center',
               marginBottom: '28px',
-              opacity: animated ? 1 : 0,
-              transform: animated ? 'translateY(0)' : 'translateY(14px)',
               transition: 'all .9s var(--ease)',
             }}
           >
@@ -53,14 +55,13 @@ export default function Hero({ data }) {
 
           {/* Main Name Headline */}
           <h1
+            className={`hero-anim ${animated ? 'in' : ''}`}
             style={{
               fontFamily: "'Fraunces', serif",
               fontSize: 'clamp(48px, 6.5vw, 94px)',
               lineHeight: 0.98,
               fontWeight: 500,
               color: 'var(--text-main)',
-              opacity: animated ? 1 : 0,
-              transform: animated ? 'translateY(0)' : 'translateY(24px)',
               transition: 'all .9s var(--ease)',
             }}
           >
@@ -81,14 +82,12 @@ export default function Hero({ data }) {
           {/* Roles */}
           {roles.length > 0 && (
             <div
-              className="hero-roles"
+              className={`hero-roles hero-anim ${animated ? 'in' : ''}`}
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: '10px',
                 marginTop: '28px',
-                opacity: animated ? 1 : 0,
-                transform: animated ? 'translateY(0)' : 'translateY(20px)',
                 transition: 'all .9s var(--ease)',
               }}
             >
@@ -114,7 +113,7 @@ export default function Hero({ data }) {
 
           {/* Quote */}
           <p
-            className="hero-quote"
+            className={`hero-quote hero-anim ${animated ? 'in' : ''}`}
             style={{
               marginTop: '34px',
               fontFamily: "'Fraunces', serif",
@@ -123,8 +122,6 @@ export default function Hero({ data }) {
               color: 'var(--text-muted)',
               maxWidth: '440px',
               lineHeight: '1.5',
-              opacity: animated ? 1 : 0,
-              transform: animated ? 'translateY(0)' : 'translateY(20px)',
               transition: 'all .9s var(--ease)',
             }}
           >
@@ -134,11 +131,9 @@ export default function Hero({ data }) {
 
         {/* Right Visual Headshot */}
         <div
-          className="hero-visual"
+          className={`hero-visual hero-anim ${animated ? 'in' : ''}`}
           style={{
             position: 'relative',
-            opacity: animated ? 1 : 0,
-            transform: animated ? 'translateY(0) scale(1)' : 'translateY(30px) scale(.96)',
             transition: 'all .9s var(--ease)',
             display: 'flex',
             justifyContent: 'center',

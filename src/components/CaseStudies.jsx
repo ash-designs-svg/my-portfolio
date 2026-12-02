@@ -106,8 +106,14 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                     {item.desc || item.subtitle}
                   </p>
 
-                  <button
-                    onClick={() => onSelectCaseStudy(item)}
+                  <a
+                    href={`/?project=${item.id}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onSelectCaseStudy(item);
+                      }
+                    }}
                     className="work-link"
                     style={{
                       display: 'inline-flex',
@@ -127,7 +133,7 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                   >
                     <Eye size={15} color="var(--coral)" />
                     <span>Explore Case Study →</span>
-                  </button>
+                  </a>
                 </div>
 
                 {/* Media Image Column */}

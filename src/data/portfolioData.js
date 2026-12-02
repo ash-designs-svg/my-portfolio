@@ -295,8 +295,8 @@ export const initialPortfolioData = {
 
     {
       id: "the-dynasty-shop",
-      num: "Case Study 02",
-      eyebrow: "// case study 02 | e-commerce accessibility & usability overhaul",
+      num: "Case Study 03",
+      eyebrow: "// case study 03 | e-commerce accessibility & usability overhaul",
       title: "The Dynasty Shop — Usability & WCAG 2.1 Overhaul",
       category: "Usability Audit / WCAG 2.1 AA Accessibility",
       tags: ["UX/UI Design", "WCAG 2.1 AA Accessibility", "Usability Audit", "E-Commerce Architecture"],
@@ -328,8 +328,8 @@ export const initialPortfolioData = {
 
     {
       id: "tiny-town-ar",
-      num: "Case Study 03",
-      eyebrow: "// case study 03 | augmented reality ux",
+      num: "Case Study 04",
+      eyebrow: "// case study 04 | augmented reality ux",
       title: "Tiny Town AR | Bridging Architecture & Storytelling",
       category: "Augmented Reality (AR) / UX Research",
       tags: ["UX/UI Design", "AR / Storytelling", "Accessibility", "Usability Audit"],

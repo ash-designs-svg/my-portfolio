@@ -440,3 +440,115 @@ section {
   #blob { display: none; }
   .marquee { animation: none !important; }
 }
+
+/* ---------- CASE STUDY 9-SECTION STANDARDIZED LAYOUT ---------- */
+.cs-shell {
+  background: #141417;
+  color: #f8fafc;
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100%;
+  width: 100%;
+  line-height: 1.7;
+}
+
+.cs-mobile-bar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(20, 20, 23, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+}
+
+.cs-mobile-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 10px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.cs-mobile-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-layout {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.cs-sidebar {
+  display: none;
+}
+
+.cs-main {
+  min-width: 0;
+  max-width: 768px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.cs-main section.cs-section {
+  padding: 0;
+  border-top: none;
+  scroll-margin-top: 96px;
+}
+
+.cs-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 16px;
+}
+
+.cs-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cs-three-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .cs-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cs-mobile-bar {
+    display: none;
+  }
+  .cs-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px;
+    padding: 48px 24px;
+    align-items: start;
+  }
+  .cs-sidebar {
+    display: block;
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+  .cs-nav {
+    border-left: 1px solid #1e293b;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}

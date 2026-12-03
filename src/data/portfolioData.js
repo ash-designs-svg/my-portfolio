@@ -127,6 +127,14 @@ export const initialPortfolioData = {
     },
     {
       company: "HumberMentors (Humber Polytechnic First Year Experience)",
+      role: "Senior Peer Mentor",
+      period: "2026",
+      location: "Toronto, ON",
+      badge: "Volunteer Experience",
+      description: "Support first-year student community building and campus engagement, guiding peers and organizing two student events."
+    },
+    {
+      company: "HumberMentors (Humber Polytechnic First Year Experience)",
       role: "Design System Lead",
       period: "2026",
       location: "Toronto, ON",

@@ -37,8 +37,8 @@ export default function App() {
             caseStudies: parsed.caseStudies?.length
               ? [
                   ...parsed.caseStudies.map((savedCs) =>
-                    savedCs.id === 'the-dynasty-shop'
-                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === 'the-dynasty-shop') || savedCs
+                    savedCs.id === 'the-dynasty-shop' || savedCs.id === 'nmcd-internship'
+                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === savedCs.id) || savedCs
                       : savedCs
                   ),
                   ...initialPortfolioData.caseStudies.filter(
@@ -137,7 +137,9 @@ export default function App() {
         ? 'Botanicus Case Study — Art You Walk With | Ashdeep Designs'
         : selectedCaseStudy.id === 'the-dynasty-shop'
           ? 'Dynasty Shop Case Study | Ashdeep Designs'
-          : `${selectedCaseStudy.title} | Ashdeep Designs`
+          : selectedCaseStudy.id === 'nmcd-internship'
+            ? 'NMCD Internship Case Study | Ashdeep Designs'
+            : `${selectedCaseStudy.title} | Ashdeep Designs`
       : defaultTitle;
     const description = selectedCaseStudy
       ? selectedCaseStudy.summary || selectedCaseStudy.desc || defaultDescription
@@ -225,6 +227,12 @@ export default function App() {
         <CaseStudyModal
           caseStudy={selectedCaseStudy}
           onClose={() => handleSelectCaseStudy(null, true)}
+          onSelectProjectId={(projectId) => {
+            const target = data.caseStudies?.find((cs) => cs.id === projectId);
+            if (target) {
+              handleSelectCaseStudy(target, true);
+            }
+          }}
         />
       )}
     </div>

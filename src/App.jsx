@@ -36,7 +36,11 @@ export default function App() {
             skills: { ...initialPortfolioData.skills, ...(parsed.skills || {}) },
             caseStudies: parsed.caseStudies?.length
               ? [
-                  ...parsed.caseStudies,
+                  ...parsed.caseStudies.map((savedCs) =>
+                    savedCs.id === 'the-dynasty-shop'
+                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === 'the-dynasty-shop') || savedCs
+                      : savedCs
+                  ),
                   ...initialPortfolioData.caseStudies.filter(
                     (cs) => !parsed.caseStudies.some((savedCs) => savedCs.id === cs.id)
                   ),
@@ -131,7 +135,9 @@ export default function App() {
     const title = selectedCaseStudy
       ? selectedCaseStudy.id === 'botanicus-art-ensemble'
         ? 'Botanicus Case Study — Art You Walk With | Ashdeep Designs'
-        : `${selectedCaseStudy.title} | Ashdeep Designs`
+        : selectedCaseStudy.id === 'the-dynasty-shop'
+          ? 'Dynasty Shop Case Study | Ashdeep Designs'
+          : `${selectedCaseStudy.title} | Ashdeep Designs`
       : defaultTitle;
     const description = selectedCaseStudy
       ? selectedCaseStudy.summary || selectedCaseStudy.desc || defaultDescription

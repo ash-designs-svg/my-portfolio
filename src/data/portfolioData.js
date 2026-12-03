@@ -296,33 +296,36 @@ export const initialPortfolioData = {
     {
       id: "the-dynasty-shop",
       num: "Case Study 03",
-      eyebrow: "// case study 03 | e-commerce accessibility & usability overhaul",
-      title: "The Dynasty Shop — Usability & WCAG 2.1 Overhaul",
-      category: "Usability Audit / WCAG 2.1 AA Accessibility",
-      tags: ["UX/UI Design", "WCAG 2.1 AA Accessibility", "Usability Audit", "E-Commerce Architecture"],
-      subtitle: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction, resolve navigation loops, and streamline service booking flows.",
-      summary: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction, resolve navigation loops, and streamline service booking flows without requiring a costly total platform migration.",
-      desc: "An end-to-end usability and WCAG 2.1 accessibility overhaul of The Dynasty Shop web platform to eliminate conversion friction and navigation loops.",
-      heroImage: "https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=1200&q=80",
-      mediaUrl: "https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=1200&q=80",
-      role: "Lead UX Designer & Usability Evaluator",
-      team: "Business Founder (Monique), UX Internship Supervisor (Nik-Keisha), NMCD Venture Team",
+      eyebrow: "// case study 03 | shopify ux & wcag 2.1 audit",
+      title: "The Dynasty Shop | Pretty in Pink, Hard to Read",
+      category: "Usability Audit / WCAG 2.1 AA · Shopify",
+      tags: ["UX Audit", "WCAG 2.1 AA", "Shopify", "E-Commerce"],
+      subtitle: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
+      summary: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
+      desc: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
+      heroImage: "/images/dynasty/l-home.webp",
+      mediaUrl: "/images/dynasty/l-home.webp",
+      heroImageAlt: "The Dynasty Shop home page today: a pink hero with the heading Feminine Wellness and Intimate Care and a Find Your Essentials button.",
+      mediaWidth: 900,
+      mediaHeight: 562,
+      role: "Lead UX designer & evaluator",
+      team: "Monique Evans, founder · Nik-Keisha Moodie, supervisor",
       date: "July – August 2026",
-      course: "NMCD Inc. Client Engagement",
-      tools: "Figma, NN/g Usability Framework, WebAIM Contrast Checker, HTML5/CSS3",
+      course: "NMCD Inc. UX internship",
+      tools: "Figma, WebAIM, HTML/CSS",
       
       hmwStatement: "When seeking natural feminine wellness remedies or booking holistic care treatments, how might we help users evaluate product benefits, verify safety information, and reserve appointments with confidence without navigating confusing loops or deciphering hard-to-read text?",
 
       overview: {
-        problem: "High traffic drop-offs across catalog and booking funnels caused by low-contrast UI elements failing accessibility standards (1.4:1 ratio), misleading navigation loops, and fragmented service booking paths.",
-        solution: "High-contrast accessible design system with solid #831843 interactive components, streamlined e-commerce taxonomy, single-view treatment menu, and scannable educational resource feed.",
-        impact: "Achieved 100% WCAG 2.1 AA compliance (contrast 7.8:1), 0% navigation loops, and 100% stakeholder buy-in."
+        problem: "Pale pink buttons were hard to read (2.0:1 contrast), a \"Home Page\" tile inside the shop sent shoppers back to the start, and two booking buttons led to the same calendar.",
+        solution: "Audited 5 pages against the NN/g usability heuristics and WCAG 2.1, ranked 11 issues by severity, and designed fixes for every page in her existing Shopify theme.",
+        impact: "Button contrast went from 2.0:1 to 9.6:1, the shop loop is gone, and Monique has since put many of the fixes live on her store."
       },
 
       quantitativeImpact: {
-        metric: "100% WCAG 2.1 AA Compliance",
-        details: "Raised button contrast ratios from 1.4:1 to 7.8:1; 0% navigation loops achieved.",
-        pivotsCount: "3 Major UX Pivots Implemented"
+        metric: "2.0:1 → 9.6:1 Button Contrast · 0 Loops",
+        details: "Raised button contrast ratios from 2.0:1 to 9.6:1 across Shopify templates and ranked 11 audit issues.",
+        pivotsCount: "11 Audit Issues Ranked · Many Fixes Live"
       }
     },
 

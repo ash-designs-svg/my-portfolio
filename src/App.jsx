@@ -34,7 +34,14 @@ export default function App() {
             ...parsed,
             personalInfo: { ...initialPortfolioData.personalInfo, ...(parsed.personalInfo || {}) },
             skills: { ...initialPortfolioData.skills, ...(parsed.skills || {}) },
-            caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : initialPortfolioData.caseStudies,
+            caseStudies: parsed.caseStudies?.length
+              ? [
+                  ...parsed.caseStudies,
+                  ...initialPortfolioData.caseStudies.filter(
+                    (cs) => !parsed.caseStudies.some((savedCs) => savedCs.id === cs.id)
+                  ),
+                ]
+              : initialPortfolioData.caseStudies,
             experience: parsed.experience?.length ? parsed.experience : initialPortfolioData.experience,
             leadershipExperience: parsed.leadershipExperience?.length ? parsed.leadershipExperience : initialPortfolioData.leadershipExperience,
             education: parsed.education?.length ? parsed.education : initialPortfolioData.education,
@@ -113,6 +120,29 @@ export default function App() {
       } catch {}
     }
   }, [theme]);
+
+  // Keep document title and meta description in sync when a case study modal is open
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const defaultTitle = 'Ashdeep Designs — UX Designer & Computer Programmer';
+    const defaultDescription =
+      'Personal Portfolio & UX Case Studies for Ashdeep Kaur Sehmbi. UX Designer & Computer Programmer based in Toronto.';
+
+    const title = selectedCaseStudy
+      ? selectedCaseStudy.id === 'botanicus-art-ensemble'
+        ? 'Botanicus Case Study — Art You Walk With | Ashdeep Designs'
+        : `${selectedCaseStudy.title} | Ashdeep Designs`
+      : defaultTitle;
+    const description = selectedCaseStudy
+      ? selectedCaseStudy.summary || selectedCaseStudy.desc || defaultDescription
+      : defaultDescription;
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', description);
+    }
+  }, [selectedCaseStudy]);
 
   // Scroll reveal IntersectionObserver
   useEffect(() => {

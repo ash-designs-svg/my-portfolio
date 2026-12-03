@@ -154,7 +154,10 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                 >
                   <img
                     src={item.mediaUrl || item.heroImage}
-                    alt={item.title}
+                    alt={item.heroImageAlt || item.title}
+                    width={item.mediaWidth || undefined}
+                    height={item.mediaHeight || undefined}
+                    loading={item.id === 'botanicus-art-ensemble' ? 'lazy' : undefined}
                     style={{
                       width: '100%',
                       height: '100%',

@@ -23,7 +23,10 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     };
   }, [onClose]);
 
-  const isCustomTheme = caseStudy?.id === 'botanicus-art-ensemble' || caseStudy?.id === 'the-dynasty-shop';
+  const isCustomTheme =
+    caseStudy?.id === 'botanicus-art-ensemble' ||
+    caseStudy?.id === 'the-dynasty-shop' ||
+    caseStudy?.id === 'sharrae-lyon';
 
   const renderCaseStudy = () => {
     switch (caseStudy?.id) {

@@ -37,8 +37,8 @@ export default function App() {
             caseStudies: parsed.caseStudies?.length
               ? [
                   ...parsed.caseStudies.map((savedCs) =>
-                    savedCs.id === 'the-dynasty-shop'
-                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === 'the-dynasty-shop') || savedCs
+                    savedCs.id === 'the-dynasty-shop' || savedCs.id === 'sharrae-lyon'
+                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === savedCs.id) || savedCs
                       : savedCs
                   ),
                   ...initialPortfolioData.caseStudies.filter(
@@ -137,7 +137,9 @@ export default function App() {
         ? 'Botanicus Case Study — Art You Walk With | Ashdeep Designs'
         : selectedCaseStudy.id === 'the-dynasty-shop'
           ? 'Dynasty Shop Case Study | Ashdeep Designs'
-          : `${selectedCaseStudy.title} | Ashdeep Designs`
+          : selectedCaseStudy.id === 'sharrae-lyon'
+            ? 'Story as Medicine Case Study — Sharrae Lyon | Ashdeep Designs'
+            : `${selectedCaseStudy.title} | Ashdeep Designs`
       : defaultTitle;
     const description = selectedCaseStudy
       ? selectedCaseStudy.summary || selectedCaseStudy.desc || defaultDescription

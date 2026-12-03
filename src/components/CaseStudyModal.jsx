@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import NmcdCaseStudy from './NmcdCaseStudy';
 import SharraeLyonCaseStudy from './SharraeLyonCaseStudy';
 import DynastyShopCaseStudy from './DynastyShopCaseStudy';
@@ -6,7 +6,9 @@ import TinyTownCaseStudy from './TinyTownCaseStudy';
 import BotanicusCaseStudy from './BotanicusCaseStudy';
 import StandaloneCaseStudyPage from './StandaloneCaseStudyPage';
 
-export default function CaseStudyModal({ caseStudy, onClose }) {
+export default function CaseStudyModal({ caseStudy, onClose, onSelectProjectId }) {
+  const containerRef = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -23,15 +25,20 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     };
   }, [onClose]);
 
+  useEffect(() => {
+    containerRef.current?.scrollTo({ top: 0 });
+  }, [caseStudy?.id]);
+
   const isCustomTheme =
     caseStudy?.id === 'botanicus-art-ensemble' ||
     caseStudy?.id === 'the-dynasty-shop' ||
-    caseStudy?.id === 'sharrae-lyon';
+    caseStudy?.id === 'sharrae-lyon' ||
+    caseStudy?.id === 'nmcd-internship';
 
   const renderCaseStudy = () => {
     switch (caseStudy?.id) {
       case 'nmcd-internship':
-        return <NmcdCaseStudy onClose={onClose} />;
+        return <NmcdCaseStudy onClose={onClose} onSelectProjectId={onSelectProjectId} />;
       case 'sharrae-lyon':
         return <SharraeLyonCaseStudy onClose={onClose} />;
       case 'the-dynasty-shop':
@@ -48,6 +55,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
+        ref={containerRef}
         className="modal-container"
         onClick={(e) => e.stopPropagation()}
         style={{

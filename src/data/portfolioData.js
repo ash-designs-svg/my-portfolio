@@ -231,33 +231,36 @@ export const initialPortfolioData = {
     {
       id: "nmcd-internship",
       num: "Case Study 01",
-      eyebrow: "// case study 01 | venture studio ux & accessibility",
-      title: "NMCD — UX Design Internship & Venture Redesigns",
-      category: "UX Diagnostics / Accessibility & Venture Redesigns",
-      tags: ["UX Design", "Heuristic Audit", "WCAG 2.1 AA", "Venture Studio", "Workshop Facilitation"],
-      subtitle: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures across a 4-month design internship.",
-      summary: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures across a 4-month design internship.",
-      desc: "Spearheaded end-to-end user experience diagnostics, website accessibility audits, client landing page redesigns, and collaborative stakeholder workshops for early-stage business ventures.",
-      heroImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
-      mediaUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
-      role: "UX Design Intern & Lead Usability Evaluator",
-      team: "NMCD Venture Studio, Venture Founders, Internship Supervisor",
-      date: "May – August 2026",
-      course: "NMCD Venture Studio Internship",
-      tools: "Figma, Nielsen Norman Group Framework, WCAG Contrast Checkers, HTML5/CSS3, Miro",
-      
-      hmwStatement: "How might we empower early-stage venture founders to eliminate conversion friction, achieve 100% WCAG AA compliance, and optimize lead capture funnels within their existing technical stack?",
+      eyebrow: "// case study 01 | ux research & design system",
+      title: "NMCD Inc. | UX Design Internship",
+      category: "UX Research / Usability Testing & Design System",
+      tags: ["UX Research", "Usability Testing", "Design System", "Workshop Facilitation"],
+      subtitle: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
+      summary: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
+      desc: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
+      heroImage: "/images/nmcd/w-hero.webp",
+      mediaUrl: "/images/nmcd/w-hero.webp",
+      heroImageAlt: "Redesigned NMCD landing page with Nik-Keisha Moodie on a deep navy hero.",
+      mediaWidth: 900,
+      mediaHeight: 563,
+      role: "UX Design Intern",
+      team: "NMCD Inc., founder Nik-Keisha Moodie",
+      date: "Mar–Aug 2026, 224 hours",
+      course: "NMCD Inc. UX Internship",
+      tools: "Figma, Trello, GoHighLevel page builder",
+
+      hmwStatement: "How might we make every NMCD page readable for everyone, clear about the one next step, and safe-feeling to fill in, using tools a small team can maintain without a developer?",
 
       overview: {
-        problem: "Early-stage small businesses and founders in the venture studio were facing high traffic drop-offs, accessibility compliance gaps, and fragmented user funnels, but lacked the resources for full-scale platform migrations.",
-        solution: "Conducted rigorous NN/g heuristic audits, refactored high-friction client landing pages (The Dynasty Shop & Sharrae Lyon), and facilitated founder alignment workshops.",
-        impact: "Achieved 100% WCAG AA accessibility compliance, >50% reduction in form friction, zero navigation loops, and delivered production-ready CSS blueprints."
+        problem: "NMCD's pages had low-contrast buttons, two competing calls to action and hard-to-scan text. The same problems showed up across its sister sites and the founders it supports.",
+        solution: "Built a design system, audited and redesigned the landing page, tested it with 4 people, reviewed 3 ecosystem sites, redesigned a program application form and ran a UX workshop for founders.",
+        impact: "Testers rated the redesigned page 4.8 out of 5. Each ecosystem site got a written fix list, and two client ventures got full audits and redesigns."
       },
 
       quantitativeImpact: {
-        metric: "100% WCAG AA Compliance",
-        details: "Elevated key client touchpoints to full contrast compliance; >50% form friction reduction.",
-        pivotsCount: "Multi-Venture Studio Redesign & Handoff"
+        metric: "4.8/5 Ease of Use · 224 Hours",
+        details: "Evaluated by 4 usability test participants across 22 weeks; 3 ecosystem sites reviewed and 2 client ventures audited and redesigned.",
+        pivotsCount: "Design System · Ecosystem Reviews · Founder Workshop"
       }
     },
     {

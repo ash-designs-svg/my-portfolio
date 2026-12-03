@@ -18,7 +18,7 @@ export default function About({ data }) {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="eyebrow">03 / about</div>
+            <div className="eyebrow">02 / about</div>
             <h2>Structured thinking,<br />designed with care.</h2>
           </div>
           <p>

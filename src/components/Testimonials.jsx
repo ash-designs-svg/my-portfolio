@@ -79,7 +79,7 @@ export default function Testimonials({ data }) {
         <div className="section-head reveal" style={{ marginBottom: '44px' }}>
           <div>
             <div className="eyebrow" style={{ color: 'var(--coral)' }}>
-              02 / testimonials
+              03 / testimonials
             </div>
             <h2 style={{ color: '#ffffff' }}>
               What people say<br />after working together.

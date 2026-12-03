@@ -164,8 +164,13 @@
 
 .botanicus-cs .hero .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
   position: relative;
+}
+
+.botanicus-cs .hero .wrap > * {
+  min-width: 0;
 }
 
 @media (min-width: 920px) {
@@ -223,7 +228,7 @@
 
 .botanicus-cs .facts dt {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #E3B13C;
@@ -265,7 +270,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   border-bottom: 1px solid #E5DEC9;
 }
@@ -317,7 +322,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   font-weight: 500;
   background: #E3B13C;
@@ -452,7 +457,7 @@
 .botanicus-cs .tag {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 3px 8px;
@@ -537,7 +542,7 @@
 }
 
 .botanicus-cs .mini .trust span {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 5px 9px;
   border: 1px solid #E5DEC9;
@@ -574,7 +579,7 @@
   z-index: 1;
   color: #FAF7F0;
   font-style: normal;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -690,7 +695,7 @@
   bottom: 14px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: rgba(14, 26, 20, 0.85);
@@ -771,7 +776,7 @@
 
 .botanicus-cs .persona dt {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--clay);
@@ -928,7 +933,7 @@
 
 .botanicus-cs .sw .ratio {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #2E6B45;
 }
 
@@ -1167,6 +1172,7 @@
 /* side nav layout */
 .botanicus-cs .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   padding-block: 8px 40px;
 }
@@ -1394,7 +1400,7 @@
 
 .botanicus-cs .bm thead th {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1451,7 +1457,7 @@
 
 .botanicus-cs .stage {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1533,7 +1539,7 @@
   top: 10px;
   left: 10px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: #A3271E;
@@ -1574,5 +1580,31 @@
     to {
       background-position: 100% 100%;
     }
+  }
+}
+
+@media (max-width: 600px) {
+  .botanicus-cs .card,
+  .botanicus-cs .opt,
+  .botanicus-cs .issue .body,
+  .botanicus-cs .quote,
+  .botanicus-cs .reflect div,
+  .botanicus-cs .persona,
+  .botanicus-cs .pillar,
+  .botanicus-cs .rule {
+    padding: 16px;
+  }
+
+  .botanicus-cs .hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .botanicus-cs .side .back,
+  .botanicus-cs .side ol a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

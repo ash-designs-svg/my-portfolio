@@ -36,9 +36,10 @@ export default function Experience({ data }) {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 20px',
+                minHeight: '44px',
                 borderRadius: '100px',
                 border: activeTab === tab.id ? '1px solid var(--coral)' : '1px solid var(--line)',
-                background: activeTab === tab.id ? 'rgba(255, 90, 60, 0.15)' : 'transparent',
+                background: activeTab === tab.id ? 'rgba(184, 64, 31, 0.12)' : 'transparent',
                 color: activeTab === tab.id ? 'var(--coral)' : 'var(--text-muted)',
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: '600',
@@ -69,7 +70,7 @@ export default function Experience({ data }) {
                     <div style={{ fontSize: '1rem', color: 'var(--coral)', fontWeight: '600' }}>{item.institution}</div>
                   </div>
                   
-                  <div style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontFamily: "'JetBrains Mono', monospace", display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--grey)', fontFamily: "'JetBrains Mono', monospace", display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <Calendar size={14} /> {item.period} • {item.location}
                   </div>
                 </div>

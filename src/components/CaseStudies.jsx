@@ -2,7 +2,7 @@ import React from 'react';
 import { Eye, Tag } from 'lucide-react';
 
 export default function CaseStudies({ data, onSelectCaseStudy }) {
-  const caseStudies = data?.caseStudies || [];
+  const caseStudies = (data?.caseStudies || []).filter((item) => !item.hidden);
 
   return (
     <section id="work">
@@ -11,11 +11,11 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
           <div>
             <div className="eyebrow">01 / selected work</div>
             <h2 style={{ fontSize: 'clamp(34px,4.5vw,56px)', fontWeight: 500, lineHeight: 1.05, color: 'var(--text-main)' }}>
-              Case studies in<br />context.
+              Real clients, real<br />constraints.
             </h2>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            A curated selection of interaction design, AR experiences, and behavioral psychology case studies.
+            Accessibility audits and redesigns for a coaching company, two small businesses and a non-profit, from research to handoff.
           </p>
         </div>
 
@@ -51,7 +51,6 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                       marginBottom: '10px',
                       display: 'block',
                       letterSpacing: '0.04em',
-                      opacity: 0.9,
                     }}
                   >
                     {item.num || `Case Study 0${index + 1}`}
@@ -79,15 +78,15 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                           gap: '6px',
                           padding: '5px 13px',
                           borderRadius: '100px',
-                          background: 'rgba(255, 90, 60, 0.08)',
-                          border: '1px solid rgba(255, 90, 60, 0.22)',
-                          color: 'var(--text-main)',
+                          background: 'rgba(184, 64, 31, 0.08)',
+                          border: '1px solid rgba(184, 64, 31, 0.25)',
+                          color: 'var(--coral)',
                           fontSize: '12px',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontWeight: 500,
                         }}
                       >
-                        <Tag size={11} color="var(--coral)" />
+                        <Tag size={12} color="var(--coral)" />
                         {tagText}
                       </span>
                     ))}
@@ -99,19 +98,44 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                       color: 'var(--text-muted)',
                       fontSize: '15.5px',
                       maxWidth: '440px',
-                      marginBottom: '24px',
+                      marginBottom: item.outcomeLine ? '16px' : '24px',
                       lineHeight: '1.65',
                     }}
                   >
                     {item.desc || item.subtitle}
                   </p>
 
+                  {item.outcomeLine && (
+                    <div style={{ marginBottom: '18px' }}>
+                      <p
+                        className="work-outcome"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          fontSize: '13.5px',
+                          fontWeight: 600,
+                          color: 'var(--text-main)',
+                          background: 'rgba(184, 64, 31, 0.08)',
+                          borderLeft: '3px solid var(--coral)',
+                          borderRadius: '0 8px 8px 0',
+                          padding: '6px 12px',
+                          margin: 0,
+                          maxWidth: '460px',
+                          lineHeight: 1.45,
+                        }}
+                      >
+                        {item.outcomeLine}
+                      </p>
+                    </div>
+                  )}
+
                   <a
                     href={`/?project=${item.id}`}
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
-                        onSelectCaseStudy(item);
+                        onSelectCaseStudy(item, e.currentTarget);
                       }
                     }}
                     className="work-link"
@@ -119,13 +143,14 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '8px',
+                      minHeight: '24px',
+                      padding: '4px 0',
                       fontFamily: "'Space Grotesk', sans-serif",
                       fontSize: '14px',
                       fontWeight: 600,
                       background: 'none',
                       border: 'none',
                       borderBottom: '2px solid var(--coral)',
-                      paddingBottom: '4px',
                       color: 'var(--text-main)',
                       cursor: 'pointer',
                       transition: 'all 0.25s ease',
@@ -153,21 +178,16 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                   onClick={() => onSelectCaseStudy(item)}
                 >
                   <img
-                    src={item.mediaUrl || item.heroImage}
-                    alt={item.heroImageAlt || item.title}
+                    src={item.cardImage || item.mediaUrl || item.heroImage}
+                    alt={item.cardImageAlt || item.heroImageAlt || item.title}
                     width={item.mediaWidth || undefined}
                     height={item.mediaHeight || undefined}
-                    loading={
-                      item.id === 'botanicus-art-ensemble' ||
-                      item.id === 'the-dynasty-shop' ||
-                      item.id === 'sharrae-lyon'
-                        ? 'lazy'
-                        : undefined
-                    }
+                    loading={index > 0 ? 'lazy' : undefined}
                     style={{
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
+                      objectPosition: 'top center',
                       transition: 'transform .7s var(--ease)',
                     }}
                     onMouseEnter={(e) => (e.target.style.transform = 'scale(1.06)')}

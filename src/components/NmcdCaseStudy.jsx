@@ -286,6 +286,7 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
   const tabRefs = useRef([]);
   const [activeSection, setActiveSection] = useState('overview');
   const [auditFilter, setAuditFilter] = useState('all');
+  const [showAllFindings, setShowAllFindings] = useState(false);
   const [activeTab, setActiveTab] = useState('land');
 
   useEffect(() => {
@@ -356,9 +357,11 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
     }
   };
 
-  const visibleIssues = AUDIT_ISSUES.filter(
+  const matchingIssues = AUDIT_ISSUES.filter(
     (issue) => auditFilter === 'all' || issue.screen === auditFilter
   );
+  const visibleIssues =
+    auditFilter === 'all' && !showAllFindings ? matchingIssues.slice(0, 4) : matchingIssues;
   const screenCounts = visibleIssues.reduce(
     (acc, issue) => {
       acc[issue.screen] += 1;
@@ -369,7 +372,10 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
   const countParts = [];
   if (screenCounts.d) countParts.push(`${screenCounts.d} desktop`);
   if (screenCounts.m) countParts.push(`${screenCounts.m} mobile`);
-  const countSummary = `Showing ${visibleIssues.length} of ${AUDIT_ISSUES.length}: ${countParts.join(', ')}.`;
+  const countSummary =
+    auditFilter === 'all' && !showAllFindings
+      ? `Showing ${visibleIssues.length} of ${AUDIT_ISSUES.length}: ${countParts.join(', ')} (expand to view all 11).`
+      : `Showing ${visibleIssues.length} of ${AUDIT_ISSUES.length}: ${countParts.join(', ')}.`;
 
   const handleTabKeyDown = (e, index) => {
     const k = e.key;
@@ -401,11 +407,11 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
         Skip to the case study
       </a>
 
-      <header className="hero" aria-labelledby="title">
+      <header className="hero" aria-labelledby="nmcd-title">
         <div className="wrap">
           <div>
             <p className="label">Case study · UX Design Internship · March–August 2026</p>
-            <h1 id="title">
+            <h1 id="nmcd-title" tabIndex={-1}>
               NMCD Inc.: <em>making the front door easier to walk through.</em>
             </h1>
             <p className="sub">
@@ -474,9 +480,16 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
       <div className="layout wrap">
         <aside className="side">
           <nav ref={navRef} aria-label="Case study sections">
-            <button type="button" className="back" onClick={onClose}>
+            <a
+              className="back"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onClose?.();
+              }}
+            >
               ← Back to all projects
-            </button>
+            </a>
             <ol id="sideNav">
               {SECTIONS.map((sec) => (
                 <li key={sec.id}>
@@ -699,8 +712,11 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
                 {countSummary}
               </p>
               <div className="issues" id="issues">
-                {AUDIT_ISSUES.map((issue) => {
-                  const isVisible = auditFilter === 'all' || issue.screen === auditFilter;
+                {AUDIT_ISSUES.map((issue, idx) => {
+                  const isVisible =
+                    auditFilter === 'all'
+                      ? showAllFindings || idx < 4
+                      : issue.screen === auditFilter;
                   return (
                     <article key={issue.id} className="issue" hidden={!isVisible}>
                       <div className="body">
@@ -718,6 +734,19 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
                   );
                 })}
               </div>
+              {auditFilter === 'all' && (
+                <div style={{ marginTop: '18px' }}>
+                  <button
+                    type="button"
+                    className="findings-toggle"
+                    aria-expanded={showAllFindings}
+                    aria-controls="issues"
+                    onClick={() => setShowAllFindings((prev) => !prev)}
+                  >
+                    {showAllFindings ? 'Show fewer findings' : 'Show all 11 findings'}
+                  </button>
+                </div>
+              )}
 
               <h3 className="subh">Usability testing</h3>
               <div className="score">

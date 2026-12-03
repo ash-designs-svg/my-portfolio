@@ -387,7 +387,7 @@ export default function SharraeLyonCaseStudy({ onClose }) {
         <div className="wrap">
           <div>
             <p className="label">Case study · NMCD Inc. UX internship · May–June 2026</p>
-            <h1 id="sharrae-title">
+            <h1 id="sharrae-title" tabIndex={-1}>
               Story as Medicine: <em>six buttons, one next step.</em>
             </h1>
             <p className="sub">

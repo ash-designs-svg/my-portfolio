@@ -171,7 +171,12 @@
 
 .sharrae-cs .hero .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
+}
+
+.sharrae-cs .hero .wrap > * {
+  min-width: 0;
 }
 
 @media (min-width: 920px) {
@@ -229,7 +234,7 @@
 
 .sharrae-cs .facts dt {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--deep-acc);
@@ -268,7 +273,7 @@
   background: #2A1520;
   padding: 6px 10px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #D7B6C6;
 }
 
@@ -560,7 +565,7 @@
 
 .sharrae-cs .sev {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 3px 9px;
@@ -712,7 +717,7 @@
 .sharrae-cs .phtable thead th,
 .sharrae-cs .diff thead th {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -770,7 +775,7 @@
   left: 10px;
   z-index: 1;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: #1E293B;
@@ -890,6 +895,7 @@
 /* side nav layout */
 .sharrae-cs .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   padding-block: 8px 40px;
 }
@@ -1022,5 +1028,31 @@
 
   .sharrae-cs .side nav {
     padding: 8px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sharrae-cs .card,
+  .sharrae-cs .opt,
+  .sharrae-cs .issue .body,
+  .sharrae-cs .quote,
+  .sharrae-cs .reflect div,
+  .sharrae-cs .one,
+  .sharrae-cs .wall,
+  .sharrae-cs .principles li {
+    padding: 16px;
+  }
+
+  .sharrae-cs .hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .sharrae-cs .side .back,
+  .sharrae-cs .side ol a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

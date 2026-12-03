@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 export default function Hero({ data }) {
   const personalInfo = data?.personalInfo || {};
-  const roles = personalInfo.roles || [];
+  const roles = personalInfo.roles || ['UX Designer', 'Accessibility (WCAG 2.1)', 'Design + Front-End'];
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
@@ -49,7 +49,17 @@ export default function Hero({ data }) {
               transition: 'all .9s var(--ease)',
             }}
           >
-            <span style={{ fontSize: '9px', color: 'var(--coral)' }}>●</span>
+            <span
+              aria-hidden="true"
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: 'var(--coral)',
+                display: 'inline-block',
+                flexShrink: 0,
+              }}
+            />
             {personalInfo.status || 'open to ux / product design roles'}
           </div>
 
@@ -127,6 +137,31 @@ export default function Hero({ data }) {
           >
             {personalInfo.tagline || '“Designing intuitive, accessible digital experiences—backed by the technical fluency to bring them to life.”'}
           </p>
+
+          {/* Primary Actions */}
+          <div
+            className={`hero-actions hero-anim ${animated ? 'in' : ''}`}
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '14px',
+              marginTop: '30px',
+              transition: 'all .9s var(--ease)',
+            }}
+          >
+            <a href="#work" className="btn-primary">
+              See case studies
+            </a>
+            <a
+              href={personalInfo.resumeLink || personalInfo.linkedin || 'https://www.linkedin.com/in/ashdeepsehmbi/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              aria-label="View résumé on LinkedIn (opens in a new tab)"
+            >
+              View résumé on LinkedIn
+            </a>
+          </div>
         </div>
 
         {/* Right Visual Headshot */}
@@ -145,7 +180,7 @@ export default function Hero({ data }) {
               position: 'relative',
               width: '100%',
               maxWidth: '350px',
-              aspectRatio: '3/3.7',
+              aspectRatio: '720 / 888',
               borderRadius: '16px',
               overflow: 'hidden',
               border: '1px solid var(--line)',
@@ -154,13 +189,16 @@ export default function Hero({ data }) {
             }}
           >
             <img
-              src={personalInfo.headshotUrl || '/images/hero-portrait.png'}
-              alt={personalInfo.name || 'Ashdeep Kaur Sehmbi'}
+              src={personalInfo.headshotUrl || '/images/hero-portrait.webp'}
+              alt="Ashdeep Kaur Sehmbi"
+              width={720}
+              height={888}
+              fetchPriority="high"
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: 'center top',
+                objectPosition: 'top center',
               }}
             />
           </div>
@@ -196,8 +234,8 @@ export default function Hero({ data }) {
           left: '50%',
           transform: 'translateX(-50%)',
           fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '11px',
-          color: 'var(--text-dim)',
+          fontSize: '12px',
+          color: 'var(--grey)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

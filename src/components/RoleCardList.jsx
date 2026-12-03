@@ -35,7 +35,7 @@ export default function RoleCardList({ items = [], badgeLabel }) {
                 justifyContent: 'flex-end',
                 gap: '10px',
                 fontSize: '0.82rem',
-                color: 'var(--text-dim)',
+                color: 'var(--grey)',
                 fontFamily: "'JetBrains Mono', monospace",
                 flexShrink: 0,
               }}
@@ -45,10 +45,10 @@ export default function RoleCardList({ items = [], badgeLabel }) {
                   style={{
                     padding: '4px 10px',
                     borderRadius: '100px',
-                    border: '1px solid rgba(255, 90, 60, 0.28)',
-                    background: 'rgba(255, 90, 60, 0.08)',
+                    border: '1px solid rgba(184, 64, 31, 0.3)',
+                    background: 'rgba(184, 64, 31, 0.08)',
                     color: 'var(--coral)',
-                    fontSize: '0.75rem',
+                    fontSize: '12px',
                     fontWeight: '600',
                     whiteSpace: 'nowrap',
                   }}

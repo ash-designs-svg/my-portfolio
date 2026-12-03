@@ -170,7 +170,12 @@
 
 .nmcd-cs .hero .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
+}
+
+.nmcd-cs .hero .wrap > * {
+  min-width: 0;
 }
 
 @media (min-width: 920px) {
@@ -229,7 +234,7 @@
 
 .nmcd-cs .facts dt {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--deep-acc);
@@ -281,7 +286,7 @@
   background: #2A2756;
   padding: 6px 10px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #CFCAEC;
 }
 
@@ -446,7 +451,7 @@
 
 .nmcd-cs .tl6 b {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -531,7 +536,7 @@
 .nmcd-cs .eco li em {
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -636,7 +641,7 @@
 
 .nmcd-cs .sev {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 3px 9px;
@@ -760,7 +765,7 @@
 
 .nmcd-cs .phtable thead th {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1063,7 +1068,7 @@
   left: 10px;
   z-index: 1;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: #1E293B;
@@ -1117,7 +1122,7 @@
 .nmcd-cs .steps3 li::before {
   content: "Step " counter(s);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -1338,7 +1343,7 @@
 
 .nmcd-cs .st {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
@@ -1475,6 +1480,7 @@
 /* side nav layout */
 .nmcd-cs .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   padding-block: 8px 40px;
 }
@@ -1607,5 +1613,52 @@
 
   .nmcd-cs .side nav {
     padding: 8px 32px;
+  }
+}
+
+.nmcd-cs .findings-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1.5px solid var(--berry);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 0.9375rem var(--body);
+  cursor: pointer;
+}
+
+.nmcd-cs .findings-toggle:hover {
+  background: var(--berry);
+  color: var(--berry-ink);
+}
+
+@media (max-width: 600px) {
+  .nmcd-cs .card,
+  .nmcd-cs .opt,
+  .nmcd-cs .issue .body,
+  .nmcd-cs .quote,
+  .nmcd-cs .reflect div,
+  .nmcd-cs .hmw,
+  .nmcd-cs .eco .door,
+  .nmcd-cs .eco li,
+  .nmcd-cs .deck,
+  .nmcd-cs .score,
+  .nmcd-cs .content .wrap.dsys,
+  .nmcd-cs .btncmp div {
+    padding: 16px;
+  }
+
+  .nmcd-cs .hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .nmcd-cs .side .back,
+  .nmcd-cs .side ol a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

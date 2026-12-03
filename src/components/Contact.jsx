@@ -1,63 +1,68 @@
 import React, { useState } from 'react';
-import { Mail, Check, Send, Loader2 } from 'lucide-react';
+import { Check, Send, Loader2, AlertCircle } from 'lucide-react';
+import { CONTACT_EMAIL } from '../data/portfolioData';
 
 export default function Contact({ data }) {
   const personalInfo = data?.personalInfo || {};
-  const targetEmail = personalInfo.email || 'ashdeep.humber@gmail.com';
 
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // 'idle' | 'success' | 'error'
+
+  const mailtoSubject = encodeURIComponent(
+    formData.name ? `Portfolio Inquiry from ${formData.name}` : 'New portfolio message'
+  );
+  const mailtoBody = encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+  );
+  const mailtoFallbackHref = `mailto:${CONTACT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(targetEmail);
+    navigator.clipboard.writeText(CONTACT_EMAIL);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (honeypot) {
+      setStatus('success');
+      return;
+    }
+
     setLoading(true);
+    setStatus('idle');
 
     try {
-      // Submit via FormSubmit AJAX endpoint directly to ashdeep.humber@gmail.com
-      const res = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `New Portfolio Inquiry from ${formData.name}`,
+          _honey: honeypot,
+          _subject: 'New portfolio message',
           _template: 'table',
         }),
       });
 
       if (res.ok) {
-        setSubmitted(true);
+        setStatus('success');
+        setFormData({ name: '', email: '', message: '' });
       } else {
-        triggerMailto();
+        setStatus('error');
       }
-    } catch (err) {
-      triggerMailto();
+    } catch {
+      setStatus('error');
     } finally {
       setLoading(false);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: '', email: '', message: '' });
-      }, 5000);
     }
-  };
-
-  const triggerMailto = () => {
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
   };
 
   return (
@@ -76,11 +81,11 @@ export default function Contact({ data }) {
         >
           {/* Headline Column */}
           <div>
-            <div className="eyebrow">04 / get in touch</div>
+            <div className="eyebrow">07 / get in touch</div>
             <h2 style={{ fontSize: 'clamp(38px,6vw,84px)', lineHeight: 1, color: 'var(--text-main)' }}>
               Need a UX<br />
               <a
-                href={`mailto:${targetEmail}`}
+                href={`mailto:${CONTACT_EMAIL}`}
                 style={{
                   color: 'var(--text-main)',
                   backgroundImage: 'linear-gradient(var(--text-main), var(--text-main))',
@@ -106,26 +111,30 @@ export default function Contact({ data }) {
           {/* Links & Copy Column */}
           <div className="contact-side" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             <div>
-              <div style={{ fontSize: '12px', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
+              <div style={{ fontSize: '12px', color: 'var(--grey)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
                 Email Direct
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                 <a
-                  href={`mailto:${targetEmail}`}
-                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '15px', fontWeight: '500', color: 'var(--text-main)' }}
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '15px', fontWeight: '500', color: 'var(--text-main)', minHeight: '24px', display: 'inline-flex', alignItems: 'center' }}
                 >
-                  {targetEmail}
+                  {CONTACT_EMAIL}
                 </a>
 
                 <button
+                  type="button"
+                  className="contact-copy-btn"
                   onClick={handleCopyEmail}
                   style={{
                     padding: '4px 12px',
+                    minHeight: '28px',
+                    minWidth: '52px',
                     borderRadius: '100px',
                     border: '1px solid var(--line)',
                     background: copied ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
                     color: copied ? 'var(--emerald)' : 'var(--coral)',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: "'JetBrains Mono', monospace",
                     fontWeight: '600',
                     cursor: 'pointer',
@@ -137,28 +146,28 @@ export default function Contact({ data }) {
             </div>
 
             <div>
-              <div style={{ fontSize: '12px', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
+              <div style={{ fontSize: '12px', color: 'var(--grey)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
                 Resume / LinkedIn
               </div>
               <a
                 href={personalInfo.linkedin || 'https://www.linkedin.com/in/ashdeepsehmbi/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '14px', color: 'var(--text-main)' }}
+                style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '14px', color: 'var(--text-main)', minHeight: '24px', display: 'inline-flex', alignItems: 'center' }}
               >
                 linkedin.com/in/ashdeepsehmbi ↗
               </a>
             </div>
 
             <div>
-              <div style={{ fontSize: '12px', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
+              <div style={{ fontSize: '12px', color: 'var(--grey)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '6px', fontWeight: '600' }}>
                 Instagram
               </div>
               <a
                 href={personalInfo.instagram || 'https://www.instagram.com/ashdeepdesigns/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '14px', color: 'var(--text-main)' }}
+                style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '14px', color: 'var(--text-main)', minHeight: '24px', display: 'inline-flex', alignItems: 'center' }}
               >
                 @ashdeepdesigns ↗
               </a>
@@ -186,15 +195,28 @@ export default function Contact({ data }) {
               Have a project in mind or want to collaborate? Fill in the details below and I'll respond directly to your inbox.
             </p>
 
-            {submitted && (
+            {/* Hidden honeypot field against automated spam */}
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: 'none' }}
+            />
+
+            {status === 'success' && (
               <div
+                role="status"
                 style={{
                   padding: '14px 18px',
                   borderRadius: '12px',
                   background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
-                  color: 'var(--emerald)',
-                  fontSize: '0.9rem',
+                  border: '1px solid rgba(16, 185, 129, 0.35)',
+                  color: 'var(--text-main)',
+                  fontSize: '0.92rem',
                   fontWeight: '600',
                   marginBottom: '24px',
                   display: 'flex',
@@ -202,8 +224,40 @@ export default function Contact({ data }) {
                   gap: '10px',
                 }}
               >
-                <Check size={18} />
+                <Check size={18} color="var(--emerald)" aria-hidden="true" />
                 <span>Thank you! Your message has been sent successfully.</span>
+              </div>
+            )}
+
+            {status === 'error' && (
+              <div
+                role="status"
+                style={{
+                  padding: '14px 18px',
+                  borderRadius: '12px',
+                  background: 'rgba(180, 35, 24, 0.12)',
+                  border: '1px solid rgba(180, 35, 24, 0.38)',
+                  color: 'var(--text-main)',
+                  fontSize: '0.92rem',
+                  fontWeight: '500',
+                  marginBottom: '24px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <AlertCircle size={18} color="var(--coral)" aria-hidden="true" />
+                <span>
+                  Something went wrong sending the form. You can{' '}
+                  <a
+                    href={mailtoFallbackHref}
+                    style={{ color: 'var(--coral)', textDecoration: 'underline', fontWeight: 600 }}
+                  >
+                    email {CONTACT_EMAIL} directly
+                  </a>
+                  .
+                </span>
               </div>
             )}
 
@@ -296,8 +350,6 @@ export default function Contact({ data }) {
               className="btn-primary"
               disabled={loading}
               style={{
-                opacity: loading ? 0.7 : 1,
-                cursor: loading ? 'wait' : 'pointer',
                 padding: '12px 28px',
                 fontSize: '14.5px',
               }}
@@ -328,7 +380,7 @@ export default function Contact({ data }) {
               href="https://www.instagram.com/ashdeepdesigns/"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--text-muted)', transition: 'color 0.2s ease' }}
+              style={{ color: 'var(--text-muted)', transition: 'color 0.2s ease', minHeight: '24px', display: 'inline-flex', alignItems: 'center' }}
               onMouseEnter={(e) => (e.target.style.color = 'var(--coral)')}
               onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
             >
@@ -338,7 +390,7 @@ export default function Contact({ data }) {
               href="https://www.linkedin.com/in/ashdeepsehmbi/"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--text-muted)', transition: 'color 0.2s ease' }}
+              style={{ color: 'var(--text-muted)', transition: 'color 0.2s ease', minHeight: '24px', display: 'inline-flex', alignItems: 'center' }}
               onMouseEnter={(e) => (e.target.style.color = 'var(--coral)')}
               onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
             >

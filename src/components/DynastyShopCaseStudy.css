@@ -171,7 +171,12 @@
 
 .dynasty-cs .hero .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
+}
+
+.dynasty-cs .hero .wrap > * {
+  min-width: 0;
 }
 
 @media (min-width: 920px) {
@@ -229,7 +234,7 @@
 
 .dynasty-cs .facts dt {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--deep-acc);
@@ -281,7 +286,7 @@
   background: #2A1520;
   padding: 6px 10px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #D7B6C6;
 }
 
@@ -647,7 +652,7 @@
 
 .dynasty-cs .sev {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 3px 9px;
@@ -758,7 +763,7 @@
 
 .dynasty-cs .phtable thead th {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -787,7 +792,7 @@
 
 .dynasty-cs .stage {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -876,7 +881,7 @@
   left: 10px;
   z-index: 1;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: #1E293B;
@@ -1041,7 +1046,7 @@
 
 .dynasty-cs .badge {
   display: inline-block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1151,7 +1156,7 @@
 
 .dynasty-cs .st {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 3px 8px;
@@ -1231,6 +1236,7 @@
 /* side nav layout */
 .dynasty-cs .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   padding-block: 8px 40px;
 }
@@ -1363,5 +1369,30 @@
 
   .dynasty-cs .side nav {
     padding: 8px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dynasty-cs .card,
+  .dynasty-cs .opt,
+  .dynasty-cs .issue .body,
+  .dynasty-cs .quote,
+  .dynasty-cs .reflect div,
+  .dynasty-cs .demo,
+  .dynasty-cs .dsys {
+    padding: 16px;
+  }
+
+  .dynasty-cs .hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .dynasty-cs .side .back,
+  .dynasty-cs .side ol a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

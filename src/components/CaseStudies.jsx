@@ -157,7 +157,13 @@ export default function CaseStudies({ data, onSelectCaseStudy }) {
                     alt={item.heroImageAlt || item.title}
                     width={item.mediaWidth || undefined}
                     height={item.mediaHeight || undefined}
-                    loading={item.id === 'botanicus-art-ensemble' || item.id === 'the-dynasty-shop' ? 'lazy' : undefined}
+                    loading={
+                      item.id === 'botanicus-art-ensemble' ||
+                      item.id === 'the-dynasty-shop' ||
+                      item.id === 'sharrae-lyon'
+                        ? 'lazy'
+                        : undefined
+                    }
                     style={{
                       width: '100%',
                       height: '100%',

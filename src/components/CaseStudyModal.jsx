@@ -32,6 +32,7 @@ export default function CaseStudyModal({ caseStudy, onClose, onSelectProjectId }
   const isCustomTheme =
     caseStudy?.id === 'botanicus-art-ensemble' ||
     caseStudy?.id === 'the-dynasty-shop' ||
+    caseStudy?.id === 'sharrae-lyon' ||
     caseStudy?.id === 'nmcd-internship';
 
   const renderCaseStudy = () => {

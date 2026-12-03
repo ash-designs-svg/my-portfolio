@@ -126,7 +126,7 @@ export const initialPortfolioData = {
       role: "UX Design Intern",
       period: "March 2026 – August 2026",
       location: "Remote",
-      description: "Conducted WCAG 2.1 accessibility audits and heuristic evaluations, redesigned client landing pages and conversion funnels (The Dynasty Shop, Sharrae Lyon), and co-facilitated founder UX workshops."
+      description: "Conducted WCAG 2.1 accessibility audits and heuristic evaluations, redesigned client landing pages (The Dynasty Shop, Sharrae Lyon), and co-facilitated founder UX workshops."
     }
   ],
 
@@ -266,33 +266,36 @@ export const initialPortfolioData = {
     {
       id: "sharrae-lyon",
       num: "Case Study 02",
-      eyebrow: "// case study 01 | conversion rate optimization & funnel redesign",
-      title: "Sharrae Lyon — Creative Wellness Landing Page & Funnel Redesign",
-      category: "CRO / Landing Page & Funnel Architecture",
-      tags: ["UX/UI Design", "CRO & Funnels", "GoHighLevel", "Lead Capture"],
-      subtitle: "A conversion-focused landing page and lead generation funnel redesign transforming a low-converting digital touchpoint into a structured, high-trust acquisition channel.",
-      summary: "A conversion-focused landing page and lead generation funnel redesign for creative wellness entrepreneur Sharrae Lyon, transforming a low-converting digital touchpoint into a structured, high-trust acquisition channel.",
-      desc: "A conversion-focused landing page and lead generation funnel redesign transforming a low-converting digital touchpoint into a high-trust acquisition channel.",
-      heroImage: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
-      mediaUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
-      role: "Lead UX & UI Designer",
-      team: "Client Founder (Sharrae Lyon), Internship Supervisor (Nik-Keisha), NMCD Venture Team",
-      date: "May – June 2026",
-      course: "NMCD Inc. Client Engagement",
-      tools: "Figma, Whimsical, GoHighLevel, WCAG Contrast Tools",
+      eyebrow: "// case study 02 | ux audit & landing page redesign",
+      title: "Sharrae Lyon | Story as Medicine",
+      category: "UX Audit / Landing Page & GoHighLevel",
+      tags: ["UX Audit", "Landing Page", "GoHighLevel", "Accessibility"],
+      subtitle: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      summary: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      desc: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      heroImage: "/images/sharrae/o2-hero.webp",
+      mediaUrl: "/images/sharrae/o2-hero.webp",
+      heroImageAlt: "Redesigned Story as Medicine hero with a dark green overlay and a Book Alignment Call button.",
+      mediaWidth: 896,
+      mediaHeight: 363,
+      role: "Lead UX & UI designer",
+      team: "Sharrae Lyon, founder · Nik-Keisha Moodie, supervisor",
+      date: "May–June 2026",
+      course: "NMCD Inc. UX internship",
+      tools: "Figma, WebAIM",
       
-      hmwStatement: "When looking for personalized wellness and creative coaching services, how might we help prospective clients quickly understand the practitioner's approach, evaluate credibility, and easily book an introductory session without getting overwhelmed?",
+      hmwStatement: "When partner organizations evaluate Story as Medicine on mobile or desktop, how might we help them understand the $500 Story Dose entry offer quickly and reach one consistent next step—booking an Alignment Call?",
 
       overview: {
-        problem: "High bounce rates and low lead capture caused by an unclear above-the-fold value proposition, buried social proof, competing calls to action, and non-mobile-optimized layouts.",
-        solution: "5-stage conversion framework, consolidated CTAs, scannable testimonial cards, and a streamlined 3-field consultation intake form built natively for GoHighLevel.",
-        impact: "Achieved 57% form friction reduction (7 to 3 fields), 100% mobile touch parity, and modular client handoff."
+        problem: "White text sat on busy photos, the nav had both \"Classes\" and \"Services\", body text was all bold, and six buttons used six different labels.",
+        solution: "Audited the page against accessibility and usability principles, wrote a friction report with 5 ranked issues, and designed two responsive page options for GoHighLevel.",
+        impact: "Every primary button now says the same thing, the hero is readable, and I walked Sharrae through the full redesign in a live demo."
       },
 
       quantitativeImpact: {
-        metric: "57% Form Friction Reduction",
-        details: "Streamlined capture form from 7 fields to 3 essential fields, cutting drop-offs.",
-        pivotsCount: "5-Stage Conversion Architecture Deployed"
+        metric: "6 Button Labels → 1 Action · 5 Ranked Issues",
+        details: "Unified six competing button labels into one Alignment Call CTA across two responsive GoHighLevel landing page options.",
+        pivotsCount: "2 Full Page Options Delivered"
       }
     },
 

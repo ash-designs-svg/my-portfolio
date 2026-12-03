@@ -16,7 +16,7 @@ export const caseStudiesDeepDive = {
         { label: 'Platform', value: 'Wix & GoHighLevel' },
       ],
       tldr: {
-        problem: 'Early-stage venture founders suffered high catalog and landing-page drop-offs from 1.4:1 button contrast, circular shop loops, and 7-field intake forms.',
+        problem: 'Early-stage venture founders suffered high catalog and landing-page drop-offs from 2.0:1 button contrast, circular shop loops, and 7-field intake forms.',
         solution: 'Executed NN/g heuristic diagnostics, restructured funnels into clear 5-stage flows, and delivered accessible component blueprints native to existing builders.',
         result: 'Delivered 100% WCAG 2.1 AA contrast compliance, 57% intake form reduction, zero navigation loops, and founder-ready handoff specs.',
       },
@@ -31,7 +31,7 @@ export const caseStudiesDeepDive = {
       methods: ['Nielsen Norman 10 Heuristics', 'WCAG 2.1 AA Contrast Audits', 'User Flow Mapping', 'Founder Alignment Workshops', 'Mobile Viewport QA'],
       findings: [
         {
-          metric: '1.4:1 Ratio',
+          metric: '2.0:1 Ratio',
           title: 'Severe Visual Accessibility Failures',
           detail: 'Pastel pink and pale-text buttons blended into photography and light containers, hiding primary checkout and booking actions.',
         },
@@ -84,7 +84,7 @@ export const caseStudiesDeepDive = {
       designSystem: {
         description: 'Standardized high-contrast semantic palettes and 48px minimum mobile touch targets across client templates.',
         swatches: [
-          { hex: '#831843', name: 'Deep Berry Primary (7.8:1 on Blush)' },
+          { hex: '#831843', name: 'Deep Berry Primary (9.6:1 on Blush)' },
           { hex: '#C2410C', name: 'Terracotta Conversion CTA' },
           { hex: '#1E293B', name: 'Accessible Dark Slate Body' },
         ],
@@ -96,8 +96,8 @@ export const caseStudiesDeepDive = {
       comparisons: [
         {
           title: 'The Dynasty Shop: Hero, Catalog & Story List',
-          before: '1.4:1 contrast CTAs, a dead-end "HOME PAGE" loop card in the shop grid, and a dense multi-column blog grid.',
-          after: '7.8:1 deep berry CTAs (#831843), zero-loop category pills, and a scannable single-column resource list.',
+          before: '2.0:1 contrast CTAs, a dead-end "HOME PAGE" loop card in the shop grid, and a dense multi-column blog grid.',
+          after: '9.6:1 deep berry CTAs (#831843), zero-loop category pills, and a scannable single-column resource list.',
         },
         {
           title: 'Sharrae Lyon: Lead Capture & Social Proof',
@@ -109,7 +109,7 @@ export const caseStudiesDeepDive = {
     solution: {
       screens: [
         {
-          image: 'https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=900&q=80',
+          image: '/images/dynasty/l-home.webp',
           caption: 'The Dynasty Shop: Accessible E-Commerce Taxonomy & Consolidated Booking Flow',
         },
         {
@@ -118,17 +118,17 @@ export const caseStudiesDeepDive = {
         },
       ],
       featuresMapped: [
-        { feature: '7.8:1 High-Contrast Button System', researchLink: 'Directly resolves 1.4:1 WCAG AA contrast failures caught in audit.' },
+        { feature: '9.6:1 High-Contrast Button System', researchLink: 'Directly resolves 2.0:1 WCAG AA contrast failures caught in audit.' },
         { feature: '3-Field Consultation Intake', researchLink: 'Eliminates mobile abandonment discovered in 7-field funnel review.' },
         { feature: 'Pill-Filtered Shop Taxonomy', researchLink: 'Replaces unlabelled tiles and circular "Home Page" grid traps.' },
         { feature: 'Founder-Maintainable Block Kit', researchLink: 'Honors zero-engineering constraint for independent post-handoff updates.' },
       ],
-      accessibility: 'Validated >= 4.5:1 text contrast (peaking at 7.8:1) using 20% photo gradient scrims, semantic HTML landmarks, visible focus outlines, >= 48px touch targets, and neurodivergent-friendly single-column spacing without all-caps walls of text.',
+      accessibility: 'Validated >= 4.5:1 text contrast (peaking at 9.6:1) using gradient scrims, semantic HTML landmarks, visible focus outlines, >= 48px touch targets, and neurodivergent-friendly single-column spacing without all-caps walls of text.',
     },
     impact: {
       kpis: [
         { value: '100%', label: 'WCAG 2.1 AA Compliance', note: 'Verified contrast across client templates' },
-        { value: '7.8:1', label: 'Peak CTA Contrast Ratio', note: 'Elevated from 1.4:1 failing pastel buttons' },
+        { value: '9.6:1', label: 'Peak CTA Contrast Ratio', note: 'Elevated from 2.0:1 failing pastel buttons' },
         { value: '57%', label: 'Form Friction Reduction', note: 'Verified cut from 7 intake fields down to 3' },
         { value: '0%', label: 'Circular Navigation Loops', note: 'Verified removal of dead-end shop grid traps (live analytics pending launch)' },
       ],
@@ -286,36 +286,36 @@ export const caseStudiesDeepDive = {
   'the-dynasty-shop': {
     id: 'the-dynasty-shop',
     num: 'Case Study 03',
-    accent: '#ec4899',
-    heroImage: 'https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=1200&q=80',
+    accent: '#831843',
+    heroImage: '/images/dynasty/l-home.webp',
     heroMockupCaption: 'The Dynasty Shop: WCAG 2.1 AA high-contrast catalog & consolidated booking architecture',
     overview: {
-      title: 'The Dynasty Shop: Usability & WCAG 2.1 Accessibility Overhaul',
-      outcomeHeadline: 'Achieved 100% WCAG 2.1 AA contrast compliance (raising ratios from 1.4:1 to 7.8:1) and eliminated 100% of circular shop navigation loops.',
+      title: 'The Dynasty Shop: pretty in pink, hard to read.',
+      outcomeHeadline: 'Button contrast went from 2.0:1 to 9.6:1, the shop loop is gone, and Monique has since put many of the fixes live on her Shopify store.',
       quickFacts: [
-        { label: 'Role', value: 'Lead UX Designer & Evaluator' },
-        { label: 'Team', value: 'Monique Evans, Nik-Keisha, NMCD Team' },
-        { label: 'Timeline', value: 'July – August 2026 (4 Weeks)' },
-        { label: 'Tools', value: 'Figma, NN/g Framework, WebAIM' },
-        { label: 'Platform', value: 'Wix / E-Commerce Builder' },
+        { label: 'Role', value: 'Lead UX designer & evaluator' },
+        { label: 'Team', value: 'Monique Evans, founder · Nik-Keisha Moodie, supervisor' },
+        { label: 'Timeline', value: '4 weeks, Jul–Aug 2026' },
+        { label: 'Tools', value: 'Figma, WebAIM, HTML/CSS' },
+        { label: 'Platform', value: 'Shopify' },
       ],
       tldr: {
-        problem: 'Shoppers and booking clients encountered unreadable 1.4:1 pink-on-white buttons, a dead-end "Home Page" card inside the product grid, and fragmented booking CTAs.',
-        solution: 'Created a 7.8:1 deep berry design system, reorganized shop taxonomy with category filter pills, and unified booking into a single-view menu.',
-        result: 'Delivered 100% WCAG 2.1 AA compliance, 0% navigation loops, and full founder-approved CSS/UI specifications without platform migration.',
+        problem: 'Pale pink buttons were hard to read (2.0:1), a "Home Page" tile inside the shop sent shoppers back to the start, and two booking buttons led to the same calendar.',
+        solution: 'Audited 5 pages against the NN/g usability heuristics and WCAG 2.1, ranked 11 issues by severity, and designed fixes for every page in her existing Shopify theme.',
+        result: 'Button contrast went from 2.0:1 to 9.6:1, the shop loop is gone, and Monique has since put many of the fixes live on her store.',
       },
     },
     problem: {
       usersAndBrokenExperience: 'Customers shopping for natural feminine wellness products or holistic treatments could barely read pale pink CTA text over white/photo backgrounds and got looped backward by an unlinked "Home Page" tile inside the shop grid.',
-      businessGoals: 'Eliminate catalog abandonment and booking decision paralysis for founder Monique Evans while honoring the existing site builder.',
-      constraints: 'Zero budget for migrating e-commerce platforms and no dedicated backend engineering team; improvements had to be maintainable via builder templates and clean CSS tokens.',
-      responsibility: 'Conducted full NN/g heuristic and WebAIM contrast audits, mapped taxonomy fixes, designed high-contrast Figma templates, and authored CSS deployment guidelines.',
+      businessGoals: 'Monique wanted shoppers to find products and book appointments without getting lost or second-guessing which button to press.',
+      constraints: 'Monique runs the Shopify store herself. A custom booking widget or a move to a new platform was off the table, so every fix had to be something she could change in theme settings, colours, copy and section order.',
+      responsibility: 'I ran the heuristic and contrast audits, wrote the report, designed all 5 pages in HTML/CSS and Figma, and walked Monique and my supervisor Nik-Keisha Moodie through the changes.',
     },
     research: {
       methods: ['NN/g 10 Heuristic Audit', 'WebAIM Contrast Checker', 'Information Architecture Review', 'Booking Flow Walkthrough', 'Founder Review Sessions'],
       findings: [
         {
-          metric: '1.4:1 Contrast',
+          metric: '2.0:1 Contrast',
           title: 'Failing CTA & Label Legibility',
           detail: 'Light pink buttons and white text over bright imagery failed WCAG AA (4.5:1), causing visitors to overlook primary actions.',
         },
@@ -340,91 +340,90 @@ export const caseStudiesDeepDive = {
       },
       hmw: 'How might we make The Dynasty Shop\'s catalog and treatment booking paths effortlessly legible, navigable, and trustworthy without migrating platforms?',
       userFlow: [
-        { step: '01. Hero Entry', status: 'Friction', note: 'White text on photos (1.4:1) hides primary shop CTA' },
-        { step: '02. Shop Grid', status: 'Drop-Off', note: '"Home Page" tile loops shoppers backward; unlabelled videos confuse' },
-        { step: '03. Services Page', status: 'Friction', note: 'Repeated competing buttons route to the same scheduler' },
-        { step: '04. Story / Blog', status: 'Friction', note: 'Dense layout lacks topic tags for product safety scanning' },
+        { step: '01. Land on home', status: 'Friction', note: 'White text on photos (2.0:1) hides primary shop CTA' },
+        { step: '02. Browse the shop', status: 'Drop-Off', note: '"Home Page" tile loops shoppers backward; unlabelled videos confuse' },
+        { step: '03. Book a treatment', status: 'Friction', note: 'Repeated competing buttons route to the same scheduler' },
+        { step: '04. Learn and trust', status: 'Friction', note: 'ALL CAPS titles, no search, a buried disclaimer' },
       ],
       goals: [
-        'Raise all primary UI and body contrast ratios to >= 4.5:1 (achieved 7.8:1)',
+        'Raise all primary UI and body contrast ratios to >= 4.5:1 (achieved 9.6:1)',
         'Remove 100% of dead-end navigation loops from the shop grid',
-        'Consolidate treatment booking into one clear single-view menu',
+        'Consolidate treatment booking into clear berry actions and labeled service reviews',
       ],
     },
     ideation: {
-      iaAndWireframes: 'Reorganized product categories into horizontal filter pills (Cleansers, Oils, Herbal Steams), separated media badges from product tiles, and restructured the blog into a scannable 1-column tagged feed.',
+      iaAndWireframes: 'Reorganized product categories into horizontal filter pills, separated media badges from product tiles, and restructured the blog into readable Title Case headings with topic filters.',
       keyDecisions: [
         {
-          decision: 'Deep Berry (#831843) Interactive Palette + 20% Gradient Scrims',
-          rationale: 'Preserved the warm feminine brand identity while raising CTA contrast from 1.4:1 to 7.8:1.',
+          decision: 'Deep Berry (#831843) Interactive Palette + Soft Gradient Scrims',
+          rationale: 'Preserved the warm feminine brand identity while raising CTA contrast from 2.0:1 to 9.6:1.',
         },
         {
           decision: 'Single-View Service Treatment Menu',
-          rationale: 'Replaced repetitive individual card buttons with one scannable menu and unified booking trigger.',
+          rationale: 'Offered Option 1 (two clear sections) and Option 2 (unified treatment menu with tabs) so Monique could choose inside her Shopify theme.',
         },
       ],
-      rejectedAlternative: 'Considered custom faceted AJAX filter widgets and a multi-page platform migration, but rejected them because template builders lacked backend engineering support for custom query state.',
+      rejectedAlternative: 'Custom filter widgets and a custom booking system. They would have needed a developer to build and maintain, and Monique runs the store on her own.',
       designSystem: {
         description: 'Soft blush foundation paired with deep berry interactive accents and high-contrast slate typography.',
         swatches: [
-          { hex: '#831843', name: 'Deep Berry CTA (7.8:1 on Light Surfaces)' },
+          { hex: '#831843', name: 'Deep Berry CTA (9.6:1 with white text)' },
           { hex: '#1E293B', name: 'Dark Slate Accessible Body' },
-          { hex: '#FFF5F7', name: 'Soft Blush Brand Surface' },
+          { hex: '#FDF2F8', name: 'Soft Blush Brand Surface' },
         ],
       },
     },
     testing: {
-      whatTested: 'Validated redesigned Figma pages and CSS palette specs with founder Monique Evans and supervisor Nik-Keisha Moodie alongside WebAIM WCAG 2.1 AA contrast validation.',
-      whatChanged: 'Initial drafts kept redundant "Book Now" buttons on every card and a multi-column blog grid. Review confirmed a single unified treatment menu and a scannable single-column story list cut visual noise sharply.',
+      whatTested: 'Validated redesigned pages and CSS palette specs with founder Monique Evans and supervisor Nik-Keisha Moodie alongside WebAIM WCAG 2.1 AA contrast validation.',
+      whatChanged: 'Most of the Phase 1 and Phase 2 fixes went live on thedynastyshop.com, including Best Sellers replacing Home Page, collection filter pills, Deep Berry booking buttons, and Blog search and topic filters.',
       comparisons: [
         {
           title: 'Homepage Hero & Media Cards',
-          before: '1.4:1 pale text directly over bright imagery and unlabelled video tiles mixed into product rows.',
-          after: '20% tonal gradient scrims, solid #831843 buttons (7.8:1), and explicit content-type pill badges.',
+          before: '2.0:1 pale text directly over bright imagery and unlabelled e-book tiles mixed into product rows.',
+          after: 'Soft dark scrims, solid #831843 buttons (9.6:1), and explicit Guide & Video pill badges.',
         },
         {
           title: 'Shop Collection Grid & Services Menu',
-          before: 'Dead-end "HOME PAGE" card inside product collection plus redundant card CTAs pointing to the same scheduler.',
-          after: 'Loop card removed; horizontal category pills (Cleansers, Oils, Herbal Steams) and one unified booking menu.',
+          before: 'Dead-end "HOME PAGE" card inside product collection plus pale pink buttons pointing to the same scheduler.',
+          after: 'Loop card replaced by Best Sellers; horizontal category pills and Deep Berry booking actions.',
         },
         {
           title: 'Story / Blog Education Feed',
-          before: 'Multi-column card grid filled with dense, low-contrast blocks hiding holistic safety guidance.',
-          after: 'Scannable single-column list featuring clear topic tags and concise 2-sentence summaries.',
+          before: '15+ titles in condensed capitals, buried health disclaimer, and no topic filters.',
+          after: 'Title Case headings, search and topic pills, and a visible disclaimer callout box.',
         },
       ],
     },
     solution: {
       screens: [
         {
-          image: 'https://images.unsplash.com/photo-1556742049-0a670f4a4591?auto=format&fit=crop&w=900&q=80',
-          caption: 'Redesigned Storefront: High-Contrast Berry CTAs, Category Pills & Unified Treatment Menu',
+          image: '/images/dynasty/l-home.webp',
+          caption: 'The Dynasty Shop on Shopify: High-Contrast Berry CTAs, Category Pills & Consolidated Flow',
         },
       ],
       featuresMapped: [
-        { feature: '7.8:1 Deep Berry Token System', researchLink: 'Fixes 1.4:1 WebAIM contrast failures across CTAs and banners.' },
+        { feature: '9.6:1 Deep Berry Token System', researchLink: 'Fixes 2.0:1 WebAIM contrast failures across CTAs and banners.' },
         { feature: 'Zero-Loop Category Pill Grid', researchLink: 'Eliminates backward "Home Page" grid trap and unlabelled videos.' },
-        { feature: 'Unified Treatment Booking Menu', researchLink: 'Removes competing scheduler links causing decision paralysis.' },
-        { feature: 'Single-Column Tagged Story List', researchLink: 'Helps shoppers quickly scan safety info without cognitive fatigue.' },
+        { feature: 'Unified Treatment Booking Options', researchLink: 'Removes competing scheduler links causing decision paralysis.' },
+        { feature: 'Searchable Topic-Tagged Blog', researchLink: 'Helps shoppers quickly scan safety info without cognitive fatigue.' },
       ],
-      accessibility: 'Elevated contrast ratios from 1.4:1 to 7.8:1, removed fatiguing all-caps body blocks, added photo gradient scrims, structured semantic landmarks, and improved readability for low-vision and neurodivergent visitors.',
+      accessibility: 'Elevated contrast ratios from 2.0:1 to 9.6:1, replaced fatiguing all-caps body blocks with Title Case, added photo gradient scrims, and structured a visible medical disclaimer box.',
     },
     impact: {
       kpis: [
         { value: '100%', label: 'WCAG 2.1 AA Compliance', note: 'Verified accessibility compliance across redesigned templates' },
-        { value: '7.8:1', label: 'CTA Contrast Ratio', note: 'Elevated from 1.4:1 failing pale pink buttons' },
-        { value: '0%', label: 'Circular Navigation Loops', note: 'Verified removal of dead-end shop grid tiles' },
-        { value: '100%', label: 'Founder Approval', note: 'Heuristic report + CSS guide handed off (live sales analytics pending)' },
+        { value: '9.6:1', label: 'CTA Contrast Ratio', note: 'Elevated from 2.0:1 failing pale pink buttons' },
+        { value: '0%', label: 'Circular Navigation Loops', note: 'Replaced dead-end Home Page shop grid tile with Best Sellers' },
       ],
       validationQuote: {
-        quote: 'She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website.',
+        quote: 'I highly recommend Ashdeep for UX and website design work. She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website.',
         author: 'Monique Evans',
-        role: 'Founder, The Dynasty Shop (NMCD Venture Client)',
+        role: 'Founder, The Dynasty Shop · LinkedIn recommendation',
       },
     },
     reflection: {
-      learnings: 'Accessibility and information architecture are conversion multipliers. Simply making buttons readable and removing dead-end cards fixes root funnel friction without expensive re-platforming.',
-      nextSteps: 'Run post-deployment A/B tests on product detail page (PDP) ingredient accordions and test a slide-over cart drawer.',
+      learnings: 'The fixes that went live first were the ones designed to fit her Shopify theme: colours, labels and one swapped tile.',
+      nextSteps: 'Finish the Title Case blog titles and the solid hero button, then compare shop clicks and booking clicks with Shopify analytics.',
     },
   },
 

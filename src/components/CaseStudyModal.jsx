@@ -23,7 +23,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     };
   }, [onClose]);
 
-  const isBotanicus = caseStudy?.id === 'botanicus-art-ensemble';
+  const isCustomTheme = caseStudy?.id === 'botanicus-art-ensemble' || caseStudy?.id === 'the-dynasty-shop';
 
   const renderCaseStudy = () => {
     switch (caseStudy?.id) {
@@ -48,7 +48,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
         className="modal-container"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: isBotanicus ? 'transparent' : '#141417',
+          background: isCustomTheme ? 'transparent' : '#141417',
           color: '#f8fafc',
           borderRadius: '20px',
           width: 'min(96vw, 100%)',

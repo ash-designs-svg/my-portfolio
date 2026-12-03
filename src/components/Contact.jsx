@@ -10,6 +10,7 @@ export default function Contact({ data }) {
   const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('idle'); // 'idle' | 'success' | 'error'
+  const [errorDetail, setErrorDetail] = useState('');
 
   const mailtoSubject = encodeURIComponent(
     formData.name ? `Portfolio Inquiry from ${formData.name}` : 'New portfolio message'
@@ -27,6 +28,8 @@ export default function Contact({ data }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     if (honeypot) {
       setStatus('success');
       return;
@@ -34,6 +37,10 @@ export default function Contact({ data }) {
 
     setLoading(true);
     setStatus('idle');
+    setErrorDetail('');
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
@@ -42,6 +49,7 @@ export default function Contact({ data }) {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
@@ -52,15 +60,22 @@ export default function Contact({ data }) {
         }),
       });
 
-      if (res.ok) {
+      const payload = await res.json().catch(() => null);
+      const isAccepted =
+        res.ok && payload?.success !== false && payload?.success !== 'false';
+
+      if (isAccepted) {
         setStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
+        setErrorDetail(payload?.message || '');
         setStatus('error');
       }
-    } catch {
+    } catch (err) {
+      setErrorDetail(err?.name === 'AbortError' ? 'The form service took too long to respond.' : '');
       setStatus('error');
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };
@@ -210,6 +225,7 @@ export default function Contact({ data }) {
             {status === 'success' && (
               <div
                 role="status"
+                aria-live="polite"
                 style={{
                   padding: '14px 18px',
                   borderRadius: '12px',
@@ -225,13 +241,14 @@ export default function Contact({ data }) {
                 }}
               >
                 <Check size={18} color="var(--emerald)" aria-hidden="true" />
-                <span>Thank you! Your message has been sent successfully.</span>
+                <span>Thank you! Your message has been sent. I&apos;ll reach back to you within 24 hours.</span>
               </div>
             )}
 
             {status === 'error' && (
               <div
                 role="status"
+                aria-live="polite"
                 style={{
                   padding: '14px 18px',
                   borderRadius: '12px',
@@ -249,7 +266,8 @@ export default function Contact({ data }) {
               >
                 <AlertCircle size={18} color="var(--coral)" aria-hidden="true" />
                 <span>
-                  Something went wrong sending the form. You can{' '}
+                  {errorDetail ? `${errorDetail} ` : 'Something went wrong sending the form. '}
+                  You can{' '}
                   <a
                     href={mailtoFallbackHref}
                     style={{ color: 'var(--coral)', textDecoration: 'underline', fontWeight: 600 }}

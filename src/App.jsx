@@ -245,11 +245,11 @@ export default function App() {
           {/* 01 / Selected Work */}
           <CaseStudies data={data} onSelectCaseStudy={(cs, triggerEl) => handleSelectCaseStudy(cs, true, triggerEl)} />
 
-          {/* 02 / Testimonials */}
-          {data?.testimonials && <Testimonials data={data} />}
-
-          {/* 03 / About */}
+          {/* 02 / About */}
           <About data={data} />
+
+          {/* 03 / Testimonials */}
+          {data?.testimonials && <Testimonials data={data} />}
 
           {/* 04 / Skills & Toolkit */}
           {data?.skills && <SkillsTools data={data} />}

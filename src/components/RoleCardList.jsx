@@ -40,7 +40,7 @@ export default function RoleCardList({ items = [], badgeLabel }) {
                 flexShrink: 0,
               }}
             >
-              {badgeLabel && (
+              {(item.badge || badgeLabel) && (
                 <span
                   style={{
                     padding: '4px 10px',
@@ -53,7 +53,7 @@ export default function RoleCardList({ items = [], badgeLabel }) {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {badgeLabel}
+                  {item.badge || badgeLabel}
                 </span>
               )}
               <span

@@ -46,7 +46,7 @@ export default function App() {
             hobbies: initialPortfolioData.hobbies,
             testimonials: initialPortfolioData.testimonials,
             experience: parsed.experience?.length ? parsed.experience : initialPortfolioData.experience,
-            leadershipExperience: parsed.leadershipExperience?.length ? parsed.leadershipExperience : initialPortfolioData.leadershipExperience,
+            leadershipExperience: initialPortfolioData.leadershipExperience,
             education: parsed.education?.length ? parsed.education : initialPortfolioData.education,
             honorsAndCertifications: parsed.honorsAndCertifications?.length ? parsed.honorsAndCertifications : initialPortfolioData.honorsAndCertifications,
             aboutBio: parsed.aboutBio?.length ? parsed.aboutBio : initialPortfolioData.aboutBio,

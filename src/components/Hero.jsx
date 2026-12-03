@@ -184,7 +184,6 @@ export default function Hero({ data }) {
               borderRadius: '16px',
               overflow: 'hidden',
               border: '1px solid var(--line)',
-              background: 'radial-gradient(circle at 50% 25%, rgba(255, 90, 60, 0.16), rgba(91, 61, 245, 0.14) 55%, var(--bg-secondary) 100%)',
               boxShadow: 'var(--shadow-glow)',
             }}
           >
@@ -197,8 +196,8 @@ export default function Hero({ data }) {
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: 'contain',
-                objectPosition: 'bottom center',
+                objectFit: 'cover',
+                objectPosition: 'top center',
               }}
             />
           </div>
@@ -236,7 +235,6 @@ export default function Hero({ data }) {
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '12px',
           color: 'var(--grey)',
-          display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: '8px',

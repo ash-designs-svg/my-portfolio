@@ -1,107 +1,172 @@
-import React, { useState } from 'react';
-import { Briefcase, GraduationCap, Award, Calendar, CheckCircle2 } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Briefcase, Users, Award } from 'lucide-react';
 import RoleCardList from './RoleCardList';
 
 export default function Experience({ data }) {
   const experience = data?.experience || [];
-  const education = data?.education || [];
+  const leadershipExperience = data?.leadershipExperience || [];
   const honorsAndCertifications = data?.honorsAndCertifications || [];
   const [activeTab, setActiveTab] = useState('experience');
+  const tabRefs = useRef([]);
+
+  const tabs = [
+    {
+      id: 'experience',
+      label: `Work Experience (${experience.length})`,
+      icon: <Briefcase size={16} aria-hidden="true" />,
+    },
+    {
+      id: 'leadership',
+      label: `Leadership & Volunteer (${leadershipExperience.length})`,
+      icon: <Users size={16} aria-hidden="true" />,
+    },
+    {
+      id: 'honors',
+      label: `Honors & Certifications (${honorsAndCertifications.length})`,
+      icon: <Award size={16} aria-hidden="true" />,
+    },
+  ];
+
+  const handleTabKeyDown = (e, index) => {
+    let nextIndex = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = tabs.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveTab(tabs[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <section id="experience">
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="eyebrow">05 / experience &amp; honors</div>
-            <h2>Track Record &amp;<br />Achievements.</h2>
+            <div className="eyebrow">03 / experience &amp; leadership</div>
+            <h2>
+              Experience &amp;
+              <br />
+              leadership.
+            </h2>
           </div>
           <p>
-            Combining UX internship execution, accessibility auditing, design system leadership, and academic honours.
+            Combining UX internship execution, accessibility auditing, campus leadership, and academic honours.
           </p>
         </div>
 
-        {/* Tab Switcher */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '36px' }} className="reveal">
-          {[
-            { id: 'experience', label: `Work Experience (${experience.length})`, icon: <Briefcase size={16} /> },
-            { id: 'education', label: `Education (${education.length})`, icon: <GraduationCap size={16} /> },
-            { id: 'honors', label: `Honors & Certifications (${honorsAndCertifications.length})`, icon: <Award size={16} /> },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                minHeight: '44px',
-                borderRadius: '100px',
-                border: activeTab === tab.id ? '1px solid var(--coral)' : '1px solid var(--line)',
-                background: activeTab === tab.id ? 'rgba(184, 64, 31, 0.12)' : 'transparent',
-                color: activeTab === tab.id ? 'var(--coral)' : 'var(--text-muted)',
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontWeight: '600',
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              {tab.icon}
-              <span>{tab.label}</span>
-            </button>
-          ))}
+        {/* Accessible ARIA Tablist */}
+        <div
+          role="tablist"
+          aria-label="Experience categories"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '36px' }}
+          className="reveal"
+        >
+          {tabs.map((tab, index) => {
+            const selected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`exp-tab-${tab.id}`}
+                aria-controls={`exp-panel-${tab.id}`}
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 20px',
+                  minHeight: '44px',
+                  borderRadius: '100px',
+                  border: selected ? '1px solid var(--coral)' : '1px solid var(--line)',
+                  background: selected ? 'rgba(184, 64, 31, 0.12)' : 'transparent',
+                  color: selected ? 'var(--coral)' : 'var(--text-muted)',
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontWeight: '600',
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* WORK EXPERIENCE TAB */}
-        {activeTab === 'experience' && (
+        {/* WORK EXPERIENCE PANEL */}
+        <div
+          role="tabpanel"
+          id="exp-panel-experience"
+          aria-labelledby="exp-tab-experience"
+          tabIndex={0}
+          hidden={activeTab !== 'experience'}
+        >
           <RoleCardList items={experience} badgeLabel="UX Internship" />
-        )}
+        </div>
 
-        {/* EDUCATION TAB */}
-        {activeTab === 'education' && (
-          <div style={{ display: 'grid', gap: '24px' }}>
-            {education.map((item, idx) => (
-              <div key={idx} className="glass-card" style={{ opacity: 1 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
-                  <div>
-                    <h3 style={{ fontSize: '1.25rem', color: 'var(--text-main)' }}>{item.degree}</h3>
-                    <div style={{ fontSize: '1rem', color: 'var(--coral)', fontWeight: '600' }}>{item.institution}</div>
-                  </div>
-                  
-                  <div style={{ fontSize: '0.85rem', color: 'var(--grey)', fontFamily: "'JetBrains Mono', monospace", display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Calendar size={14} /> {item.period} • {item.location}
-                  </div>
-                </div>
+        {/* LEADERSHIP & VOLUNTEER PANEL */}
+        <div
+          role="tabpanel"
+          id="exp-panel-leadership"
+          aria-labelledby="exp-tab-leadership"
+          tabIndex={0}
+          hidden={activeTab !== 'leadership'}
+        >
+          <RoleCardList items={leadershipExperience} badgeLabel="Design Leadership" />
+        </div>
 
-                {item.notes && (
-                  <div style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: '1.6', display: 'flex', alignItems: 'flex-start', gap: '8px', marginTop: '8px' }}>
-                    <CheckCircle2 size={16} color="var(--coral)" style={{ flexShrink: 0, marginTop: '3px' }} />
-                    <span>{item.notes}</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* HONORS & ACHIEVEMENTS TAB */}
-        {activeTab === 'honors' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        {/* HONORS & CERTIFICATIONS PANEL */}
+        <div
+          role="tabpanel"
+          id="exp-panel-honors"
+          aria-labelledby="exp-tab-honors"
+          tabIndex={0}
+          hidden={activeTab !== 'honors'}
+        >
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '24px' }}>
             {honorsAndCertifications.map((item, idx) => (
-              <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', opacity: 1 }}>
+              <div
+                key={idx}
+                className="glass-card"
+                style={{
+                  padding: '24px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  opacity: 1,
+                }}
+              >
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                    <Award size={22} color="var(--coral)" />
-                    <span style={{ fontSize: '0.78rem', color: 'var(--violet)', fontFamily: "'JetBrains Mono', monospace", fontWeight: '700', textTransform: 'uppercase' }}>
+                    <Award size={22} color="var(--coral)" aria-hidden="true" />
+                    <span
+                      style={{
+                        fontSize: '12px',
+                        color: 'var(--violet)',
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontWeight: '700',
+                        textTransform: 'uppercase',
+                      }}
+                    >
                       {item.category}
                     </span>
                   </div>
-                  
-                  <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '8px', lineHeight: '1.3' }}>
+
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '8px', lineHeight: '1.3' }}>
                     {item.title}
-                  </h4>
+                  </h3>
 
                   {item.issuer && (
                     <div style={{ fontSize: '0.84rem', color: 'var(--coral)', fontWeight: '600', marginBottom: '4px' }}>
@@ -110,7 +175,7 @@ export default function Experience({ data }) {
                   )}
 
                   {item.terms && (
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)', fontFamily: "'JetBrains Mono', monospace", marginBottom: '8px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--grey)', fontFamily: "'JetBrains Mono', monospace", marginBottom: '8px' }}>
                       {item.terms}
                     </div>
                   )}
@@ -124,7 +189,7 @@ export default function Experience({ data }) {
               </div>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

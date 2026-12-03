@@ -4,20 +4,22 @@ import CursorBlob from './components/CursorBlob';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CaseStudies from './components/CaseStudies';
-import Testimonials from './components/Testimonials';
 import About from './components/About';
-import SkillsTools from './components/SkillsTools';
 import Experience from './components/Experience';
-import LeadershipVolunteer from './components/LeadershipVolunteer';
+import SkillsTools from './components/SkillsTools';
+import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
+import HobbyLightbox from './components/HobbyLightbox';
 
 export default function App() {
   const [data, setData] = useState(initialPortfolioData);
   const [theme, setTheme] = useState('dark');
   const [selectedCaseStudy, setSelectedCaseStudyState] = useState(null);
+  const [activeHobbyIndex, setActiveHobbyIndex] = useState(null);
   const hasLoadedPrefs = useRef(false);
   const backgroundRef = useRef(null);
+  const hobbyTriggerRef = useRef(null);
   const lastTriggerRef = useRef(null);
   const prevProjectIdRef = useRef(null);
 
@@ -66,10 +68,10 @@ export default function App() {
     hasLoadedPrefs.current = true;
   }, []);
 
-  // Keep inert synced reliably on all background page content while dialog is open
+  // Keep inert synced reliably on all background page content while any dialog is open
   useEffect(() => {
     if (backgroundRef.current) {
-      backgroundRef.current.inert = Boolean(selectedCaseStudy);
+      backgroundRef.current.inert = Boolean(selectedCaseStudy || activeHobbyIndex !== null);
     }
 
     if (selectedCaseStudy) {
@@ -88,7 +90,23 @@ export default function App() {
         }
       });
     }
-  }, [selectedCaseStudy]);
+  }, [selectedCaseStudy, activeHobbyIndex]);
+
+  const handleOpenHobby = (idx, triggerEl = null) => {
+    hobbyTriggerRef.current = triggerEl || document.activeElement;
+    setActiveHobbyIndex(idx);
+  };
+
+  const handleCloseHobby = () => {
+    const triggerEl = hobbyTriggerRef.current;
+    hobbyTriggerRef.current = null;
+    setActiveHobbyIndex(null);
+    window.requestAnimationFrame(() => {
+      if (triggerEl && triggerEl.isConnected && typeof triggerEl.focus === 'function') {
+        triggerEl.focus();
+      }
+    });
+  };
 
   // 1. URL Deep-Linking & Routable Modal Architecture
   const handleSelectCaseStudy = (caseStudy, shouldPushState = true, triggerEl = null) => {
@@ -246,24 +264,31 @@ export default function App() {
           <CaseStudies data={data} onSelectCaseStudy={(cs, triggerEl) => handleSelectCaseStudy(cs, true, triggerEl)} />
 
           {/* 02 / About */}
-          <About data={data} />
+          <About data={data} onOpenHobby={handleOpenHobby} />
 
-          {/* 03 / Testimonials */}
-          {data?.testimonials && <Testimonials data={data} />}
+          {/* 03 / Experience & Leadership */}
+          <Experience data={data} />
 
           {/* 04 / Skills & Toolkit */}
           {data?.skills && <SkillsTools data={data} />}
 
-          {/* 05 / Experience & Honors */}
-          <Experience data={data} />
+          {/* 05 / Testimonials */}
+          {data?.testimonials && <Testimonials data={data} />}
 
-          {/* 06 / Leadership & Volunteer */}
-          <LeadershipVolunteer data={data} />
-
-          {/* 07 / Contact */}
+          {/* 06 / Get in Touch */}
           <Contact data={data} />
         </main>
       </div>
+
+      {/* Hobby Photo Lightbox Modal */}
+      {activeHobbyIndex !== null && (
+        <HobbyLightbox
+          hobbies={data?.hobbies || []}
+          activeIndex={activeHobbyIndex}
+          onClose={handleCloseHobby}
+          onSelectIndex={setActiveHobbyIndex}
+        />
+      )}
 
       {/* Routable Case Study Deep-Dive Modal */}
       {selectedCaseStudy && (

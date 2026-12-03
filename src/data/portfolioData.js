@@ -65,7 +65,9 @@ export const initialPortfolioData = {
       title: "Exploring new things",
       image: "/images/hobbies/exploring.webp",
       alt: "My ESP32-S3 Tamagotchi companion, a small round screen showing a music player, held in my hand",
-      caption: "Exploring new things: right now, building an ESP32-S3 Tamagotchi companion"
+      caption: "Exploring new things",
+      subCaption: "Building an ESP32-S3 Tamagotchi",
+      lightboxCaption: "Exploring new things: right now, building an ESP32-S3 Tamagotchi companion."
     }
   ],
 

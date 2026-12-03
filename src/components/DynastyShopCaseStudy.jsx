@@ -496,7 +496,7 @@ export default function DynastyShopCaseStudy({ onClose }) {
         <div className="wrap">
           <div>
             <p className="label">Case study · NMCD Inc. UX internship · August 2026</p>
-            <h1 id="dynasty-title">
+            <h1 id="dynasty-title" tabIndex={-1}>
               The Dynasty Shop: <em>pretty in pink, hard to read.</em>
             </h1>
             <p className="sub">

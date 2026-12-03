@@ -177,7 +177,7 @@ export default function BotanicusCaseStudy({ onClose }) {
         <div className="wrap">
           <div>
             <p className="label">Case study · UX placement · Completed November 2026</p>
-            <h1 id="botanicus-title">Art You Walk With</h1>
+            <h1 id="botanicus-title" tabIndex={-1}>Art You Walk With</h1>
             <p className="sub">
               Redesigning Botanicus Art Ensemble&apos;s website so first-time visitors know
               they&apos;re invited to take part, not just watch.

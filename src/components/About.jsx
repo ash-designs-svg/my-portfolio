@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Sparkles, TrendingUp, Zap } from 'lucide-react';
+import { Award, Sparkles, TrendingUp } from 'lucide-react';
 
 export default function About({ data }) {
   const aboutBio = data?.aboutBio || [];
@@ -10,7 +10,6 @@ export default function About({ data }) {
   const milestoneIcons = [
     <Sparkles size={20} color="var(--coral)" />,
     <TrendingUp size={20} color="var(--violet)" />,
-    <Zap size={20} color="var(--cyan)" />,
     <Award size={20} color="var(--emerald)" />
   ];
 
@@ -19,7 +18,7 @@ export default function About({ data }) {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <div className="eyebrow">01 / about</div>
+            <div className="eyebrow">03 / about</div>
             <h2>Structured thinking,<br />designed with care.</h2>
           </div>
           <p>
@@ -67,7 +66,7 @@ export default function About({ data }) {
                   // measurable impact &amp; milestones
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div className="milestones-grid">
                   {milestones.map((m, idx) => (
                     <div
                       key={idx}
@@ -104,48 +103,40 @@ export default function About({ data }) {
                   // outside of design
                 </h3>
 
-                <div
-                  className="hobby-imgs"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: '14px',
-                  }}
-                >
+                <div className="hobby-imgs">
                   {hobbies.map((hobby, idx) => (
-                    <figure
-                      key={idx}
-                      style={{
-                        borderRadius: '12px',
-                        overflow: 'hidden',
-                        position: 'relative',
-                        aspectRatio: '1 / 1.1',
-                      }}
-                    >
-                      <img
-                        src={hobby.image}
-                        alt={hobby.title}
+                    <figure key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div
                         style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          transition: 'transform .6s var(--ease)',
+                          borderRadius: '12px',
+                          overflow: 'hidden',
+                          aspectRatio: '1 / 1',
+                          background: 'var(--bg-card)',
+                          border: '1px solid var(--line)',
                         }}
-                        onMouseEnter={(e) => (e.target.style.transform = 'scale(1.08)')}
-                        onMouseLeave={(e) => (e.target.style.transform = 'scale(1)')}
-                      />
+                      >
+                        <img
+                          src={hobby.image}
+                          alt={hobby.alt || hobby.title}
+                          width={800}
+                          height={800}
+                          loading="lazy"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            transition: 'transform .6s var(--ease)',
+                          }}
+                          onMouseEnter={(e) => (e.target.style.transform = 'scale(1.08)')}
+                          onMouseLeave={(e) => (e.target.style.transform = 'scale(1)')}
+                        />
+                      </div>
                       <figcaption
                         style={{
-                          position: 'absolute',
-                          bottom: '8px',
-                          left: '10px',
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: '11px',
-                          color: '#ffffff',
-                          background: 'rgba(20,21,28,0.65)',
-                          padding: '3px 8px',
-                          borderRadius: '100px',
-                          backdropFilter: 'blur(4px)',
+                          fontFamily: "'Space Grotesk', sans-serif",
+                          fontSize: '12.5px',
+                          lineHeight: 1.45,
+                          color: 'var(--text-muted)',
                         }}
                       >
                         {hobby.caption}

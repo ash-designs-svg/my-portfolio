@@ -3,14 +3,12 @@ import { initialPortfolioData } from './data/portfolioData';
 import CursorBlob from './components/CursorBlob';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Marquee from './components/Marquee';
 import CaseStudies from './components/CaseStudies';
+import Testimonials from './components/Testimonials';
 import About from './components/About';
-import DesignProcess from './components/DesignProcess';
 import SkillsTools from './components/SkillsTools';
 import Experience from './components/Experience';
 import LeadershipVolunteer from './components/LeadershipVolunteer';
-import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
 
@@ -19,6 +17,9 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const [selectedCaseStudy, setSelectedCaseStudyState] = useState(null);
   const hasLoadedPrefs = useRef(false);
+  const backgroundRef = useRef(null);
+  const lastTriggerRef = useRef(null);
+  const prevProjectIdRef = useRef(null);
 
   // Restore saved client preferences after hydration so initial client render matches SSR HTML
   useEffect(() => {
@@ -32,32 +33,24 @@ export default function App() {
           setData({
             ...initialPortfolioData,
             ...parsed,
-            personalInfo: { ...initialPortfolioData.personalInfo, ...(parsed.personalInfo || {}) },
+            personalInfo: {
+              ...initialPortfolioData.personalInfo,
+              ...(parsed.personalInfo || {}),
+              headshotUrl: initialPortfolioData.personalInfo.headshotUrl,
+              roles: initialPortfolioData.personalInfo.roles,
+              email: initialPortfolioData.personalInfo.email,
+            },
             skills: { ...initialPortfolioData.skills, ...(parsed.skills || {}) },
-            caseStudies: parsed.caseStudies?.length
-              ? [
-                  ...parsed.caseStudies.map((savedCs) =>
-                    savedCs.id === 'the-dynasty-shop' ||
-                    savedCs.id === 'sharrae-lyon' ||
-                    savedCs.id === 'nmcd-internship'
-                      ? initialPortfolioData.caseStudies.find((cs) => cs.id === savedCs.id) || savedCs
-                      : savedCs
-                  ),
-                  ...initialPortfolioData.caseStudies.filter(
-                    (cs) => !parsed.caseStudies.some((savedCs) => savedCs.id === cs.id)
-                  ),
-                ]
-              : initialPortfolioData.caseStudies,
+            caseStudies: initialPortfolioData.caseStudies,
+            milestones: initialPortfolioData.milestones,
+            hobbies: initialPortfolioData.hobbies,
+            testimonials: initialPortfolioData.testimonials,
             experience: parsed.experience?.length ? parsed.experience : initialPortfolioData.experience,
             leadershipExperience: parsed.leadershipExperience?.length ? parsed.leadershipExperience : initialPortfolioData.leadershipExperience,
             education: parsed.education?.length ? parsed.education : initialPortfolioData.education,
             honorsAndCertifications: parsed.honorsAndCertifications?.length ? parsed.honorsAndCertifications : initialPortfolioData.honorsAndCertifications,
-            marqueeSkills: parsed.marqueeSkills?.length ? parsed.marqueeSkills : initialPortfolioData.marqueeSkills,
             aboutBio: parsed.aboutBio?.length ? parsed.aboutBio : initialPortfolioData.aboutBio,
-            hobbies: parsed.hobbies?.length ? parsed.hobbies : initialPortfolioData.hobbies,
             educationList: parsed.educationList?.length ? parsed.educationList : initialPortfolioData.educationList,
-            testimonials: parsed.testimonials?.length ? parsed.testimonials : initialPortfolioData.testimonials,
-            designProcess: parsed.designProcess?.length ? parsed.designProcess : initialPortfolioData.designProcess,
           });
         }
       }
@@ -73,8 +66,45 @@ export default function App() {
     hasLoadedPrefs.current = true;
   }, []);
 
+  // Keep inert synced reliably on all background page content while dialog is open
+  useEffect(() => {
+    if (backgroundRef.current) {
+      backgroundRef.current.inert = Boolean(selectedCaseStudy);
+    }
+
+    if (selectedCaseStudy) {
+      prevProjectIdRef.current = selectedCaseStudy.id;
+    } else if (prevProjectIdRef.current) {
+      const closedId = prevProjectIdRef.current;
+      const triggerEl = lastTriggerRef.current;
+      prevProjectIdRef.current = null;
+      lastTriggerRef.current = null;
+
+      window.requestAnimationFrame(() => {
+        if (triggerEl && triggerEl.isConnected && typeof triggerEl.focus === 'function') {
+          triggerEl.focus();
+        } else {
+          document.querySelector(`a.work-link[href="/?project=${closedId}"]`)?.focus();
+        }
+      });
+    }
+  }, [selectedCaseStudy]);
+
   // 1. URL Deep-Linking & Routable Modal Architecture
-  const handleSelectCaseStudy = (caseStudy, shouldPushState = true) => {
+  const handleSelectCaseStudy = (caseStudy, shouldPushState = true, triggerEl = null) => {
+    if (caseStudy && caseStudy.hidden) {
+      return;
+    }
+
+    if (caseStudy) {
+      const activeEl = triggerEl || (typeof document !== 'undefined' ? document.activeElement : null);
+      if (activeEl && activeEl.tagName === 'A') {
+        lastTriggerRef.current = activeEl;
+      } else if (typeof document !== 'undefined') {
+        lastTriggerRef.current = document.querySelector(`a.work-link[href="/?project=${caseStudy.id}"]`);
+      }
+    }
+
     setSelectedCaseStudyState(caseStudy);
     if (shouldPushState && typeof window !== 'undefined') {
       if (caseStudy) {
@@ -89,25 +119,25 @@ export default function App() {
     }
   };
 
-  // Auto-open case study if direct URL project parameter is present
+  // Auto-open visible case study if direct URL project parameter is present
   useEffect(() => {
     if (typeof window === 'undefined') return;
+
+    const findVisibleCaseStudy = (projectId) =>
+      data.caseStudies?.find((cs) => cs.id === projectId && !cs.hidden) || null;
 
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get('project');
     if (projectId) {
-      const found = data.caseStudies?.find(cs => cs.id === projectId);
-      if (found) {
-        setSelectedCaseStudyState(found);
-      }
+      const found = findVisibleCaseStudy(projectId);
+      setSelectedCaseStudyState(found);
     }
 
     const handlePopState = () => {
       const currentParams = new URLSearchParams(window.location.search);
       const currentProjectId = currentParams.get('project');
       if (currentProjectId) {
-        const found = data.caseStudies?.find(cs => cs.id === currentProjectId);
-        setSelectedCaseStudyState(found || null);
+        setSelectedCaseStudyState(findVisibleCaseStudy(currentProjectId));
       } else {
         setSelectedCaseStudyState(null);
       }
@@ -130,9 +160,9 @@ export default function App() {
   // Keep document title and meta description in sync when a case study modal is open
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const defaultTitle = 'Ashdeep Designs — UX Designer & Computer Programmer';
+    const defaultTitle = 'Ashdeep Kaur Sehmbi | UX Designer, Toronto';
     const defaultDescription =
-      'Personal Portfolio & UX Case Studies for Ashdeep Kaur Sehmbi. UX Designer & Computer Programmer based in Toronto.';
+      'UX designer in Toronto with a programming background. Case studies in accessibility audits and redesigns for real small businesses and non-profits.';
 
     const title = selectedCaseStudy
       ? selectedCaseStudy.id === 'botanicus-art-ensemble'
@@ -192,39 +222,48 @@ export default function App() {
 
   return (
     <div className="app-container" style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)' }}>
-      {/* Ambient Radial Background Glow */}
-      <div className="ambient-glow" />
+      <div
+        ref={backgroundRef}
+        inert={Boolean(selectedCaseStudy) || undefined}
+      >
+        {/* Ambient Radial Background Glow */}
+        <div className="ambient-glow" />
 
-      {/* Interactive Cursor Follower Blob */}
-      <CursorBlob />
+        {/* Interactive Cursor Follower Blob */}
+        <CursorBlob />
 
-      <Navbar
-        data={data}
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
+        <Navbar
+          data={data}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
 
-      <main>
-        {/* 1. Hero Entrance */}
-        <Hero data={data} />
-        {data?.marqueeSkills && <Marquee skills={data.marqueeSkills} />}
-        
-        {/* 2. Selected Work / Case Studies */}
-        <CaseStudies data={data} onSelectCaseStudy={(cs) => handleSelectCaseStudy(cs, true)} />
+        <main>
+          {/* Hero Entrance */}
+          <Hero data={data} />
 
-        {/* 3. About, Methodology, Skills & Experience Flow */}
-        <About data={data} />
-        {data?.designProcess && <DesignProcess data={data} />}
-        {data?.skills && <SkillsTools data={data} />}
-        <Experience data={data} />
-        <LeadershipVolunteer data={data} />
+          {/* 01 / Selected Work */}
+          <CaseStudies data={data} onSelectCaseStudy={(cs, triggerEl) => handleSelectCaseStudy(cs, true, triggerEl)} />
 
-        {/* 4. Testimonials */}
-        {data?.testimonials && <Testimonials data={data} />}
+          {/* 02 / Testimonials */}
+          {data?.testimonials && <Testimonials data={data} />}
 
-        {/* 5. Contact */}
-        <Contact data={data} />
-      </main>
+          {/* 03 / About */}
+          <About data={data} />
+
+          {/* 04 / Skills & Toolkit */}
+          {data?.skills && <SkillsTools data={data} />}
+
+          {/* 05 / Experience & Honors */}
+          <Experience data={data} />
+
+          {/* 06 / Leadership & Volunteer */}
+          <LeadershipVolunteer data={data} />
+
+          {/* 07 / Contact */}
+          <Contact data={data} />
+        </main>
+      </div>
 
       {/* Routable Case Study Deep-Dive Modal */}
       {selectedCaseStudy && (
@@ -232,9 +271,9 @@ export default function App() {
           caseStudy={selectedCaseStudy}
           onClose={() => handleSelectCaseStudy(null, true)}
           onSelectProjectId={(projectId) => {
-            const target = data.caseStudies?.find((cs) => cs.id === projectId);
+            const target = data.caseStudies?.find((cs) => cs.id === projectId && !cs.hidden);
             if (target) {
-              handleSelectCaseStudy(target, true);
+              handleSelectCaseStudy(target, true, lastTriggerRef.current);
             }
           }}
         />

@@ -14,9 +14,9 @@ export default function Navbar({ data, theme, toggleTheme }) {
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
     { name: 'Case Studies', href: '#work' },
     { name: 'Testimonials', href: '#testimonials' },
+    { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -79,11 +79,15 @@ export default function Navbar({ data, theme, toggleTheme }) {
               <a
                 key={link.name}
                 href={link.href}
+                className="nav-link"
                 style={{
                   fontSize: '14px',
                   fontWeight: '500',
                   position: 'relative',
-                  padding: '4px 0',
+                  padding: '6px 0',
+                  minHeight: '24px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
                   color: 'var(--text-main)',
                   whiteSpace: 'nowrap',
                 }}
@@ -100,10 +104,12 @@ export default function Navbar({ data, theme, toggleTheme }) {
               href={data?.personalInfo?.resumeLink || 'https://www.linkedin.com/in/ashdeepsehmbi/'}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Résumé on LinkedIn (opens in a new tab)"
               style={{
                 border: '1px solid var(--text-main)',
                 borderRadius: '100px',
                 padding: '7px 18px',
+                minHeight: '36px',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '12px',
                 color: 'var(--text-main)',
@@ -118,14 +124,16 @@ export default function Navbar({ data, theme, toggleTheme }) {
 
             {/* Dark / Light Theme Switcher */}
             <button
+              type="button"
+              className="theme-toggle-btn"
               onClick={toggleTheme}
-              aria-label="Toggle Dark / Light Theme"
+              aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
               style={{
                 width: '36px',
                 height: '36px',
                 borderRadius: '50%',
-                background: 'rgba(255, 90, 60, 0.1)',
-                border: '1px solid rgba(255, 90, 60, 0.3)',
+                background: 'rgba(184, 64, 31, 0.12)',
+                border: '1px solid var(--coral)',
                 color: 'var(--coral)',
                 display: 'flex',
                 alignItems: 'center',
@@ -144,13 +152,17 @@ export default function Navbar({ data, theme, toggleTheme }) {
         {/* Mobile Controls & Hamburger Icon (VISIBLE ON MOBILE ONLY) */}
         <div className="mobile-controls">
           <button
+            type="button"
+            className="theme-toggle-btn"
             onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+            title={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
             style={{
               width: '36px',
               height: '36px',
               borderRadius: '50%',
-              background: 'rgba(255, 90, 60, 0.1)',
-              border: '1px solid rgba(255, 90, 60, 0.3)',
+              background: 'rgba(184, 64, 31, 0.12)',
+              border: '1px solid var(--coral)',
               color: 'var(--coral)',
               display: 'flex',
               alignItems: 'center',
@@ -162,8 +174,11 @@ export default function Navbar({ data, theme, toggleTheme }) {
           </button>
 
           <button
+            type="button"
+            className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Mobile Navigation"
+            aria-expanded={mobileMenuOpen}
             style={{
               background: 'transparent',
               border: 'none',
@@ -203,12 +218,14 @@ export default function Navbar({ data, theme, toggleTheme }) {
               href={data?.personalInfo?.resumeLink || 'https://www.linkedin.com/in/ashdeepsehmbi/'}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Résumé on LinkedIn (opens in a new tab)"
               onClick={handleNavClick}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '12px 20px',
+                minHeight: '44px',
                 borderRadius: '100px',
                 border: '1px solid var(--coral)',
                 color: 'var(--coral)',

@@ -1,3 +1,5 @@
+export const CONTACT_EMAIL = "ashdeep.humber@gmail.com";
+
 export const initialPortfolioData = {
   personalInfo: {
     name: "Ashdeep Kaur Sehmbi",
@@ -8,26 +10,17 @@ export const initialPortfolioData = {
     currentChip: "// currently building ESP32-S3 Tamagotchi Companion",
     quote: "With a foundational background in Computer Programming from Sheridan College, I transitioned into User Experience Design at Humber College to solve a specific problem: making emerging technologies feel human, accessible, and intuitive.",
     location: "Greater Toronto Area, Canada",
-    email: "ashdeep.humber@gmail.com",
+    email: CONTACT_EMAIL,
     phone: "+1 (647) XXX-XXXX",
     linkedin: "https://www.linkedin.com/in/ashdeepsehmbi/",
     instagram: "https://www.instagram.com/ashdeepdesigns/",
     portfolio: "https://g.dev/ashdeepdesigns",
     resumeLink: "https://www.linkedin.com/in/ashdeepsehmbi/",
     status: "open to ux / product design roles",
-    headshotUrl: "/images/hero-portrait.png",
+    headshotUrl: "/images/hero-portrait.webp",
     languages: ["English (Full Professional)", "Punjabi (Native)", "Hindi (Native)"],
-    roles: ["UX/UI Designer", "Product Designer", "Design Systems & Front-End"]
+    roles: ["UX Designer", "Accessibility (WCAG 2.1)", "Design + Front-End"]
   },
-
-  marqueeSkills: [
-    { name: "Figma", icon: "https://ashdeepdesigns.com/images/figma.png" },
-    { name: "Illustrator", icon: "https://ashdeepdesigns.com/images/illustrator.png" },
-    { name: "Photoshop", icon: "https://ashdeepdesigns.com/images/photoshop.svg" },
-    { name: "Premiere Pro", icon: "https://ashdeepdesigns.com/images/premiere-pro.svg" },
-    { name: "Visual Studio", icon: "https://ashdeepdesigns.com/images/visual-studio.svg" },
-    { name: "CSS3 / HTML5", icon: "https://ashdeepdesigns.com/images/css.svg" }
-  ],
 
   aboutBio: [
     "Most designers start with a sketch; I started with a compiler. With a foundational background in Computer Programming from Sheridan College, I transitioned into User Experience Design at Humber College to solve a specific problem: making emerging technologies feel human, accessible, and intuitive.",
@@ -44,47 +37,41 @@ export const initialPortfolioData = {
       desc: "Spearheaded visual design and social strategy as Design Lead, increasing audience reach by ~70% among non-followers in just one month."
     },
     {
-      title: "Operational Excellence",
-      desc: "Optimized real estate database accuracy by 40% and lead generation by 55% through proactive research and data management."
-    },
-    {
       title: "Academic Dedication",
       desc: "Consistently maintaining a spot on the Humber Dean’s Honour List (Winter 2025 & Fall 2025) while balancing professional design roles."
     }
   ],
 
   hobbies: [
-    { title: "Dance", image: "https://ashdeepdesigns.com/images/dance.JPG", caption: "Dance" },
-    { title: "Cooking", image: "https://ashdeepdesigns.com/images/cooking.jpg", caption: "Cooking" },
-    { title: "Painting", image: "https://ashdeepdesigns.com/images/paint.jpg", caption: "Painting" }
+    {
+      title: "Dance",
+      image: "/images/hobbies/dance.webp",
+      alt: "Me dancing in a green dress at a celebration",
+      caption: "Dance"
+    },
+    {
+      title: "Painting",
+      image: "/images/hobbies/painting.webp",
+      alt: "My acrylic painting of the Bay Bridge at sunset",
+      caption: "Painting"
+    },
+    {
+      title: "Wandering in nature",
+      image: "/images/hobbies/nature.webp",
+      alt: "Me crouching by a rocky creek in the woods",
+      caption: "Wandering in nature"
+    },
+    {
+      title: "Exploring new things",
+      image: "/images/hobbies/exploring.webp",
+      alt: "My ESP32-S3 Tamagotchi companion, a small round screen showing a music player, held in my hand",
+      caption: "Exploring new things: right now, building an ESP32-S3 Tamagotchi companion"
+    }
   ],
 
   educationList: [
     { degree: "Bachelor of Design | User Experience Design", school: "Humber College", year: "2024 - Present (Dean's List)" },
     { degree: "Diploma in Computer Programming", school: "Sheridan College", year: "2019 - 2020" }
-  ],
-
-  designProcess: [
-    {
-      step: "01",
-      title: "Empathize & Research",
-      description: "Uncovering user motivations through usability testing, brain-writing ideation, WCAG accessibility audits, and multi-tier user persona creation."
-    },
-    {
-      step: "02",
-      title: "Define & Ideate",
-      description: "Synthesizing scope tables, feature prioritization matrices (User Value vs Effort), information architecture, and rapid wireframing."
-    },
-    {
-      step: "03",
-      title: "Prototype & Test",
-      description: "Building interactive high-fidelity Figma prototypes, conducting task-flow evaluations, and ranking usability severity bugs on a 1-10 scale."
-    },
-    {
-      step: "04",
-      title: "Design System & Handoff",
-      description: "Establishing reusable UI component libraries, HSL style tiles, clear spatial grids, and bridging developer handoff with code-aware specs."
-    }
   ],
 
   skills: {
@@ -191,13 +178,6 @@ export const initialPortfolioData = {
 
   testimonials: [
     {
-      name: "Lorraine",
-      role: "Client, Botanicus Art Ensemble",
-      source: "Google Review",
-      initials: "L",
-      quote: "Ashdeep was exceptional to work with! She quickly grasped our vision and provided brilliant suggestions to modernize and update our website. She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors. Her attention to detail was fastidious, and the final result exceeded all our expectations. Highly recommended!"
-    },
-    {
       name: "Nik-Keisha Moodie",
       role: "Founder, NMCD Inc. (UX Internship Supervisor)",
       source: "LinkedIn Recommendation",
@@ -205,18 +185,25 @@ export const initialPortfolioData = {
       quote: "I had the pleasure of having Ashdeep Kaur Sehmbi join NMCD Inc. as a UX Design Intern, and throughout her internship, I watched her grow beyond simply completing UX design tasks into thinking more strategically about how user experience supports business goals. Ashdeep contributed to several projects, including UX research and user testing, heuristic evaluations, landing page optimization, design systems, and user journey mapping."
     },
     {
-      name: "Sharrae Lyon",
-      role: "CEO, YAYE Inc. (NMCD Venture Client)",
-      source: "LinkedIn Recommendation",
-      initials: "SL",
-      quote: "Participating in Nik-Keisha Moodie’s Build a Dream Readiness Pathway program gave me the incredible opportunity to receive a UI/UX design audit from Ashdeep. Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online. Can't wait to launch the new look!"
-    },
-    {
       name: "Monique Evans",
       role: "Founder, The Dynasty Shop (NMCD Venture Client)",
       source: "LinkedIn Recommendation",
       initials: "ME",
       quote: "I highly recommend Ashdeep for UX and website design work. She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website."
+    },
+    {
+      name: "Lorraine",
+      role: "Client, Botanicus Art Ensemble",
+      source: "Google Review",
+      initials: "L",
+      quote: "Ashdeep was exceptional to work with! She quickly grasped our vision and provided brilliant suggestions to modernize and update our website. She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors. Her attention to detail was fastidious, and the final result exceeded all our expectations. Highly recommended!"
+    },
+    {
+      name: "Sharrae Lyon",
+      role: "CEO, YAYE Inc. (NMCD Venture Client)",
+      source: "LinkedIn Recommendation",
+      initials: "SL",
+      quote: "Participating in Nik-Keisha Moodie’s Build a Dream Readiness Pathway program gave me the incredible opportunity to receive a UI/UX design audit from Ashdeep. Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online. Can't wait to launch the new look!"
     },
     {
       name: "Gurkanwal Toor",
@@ -235,9 +222,12 @@ export const initialPortfolioData = {
       title: "NMCD Inc. | UX Design Internship",
       category: "UX Research / Usability Testing & Design System",
       tags: ["UX Research", "Usability Testing", "Design System", "Workshop Facilitation"],
+      outcomeLine: "Redesigned landing page rated 4.8 / 5 by 4 test participants",
       subtitle: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
       summary: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
       desc: "A 224-hour UX internship: a design system, a tested landing page redesign rated 4.8/5, ecosystem site reviews and a UX workshop for founders.",
+      cardImage: "/images/nmcd/w-hero.webp",
+      cardImageAlt: "Redesigned NMCD landing page with Nik-Keisha Moodie on a deep navy hero.",
       heroImage: "/images/nmcd/w-hero.webp",
       mediaUrl: "/images/nmcd/w-hero.webp",
       heroImageAlt: "Redesigned NMCD landing page with Nik-Keisha Moodie on a deep navy hero.",
@@ -264,56 +254,23 @@ export const initialPortfolioData = {
       }
     },
     {
-      id: "sharrae-lyon",
-      num: "Case Study 02",
-      eyebrow: "// case study 02 | ux audit & landing page redesign",
-      title: "Sharrae Lyon | Story as Medicine",
-      category: "UX Audit / Landing Page & GoHighLevel",
-      tags: ["UX Audit", "Landing Page", "GoHighLevel", "Accessibility"],
-      subtitle: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
-      summary: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
-      desc: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
-      heroImage: "/images/sharrae/o2-hero.webp",
-      mediaUrl: "/images/sharrae/o2-hero.webp",
-      heroImageAlt: "Redesigned Story as Medicine hero with a dark green overlay and a Book Alignment Call button.",
-      mediaWidth: 896,
-      mediaHeight: 363,
-      role: "Lead UX & UI designer",
-      team: "Sharrae Lyon, founder · Nik-Keisha Moodie, supervisor",
-      date: "May–June 2026",
-      course: "NMCD Inc. UX internship",
-      tools: "Figma, WebAIM",
-      
-      hmwStatement: "When partner organizations evaluate Story as Medicine on mobile or desktop, how might we help them understand the $500 Story Dose entry offer quickly and reach one consistent next step—booking an Alignment Call?",
-
-      overview: {
-        problem: "White text sat on busy photos, the nav had both \"Classes\" and \"Services\", body text was all bold, and six buttons used six different labels.",
-        solution: "Audited the page against accessibility and usability principles, wrote a friction report with 5 ranked issues, and designed two responsive page options for GoHighLevel.",
-        impact: "Every primary button now says the same thing, the hero is readable, and I walked Sharrae through the full redesign in a live demo."
-      },
-
-      quantitativeImpact: {
-        metric: "6 Button Labels → 1 Action · 5 Ranked Issues",
-        details: "Unified six competing button labels into one Alignment Call CTA across two responsive GoHighLevel landing page options.",
-        pivotsCount: "2 Full Page Options Delivered"
-      }
-    },
-
-    {
       id: "the-dynasty-shop",
-      num: "Case Study 03",
-      eyebrow: "// case study 03 | shopify ux & wcag 2.1 audit",
+      num: "Case Study 02",
+      eyebrow: "// case study 02 | shopify ux & wcag 2.1 audit",
       title: "The Dynasty Shop | Pretty in Pink, Hard to Read",
       category: "Usability Audit / WCAG 2.1 AA · Shopify",
       tags: ["UX Audit", "WCAG 2.1 AA", "Shopify", "E-Commerce"],
-      subtitle: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
-      summary: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
-      desc: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home, and a confusing booking page, without moving her store to a new platform.",
+      outcomeLine: "Button contrast from 2.0:1 to 9.6:1, with several fixes already live",
+      subtitle: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I redesigned unreadable buttons, a shop page that sent people back home and a confusing booking page, all without moving her store to a new platform.",
+      summary: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I redesigned unreadable buttons, a shop page that sent people back home and a confusing booking page, all without moving her store to a new platform.",
+      desc: "A usability and accessibility audit of a Toronto wellness brand's Shopify store. I redesigned unreadable buttons, a shop page that sent people back home and a confusing booking page, all without moving her store to a new platform.",
+      cardImage: "/images/dynasty/m-home.webp",
+      cardImageAlt: "My redesign of The Dynasty Shop home page with a readable hero and a solid berry button",
       heroImage: "/images/dynasty/l-home.webp",
       mediaUrl: "/images/dynasty/l-home.webp",
       heroImageAlt: "The Dynasty Shop home page today: a pink hero with the heading Feminine Wellness and Intimate Care and a Find Your Essentials button.",
       mediaWidth: 900,
-      mediaHeight: 562,
+      mediaHeight: 628,
       role: "Lead UX designer & evaluator",
       team: "Monique Evans, founder · Nik-Keisha Moodie, supervisor",
       date: "July – August 2026",
@@ -334,11 +291,78 @@ export const initialPortfolioData = {
         pivotsCount: "11 Audit Issues Ranked · Many Fixes Live"
       }
     },
+    {
+      id: "botanicus-art-ensemble",
+      num: "Case Study 03",
+      eyebrow: "// case study 03 | ux audit & non-profit redesign",
+      title: "Botanicus Art Ensemble | Art You Walk With",
+      category: "UX Audit / Information Architecture & Wix Studio",
+      tags: ["UX Audit", "Information Architecture", "Wix Studio", "Non-profit"],
+      outcomeLine: "New website live on Wix",
+      subtitle: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      summary: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      desc: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      cardImage: "/images/botanicus/after-home.webp",
+      cardImageAlt: "The redesigned Botanicus home page: the headline Art You Walk With over a photo of performers in the park.",
+      heroImage: "/images/botanicus/after-home.webp",
+      mediaUrl: "/images/botanicus/after-home.webp",
+      heroImageAlt: "The redesigned Botanicus home page: the headline Art You Walk With over a photo of performers in the park.",
+      mediaWidth: 1024,
+      mediaHeight: 640,
+      role: "UX/UI designer, Wix build",
+      team: "Botanicus Art Ensemble",
+      date: "Completed November 2026",
+      course: "80-hour placement",
+      tools: "Wix Studio",
+      quantitativeImpact: {
+        metric: "5 consolidated pages · 80-hour placement",
+        details: "Consolidated 4 legacy About pages into 1 narrative and delivered a dual volunteer/support funnel in 80 hours.",
+        pivotsCount: "Heuristic Audit · Personas · Wix Studio Build"
+      }
+    },
+    {
+      id: "sharrae-lyon",
+      num: "Case Study 04",
+      eyebrow: "// case study 04 | ux audit & landing page redesign",
+      title: "Sharrae Lyon | Story as Medicine",
+      category: "UX Audit / Landing Page & GoHighLevel",
+      tags: ["UX Audit", "Landing Page", "GoHighLevel", "Accessibility"],
+      outcomeLine: "Client-approved direction, launch pending",
+      subtitle: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      summary: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      desc: "A UX audit and two landing page options for a storytelling practice, turning six different button labels into one clear next step: book an Alignment Call.",
+      cardImage: "/images/sharrae/o1-hero.webp",
+      cardImageAlt: "Option 1 of my Story as Medicine landing page redesign: a readable hero with one Apply Now button",
+      heroImage: "/images/sharrae/o2-hero.webp",
+      mediaUrl: "/images/sharrae/o2-hero.webp",
+      heroImageAlt: "Redesigned Story as Medicine hero with a dark green overlay and a Book Alignment Call button.",
+      mediaWidth: 900,
+      mediaHeight: 631,
+      role: "Lead UX & UI designer",
+      team: "Sharrae Lyon, founder · Nik-Keisha Moodie, supervisor",
+      date: "May–June 2026",
+      course: "NMCD Inc. UX internship",
+      tools: "Figma, WebAIM",
+      
+      hmwStatement: "When partner organizations evaluate Story as Medicine on mobile or desktop, how might we help them understand the $500 Story Dose entry offer quickly and reach one consistent next step—booking an Alignment Call?",
 
+      overview: {
+        problem: "White text sat on busy photos, the nav had both \"Classes\" and \"Services\", body text was all bold, and six buttons used six different labels.",
+        solution: "Audited the page against accessibility and usability principles, wrote a friction report with 5 ranked issues, and designed two responsive page options for GoHighLevel.",
+        impact: "Every primary button now says the same thing, the hero is readable, and I walked Sharrae through the full redesign in a live demo."
+      },
+
+      quantitativeImpact: {
+        metric: "6 Button Labels → 1 Action · 5 Ranked Issues",
+        details: "Unified six competing button labels into one Alignment Call CTA across two responsive GoHighLevel landing page options.",
+        pivotsCount: "2 Full Page Options Delivered"
+      }
+    },
     {
       id: "tiny-town-ar",
-      num: "Case Study 04",
-      eyebrow: "// case study 04 | augmented reality ux",
+      hidden: true,
+      num: "Case Study 05",
+      eyebrow: "// case study 05 | augmented reality ux",
       title: "Tiny Town AR | Bridging Architecture & Storytelling",
       category: "Augmented Reality (AR) / UX Research",
       tags: ["UX/UI Design", "AR / Storytelling", "Accessibility", "Usability Audit"],
@@ -484,32 +508,6 @@ export const initialPortfolioData = {
       reflection: {
         text: "Designing for an AR viewport meant designing for a screen I couldn't fully control, sunlight, camera angle, and a physical model all changed what the interface needed to do.",
         roadmap: "Release 2 Roadmap: Traffic & live-event overlays, plus field testing at museum installations."
-      }
-    },
-    {
-      id: "botanicus-art-ensemble",
-      num: "Case Study 05",
-      eyebrow: "// case study 05 | ux audit & non-profit redesign",
-      title: "Botanicus Art Ensemble | Art You Walk With",
-      category: "UX Audit / Information Architecture & Wix Studio",
-      tags: ["UX Audit", "Information Architecture", "Wix Studio", "Non-profit"],
-      subtitle: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
-      summary: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
-      desc: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
-      heroImage: "/images/botanicus/after-home.webp",
-      mediaUrl: "/images/botanicus/after-home.webp",
-      heroImageAlt: "The redesigned Botanicus home page: the headline Art You Walk With over a photo of performers in the park.",
-      mediaWidth: 1024,
-      mediaHeight: 640,
-      role: "UX/UI designer, Wix build",
-      team: "Botanicus Art Ensemble",
-      date: "Completed November 2026",
-      course: "80-hour placement",
-      tools: "Wix Studio",
-      quantitativeImpact: {
-        metric: "5 consolidated pages · 80-hour placement",
-        details: "Consolidated 4 legacy About pages into 1 narrative and delivered a dual volunteer/support funnel in 80 hours.",
-        pivotsCount: "Heuristic Audit · Personas · Wix Studio Build"
       }
     }
   ]

@@ -6,8 +6,16 @@ import TinyTownCaseStudy from './TinyTownCaseStudy';
 import BotanicusCaseStudy from './BotanicusCaseStudy';
 import StandaloneCaseStudyPage from './StandaloneCaseStudyPage';
 
+const TITLE_ID_BY_PROJECT = {
+  'nmcd-internship': 'nmcd-title',
+  'sharrae-lyon': 'sharrae-title',
+  'the-dynasty-shop': 'dynasty-title',
+  'botanicus-art-ensemble': 'botanicus-title',
+};
+
 export default function CaseStudyModal({ caseStudy, onClose, onSelectProjectId }) {
   const containerRef = useRef(null);
+  const titleId = TITLE_ID_BY_PROJECT[caseStudy?.id] || 'case-study-modal-title';
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -27,7 +35,16 @@ export default function CaseStudyModal({ caseStudy, onClose, onSelectProjectId }
 
   useEffect(() => {
     containerRef.current?.scrollTo({ top: 0 });
-  }, [caseStudy?.id]);
+    const frameId = window.requestAnimationFrame(() => {
+      const heading = document.getElementById(titleId);
+      if (heading && typeof heading.focus === 'function') {
+        heading.focus({ preventScroll: true });
+      } else {
+        containerRef.current?.focus({ preventScroll: true });
+      }
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [caseStudy?.id, titleId]);
 
   const isCustomTheme =
     caseStudy?.id === 'botanicus-art-ensemble' ||
@@ -57,20 +74,13 @@ export default function CaseStudyModal({ caseStudy, onClose, onSelectProjectId }
       <div
         ref={containerRef}
         className="modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         style={{
           background: isCustomTheme ? 'transparent' : '#141417',
-          color: '#f8fafc',
-          borderRadius: '20px',
-          width: 'min(96vw, 100%)',
-          maxWidth: '1240px',
-          maxHeight: '92vh',
-          display: 'flex',
-          flexDirection: 'column',
-          overflowY: 'auto',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.72)',
-          position: 'relative',
         }}
       >
         {renderCaseStudy()}

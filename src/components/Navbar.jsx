@@ -16,6 +16,7 @@ export default function Navbar({ data, theme, toggleTheme }) {
   const navLinks = [
     { name: 'Case Studies', href: '#work' },
     { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];

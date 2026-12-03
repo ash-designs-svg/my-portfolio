@@ -96,7 +96,7 @@ export default function Contact({ data }) {
         >
           {/* Headline Column */}
           <div>
-            <div className="eyebrow">07 / get in touch</div>
+            <div className="eyebrow">06 / get in touch</div>
             <h2 style={{ fontSize: 'clamp(38px,6vw,84px)', lineHeight: 1, color: 'var(--text-main)' }}>
               Need a UX<br />
               <a

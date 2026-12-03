@@ -1,7 +1,7 @@
 import React from 'react';
 import { Award, Sparkles, TrendingUp } from 'lucide-react';
 
-export default function About({ data }) {
+export default function About({ data, onOpenHobby }) {
   const aboutBio = data?.aboutBio || [];
   const milestones = data?.milestones || [];
   const hobbies = data?.hobbies || [];
@@ -10,7 +10,7 @@ export default function About({ data }) {
   const milestoneIcons = [
     <Sparkles size={20} color="var(--coral)" />,
     <TrendingUp size={20} color="var(--violet)" />,
-    <Award size={20} color="var(--emerald)" />
+    <Award size={20} color="var(--emerald)" />,
   ];
 
   return (
@@ -26,16 +26,16 @@ export default function About({ data }) {
           </p>
         </div>
 
+        {/* Row 1: Bio (left) & Academic Background (right) */}
         <div
           className="about-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: '1.1fr 0.9fr',
             gap: '60px',
-            marginBottom: '60px',
+            alignItems: 'start',
           }}
         >
-          {/* Left Column: Bio & Milestones */}
           <div className="about-bio reveal">
             {aboutBio.map((paragraph, idx) => (
               <p
@@ -44,111 +44,14 @@ export default function About({ data }) {
                   fontSize: '17px',
                   lineHeight: 1.75,
                   color: 'var(--text-main)',
-                  marginBottom: '22px',
+                  marginBottom: idx === aboutBio.length - 1 ? 0 : '22px',
                 }}
               >
                 {paragraph}
               </p>
             ))}
-
-            {/* Impact & Milestones Grid */}
-            {milestones.length > 0 && (
-              <div style={{ marginTop: '36px', display: 'grid', gap: '16px' }}>
-                <h3
-                  style={{
-                    fontSize: '15px',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontWeight: 500,
-                    color: 'var(--grey)',
-                    marginBottom: '8px',
-                  }}
-                >
-                  // measurable impact &amp; milestones
-                </h3>
-
-                <div className="milestones-grid">
-                  {milestones.map((m, idx) => (
-                    <div
-                      key={idx}
-                      className="glass-card"
-                      style={{
-                        padding: '18px',
-                        borderRadius: '14px',
-                        background: 'var(--bg-card)',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                        {milestoneIcons[idx % milestoneIcons.length]}
-                        <h4 style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--text-main)' }}>{m.title}</h4>
-                      </div>
-                      <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>{m.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Hobbies Strip */}
-            {hobbies.length > 0 && (
-              <div className="hobby-strip" style={{ marginTop: '44px' }}>
-                <h3
-                  style={{
-                    fontSize: '15px',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontWeight: 500,
-                    marginBottom: '18px',
-                    color: 'var(--grey)',
-                  }}
-                >
-                  // outside of design
-                </h3>
-
-                <div className="hobby-imgs">
-                  {hobbies.map((hobby, idx) => (
-                    <figure key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div
-                        style={{
-                          borderRadius: '12px',
-                          overflow: 'hidden',
-                          aspectRatio: '1 / 1',
-                          background: 'var(--bg-card)',
-                          border: '1px solid var(--line)',
-                        }}
-                      >
-                        <img
-                          src={hobby.image}
-                          alt={hobby.alt || hobby.title}
-                          width={800}
-                          height={800}
-                          loading="lazy"
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            transition: 'transform .6s var(--ease)',
-                          }}
-                          onMouseEnter={(e) => (e.target.style.transform = 'scale(1.08)')}
-                          onMouseLeave={(e) => (e.target.style.transform = 'scale(1)')}
-                        />
-                      </div>
-                      <figcaption
-                        style={{
-                          fontFamily: "'Space Grotesk', sans-serif",
-                          fontSize: '12.5px',
-                          lineHeight: 1.45,
-                          color: 'var(--text-muted)',
-                        }}
-                      >
-                        {hobby.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* Right Column: Education List */}
           {educationList.length > 0 && (
             <div className="reveal">
               <h3
@@ -172,37 +75,113 @@ export default function About({ data }) {
                 }}
               >
                 {educationList.map((edu, idx) => (
-                  <li
-                    key={idx}
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      gap: '20px',
-                      padding: '22px 0',
-                      borderBottom: '1px solid var(--line)',
-                      fontSize: '15px',
-                    }}
-                  >
+                  <li key={idx} className="edu-item">
                     <div>
-                      <div style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--text-main)' }}>{edu.degree}</div>
-                      <div style={{ color: 'var(--grey)', fontSize: '0.9rem', marginTop: '2px' }}>{edu.school}</div>
+                      <div style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--text-main)' }}>
+                        {edu.degree}
+                      </div>
+                      <div style={{ color: 'var(--grey)', fontSize: '0.9rem', marginTop: '2px' }}>
+                        {edu.school}
+                      </div>
                     </div>
-                    <div
-                      style={{
-                        fontFamily: "'JetBrains Mono', monospace",
-                        fontSize: '12.5px',
-                        color: 'var(--coral)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {edu.year}
-                    </div>
+                    <div className="edu-year">{edu.year}</div>
                   </li>
                 ))}
               </ul>
             </div>
           )}
         </div>
+
+        {/* Row 2: Measurable Impact & Milestones (Full Content Width, 3 Cards in One Line) */}
+        {milestones.length > 0 && (
+          <div className="about-subsection reveal" style={{ marginTop: '60px' }}>
+            <h3
+              style={{
+                fontSize: '15px',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 500,
+                color: 'var(--grey)',
+                marginBottom: '18px',
+              }}
+            >
+              // measurable impact &amp; milestones
+            </h3>
+
+            <div className="milestones-grid">
+              {milestones.map((m, idx) => (
+                <div
+                  key={idx}
+                  className="glass-card milestone-card"
+                  style={{
+                    padding: '22px',
+                    borderRadius: '14px',
+                    background: 'var(--bg-card)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                    <span style={{ flexShrink: 0, display: 'inline-flex' }}>
+                      {milestoneIcons[idx % milestoneIcons.length]}
+                    </span>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.3 }}>
+                      {m.title}
+                    </h4>
+                  </div>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.55' }}>
+                    {m.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Row 3: Outside of Design (Full Content Width, 4 Columns on Desktop) */}
+        {hobbies.length > 0 && (
+          <div className="hobby-strip reveal" style={{ marginTop: '60px' }}>
+            <h3
+              style={{
+                fontSize: '15px',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 500,
+                marginBottom: '18px',
+                color: 'var(--grey)',
+              }}
+            >
+              // outside of design
+            </h3>
+
+            <div className="hobby-imgs">
+              {hobbies.map((hobby, idx) => {
+                const labelText = hobby.caption || hobby.title;
+                return (
+                  <button
+                    key={hobby.title || idx}
+                    type="button"
+                    className="hobby-tile-btn"
+                    aria-label={`View larger photo: ${labelText}`}
+                    onClick={(e) => onOpenHobby?.(idx, e.currentTarget)}
+                  >
+                    <span className="hobby-tile-thumb">
+                      <img
+                        src={hobby.image}
+                        alt={hobby.alt || hobby.title}
+                        width={800}
+                        height={800}
+                        loading="lazy"
+                      />
+                    </span>
+                    <span className="hobby-tile-text">
+                      <span className="hobby-tile-caption">{labelText}</span>
+                      {hobby.subCaption && (
+                        <span className="hobby-tile-subcaption">{hobby.subCaption}</span>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -79,7 +79,7 @@ export default function Testimonials({ data }) {
         <div className="section-head reveal" style={{ marginBottom: '44px' }}>
           <div>
             <div className="eyebrow" style={{ color: 'var(--coral)' }}>
-              03 / testimonials
+              05 / testimonials
             </div>
             <h2 style={{ color: '#ffffff' }}>
               What people say<br />after working together.
@@ -374,6 +374,12 @@ export default function Testimonials({ data }) {
               </button>
             );
           })}
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '28px' }}>
+          <a href="#contact" className="testi-contact-link">
+            Want to work together? Get in touch →
+          </a>
         </div>
       </div>
     </section>

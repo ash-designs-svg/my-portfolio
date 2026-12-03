@@ -180,11 +180,11 @@ export default function Hero({ data }) {
               position: 'relative',
               width: '100%',
               maxWidth: '350px',
-              aspectRatio: '720 / 888',
+              aspectRatio: '720 / 889',
               borderRadius: '16px',
               overflow: 'hidden',
               border: '1px solid var(--line)',
-              background: '#242429',
+              background: 'radial-gradient(circle at 50% 25%, rgba(255, 90, 60, 0.16), rgba(91, 61, 245, 0.14) 55%, var(--bg-secondary) 100%)',
               boxShadow: 'var(--shadow-glow)',
             }}
           >
@@ -192,13 +192,13 @@ export default function Hero({ data }) {
               src={personalInfo.headshotUrl || '/images/hero-portrait.webp'}
               alt="Ashdeep Kaur Sehmbi"
               width={720}
-              height={888}
+              height={889}
               fetchPriority="high"
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'top center',
+                objectFit: 'contain',
+                objectPosition: 'bottom center',
               }}
             />
           </div>

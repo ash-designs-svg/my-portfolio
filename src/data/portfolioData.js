@@ -476,6 +476,32 @@ export const initialPortfolioData = {
         text: "Designing for an AR viewport meant designing for a screen I couldn't fully control, sunlight, camera angle, and a physical model all changed what the interface needed to do.",
         roadmap: "Release 2 Roadmap: Traffic & live-event overlays, plus field testing at museum installations."
       }
+    },
+    {
+      id: "botanicus-art-ensemble",
+      num: "Case Study 05",
+      eyebrow: "// case study 05 | ux audit & non-profit redesign",
+      title: "Botanicus Art Ensemble | Art You Walk With",
+      category: "UX Audit / Information Architecture & Wix Studio",
+      tags: ["UX Audit", "Information Architecture", "Wix Studio", "Non-profit"],
+      subtitle: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      summary: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      desc: "Redesigning Botanicus Art Ensemble's website so first-time visitors know they're invited to take part, not just watch.",
+      heroImage: "/images/botanicus/after-home.webp",
+      mediaUrl: "/images/botanicus/after-home.webp",
+      heroImageAlt: "The redesigned Botanicus home page: the headline Art You Walk With over a photo of performers in the park.",
+      mediaWidth: 1024,
+      mediaHeight: 640,
+      role: "UX/UI designer, Wix build",
+      team: "Botanicus Art Ensemble",
+      date: "Completed November 2026",
+      course: "80-hour placement",
+      tools: "Wix Studio",
+      quantitativeImpact: {
+        metric: "5 consolidated pages · 80-hour placement",
+        details: "Consolidated 4 legacy About pages into 1 narrative and delivered a dual volunteer/support funnel in 80 hours.",
+        pivotsCount: "Heuristic Audit · Personas · Wix Studio Build"
+      }
     }
   ]
 };

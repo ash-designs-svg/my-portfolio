@@ -1,0 +1,1578 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.botanicus-cs {
+  --canvas: #FAF7F0;
+  --card: #FFFFFF;
+  --ink: #1E382B;
+  --muted: #5A655E;
+  --line: #E5DEC9;
+  --cta: #AB5529;
+  --cta-ink: #FFFFFF;
+  --clay: #A14E25;
+  --gold: #E3B13C;
+  --deep: #1E382B;
+  --deep-ink: #FAF7F0;
+  --bad: #A3271E;
+  --good: #2E6B45;
+  --focus: #1E382B;
+  --soft: #F1EBDD;
+  --display: "Fraunces", Georgia, serif;
+  --folk: "Cinzel Decorative", "Fraunces", Georgia, serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  box-sizing: border-box;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  width: 100%;
+  flex: none;
+  position: relative;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .botanicus-cs {
+    --canvas: #14241C;
+    --card: #1B2F25;
+    --ink: #F3EEE2;
+    --muted: #B9C2BB;
+    --line: #2F4A3C;
+    --soft: #203629;
+    --cta: #E08A5C;
+    --cta-ink: #14241C;
+    --clay: #E08A5C;
+    --gold: #E3B13C;
+    --deep: #0E1A14;
+    --deep-ink: #F3EEE2;
+    --bad: #FF9C8F;
+    --good: #8FD1A6;
+    --focus: #E3B13C;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] .botanicus-cs {
+  --canvas: #14241C;
+  --card: #1B2F25;
+  --ink: #F3EEE2;
+  --muted: #B9C2BB;
+  --line: #2F4A3C;
+  --soft: #203629;
+  --cta: #E08A5C;
+  --cta-ink: #14241C;
+  --clay: #E08A5C;
+  --gold: #E3B13C;
+  --deep: #0E1A14;
+  --deep-ink: #F3EEE2;
+  --bad: #FF9C8F;
+  --good: #8FD1A6;
+  --focus: #E3B13C;
+  color-scheme: dark;
+}
+
+.botanicus-cs *,
+.botanicus-cs *::before,
+.botanicus-cs *::after {
+  box-sizing: border-box;
+}
+
+.botanicus-cs .wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 760px) {
+  .botanicus-cs .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.botanicus-cs h1,
+.botanicus-cs h2,
+.botanicus-cs h3,
+.botanicus-cs h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.botanicus-cs p {
+  margin: 0;
+  max-width: 66ch;
+}
+
+.botanicus-cs :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.botanicus-cs .sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.botanicus-cs .label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.botanicus-cs .skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.botanicus-cs .skip:focus {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+/* hero */
+.botanicus-cs .hero {
+  background: var(--deep) !important;
+  color: var(--deep-ink);
+  padding: 56px 0;
+  min-height: auto;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.botanicus-cs .hero .wrap {
+  display: grid;
+  gap: 36px;
+  position: relative;
+}
+
+@media (min-width: 920px) {
+  .botanicus-cs .hero .wrap {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.botanicus-cs .hero .label {
+  color: #E3B13C;
+}
+
+.botanicus-cs .hero h1 {
+  font-family: var(--folk);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  margin-top: 14px;
+  letter-spacing: 0.01em;
+}
+
+.botanicus-cs .hero .sub {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  margin-top: 18px;
+  max-width: 34ch;
+  opacity: 0.95;
+}
+
+.botanicus-cs .facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(250, 247, 240, 0.18);
+  border: 1px solid rgba(250, 247, 240, 0.18);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 28px 0 0;
+}
+
+@media (min-width: 640px) {
+  .botanicus-cs .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .facts div {
+  background: var(--deep);
+  padding: 14px 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.botanicus-cs .facts dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E3B13C;
+}
+
+.botanicus-cs .facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.botanicus-cs .dandelion {
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 420px;
+  height: 420px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* phone mock */
+.botanicus-cs .phone {
+  justify-self: center;
+  width: min(300px, 100%);
+  aspect-ratio: 9 / 18.5;
+  border-radius: 36px;
+  background: #FAF7F0;
+  border: 8px solid #0B140F;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #1E382B;
+}
+
+.botanicus-cs .phone .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-bottom: 1px solid #E5DEC9;
+}
+
+.botanicus-cs .phone .bar .logo {
+  font-family: var(--folk);
+  font-size: 0.8rem;
+}
+
+.botanicus-cs .phone .reel {
+  margin: 10px;
+  flex: 1;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 30%, #E3B13C 0 8%, transparent 9%),
+    radial-gradient(circle at 70% 45%, #C76A3B 0 12%, transparent 13%),
+    radial-gradient(circle at 45% 65%, #5E8A6C 0 18%, transparent 19%),
+    linear-gradient(160deg, #3E6B52, #1E382B);
+}
+
+.botanicus-cs .phone .reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(10, 20, 14, 0.85));
+}
+
+.botanicus-cs .phone .reel .txt {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  color: #FAF7F0;
+  display: grid;
+  gap: 8px;
+}
+
+.botanicus-cs .phone .reel .t {
+  font-family: var(--folk);
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.botanicus-cs .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  background: #E3B13C;
+  color: #1E382B;
+  border-radius: 999px;
+  padding: 4px 9px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.botanicus-cs .phone .ctas {
+  display: grid;
+  gap: 6px;
+}
+
+.botanicus-cs .pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 8px 12px;
+}
+
+.botanicus-cs .pill.solid {
+  background: #AB5529;
+  color: #FFFFFF;
+}
+
+.botanicus-cs .pill.ghost {
+  border: 1.5px solid #FAF7F0;
+  color: #FAF7F0;
+}
+
+.botanicus-cs section.block {
+  padding: 72px 0;
+  border-top: 0;
+  scroll-margin-top: 72px;
+}
+
+.botanicus-cs .head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.botanicus-cs .head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.botanicus-cs .head p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.botanicus-cs .head p.label {
+  font-size: 0.75rem;
+}
+
+/* tldr */
+.botanicus-cs .tldr {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .tldr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .tldr div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.botanicus-cs .tldr h3 {
+  font-family: var(--body);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clay);
+}
+
+/* constraints */
+.botanicus-cs .cons {
+  display: grid;
+  gap: 22px;
+}
+
+.botanicus-cs .con {
+  display: grid;
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 860px) {
+  .botanicus-cs .con {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.botanicus-cs .con .txt {
+  padding: 26px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.botanicus-cs .con h3 {
+  font-size: 1.45rem;
+}
+
+.botanicus-cs .con .pair {
+  display: grid;
+  gap: 10px;
+}
+
+.botanicus-cs .con .pair p {
+  font-size: 0.9375rem;
+}
+
+.botanicus-cs .tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.botanicus-cs .tag.prob {
+  background: color-mix(in srgb, var(--bad) 14%, transparent);
+  color: var(--bad);
+}
+
+.botanicus-cs .tag.fix {
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good);
+}
+
+.botanicus-cs .con .demo {
+  background: var(--soft);
+  padding: 26px;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+.botanicus-cs .mini {
+  width: 100%;
+  max-width: 380px;
+  background: #FAF7F0;
+  color: #1E382B;
+  border-radius: 16px;
+  border: 1px solid #E5DEC9;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(30, 56, 43, 0.08);
+}
+
+.botanicus-cs .mini .h {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.botanicus-cs .mini .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.botanicus-cs .mini .field {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.botanicus-cs .mini .field span:first-child {
+  flex: 1 1 120px;
+  border: 1px solid #C9BFA5;
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  color: #5A655E;
+  background: #FFFFFF;
+}
+
+.botanicus-cs .mini .ghost2 {
+  border: 1.5px solid #1E382B;
+  color: #1E382B;
+}
+
+.botanicus-cs .mini .note {
+  font-size: 0.75rem;
+  color: #5A655E;
+}
+
+.botanicus-cs .mini .trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.botanicus-cs .mini .trust span {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border: 1px solid #E5DEC9;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.botanicus-cs .reels {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.botanicus-cs .reels span {
+  width: 76px;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.botanicus-cs .reels span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(10, 20, 14, 0.8));
+}
+
+.botanicus-cs .reels em {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 1;
+  color: #FAF7F0;
+  font-style: normal;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+/* audit */
+.botanicus-cs .audit {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .audit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .finding {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border-top: 4px solid var(--bad);
+}
+
+.botanicus-cs .finding h3 {
+  font-size: 1.25rem;
+}
+
+.botanicus-cs .finding .heur {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.botanicus-cs .finding ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+}
+
+/* compare */
+.botanicus-cs .compare {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  background: #ddd;
+  user-select: none;
+}
+
+.botanicus-cs .compare .pane {
+  position: absolute;
+  inset: 0;
+}
+
+.botanicus-cs .compare .after {
+  clip-path: inset(0 0 0 var(--pos, 50%));
+}
+
+.botanicus-cs .compare .handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 3px;
+  background: #FAF7F0;
+  transform: translateX(-1.5px);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.botanicus-cs .compare .knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FAF7F0;
+  color: #1E382B;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.botanicus-cs .compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  z-index: 4;
+}
+
+.botanicus-cs .compare input:focus-visible + .handle .knob {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.botanicus-cs .tagc {
+  position: absolute;
+  bottom: 14px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(14, 26, 20, 0.85);
+  color: #FAF7F0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.botanicus-cs .compare .pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.botanicus-cs .caption {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* personas */
+.botanicus-cs .personas {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .personas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .persona {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.botanicus-cs .persona .top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.botanicus-cs .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  flex: none;
+}
+
+.botanicus-cs .persona h3 {
+  font-size: 1.35rem;
+}
+
+.botanicus-cs .persona .who {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.botanicus-cs .persona dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.botanicus-cs .persona dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.botanicus-cs .persona dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+}
+
+.botanicus-cs .persona .gets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.botanicus-cs .persona .gets li {
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+/* IA */
+.botanicus-cs .ia {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.botanicus-cs .ia svg {
+  display: block;
+  min-width: 760px;
+  width: 100%;
+  height: auto;
+}
+
+.botanicus-cs .ia text {
+  font-family: var(--body);
+}
+
+/* promenade */
+.botanicus-cs .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: s;
+}
+
+@media (min-width: 760px) {
+  .botanicus-cs .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .steps li {
+  counter-increment: s;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+  position: relative;
+}
+
+.botanicus-cs .steps li::before {
+  content: counter(s);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1E382B;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.botanicus-cs .steps h3 {
+  font-family: var(--folk);
+  font-size: 1.35rem;
+}
+
+/* design system */
+.botanicus-cs .dsys {
+  background: var(--deep);
+  color: var(--deep-ink);
+  border-radius: 24px;
+  padding-inline: clamp(18px, 3vw, 36px);
+}
+
+.botanicus-cs .dsys .head p {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.botanicus-cs .dsys .label {
+  color: #E3B13C;
+}
+
+.botanicus-cs .swatches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.botanicus-cs .sw {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FAF7F0;
+  color: #1E382B;
+  display: grid;
+}
+
+.botanicus-cs .sw .chip {
+  height: 84px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 1.6rem;
+  font-family: var(--display);
+}
+
+.botanicus-cs .sw .info {
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
+.botanicus-cs .sw .info b {
+  font-size: 0.875rem;
+}
+
+.botanicus-cs .sw .info code {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #5A655E;
+}
+
+.botanicus-cs .sw .ratio {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: #2E6B45;
+}
+
+.botanicus-cs .sw .ratio.warn {
+  color: #A3271E;
+}
+
+.botanicus-cs .typespec {
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .typespec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .typespec div {
+  border: 1px solid rgba(250, 247, 240, 0.2);
+  border-radius: 16px;
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.botanicus-cs .typespec .folk {
+  font-family: var(--folk);
+  font-size: 2.4rem;
+  line-height: 1.05;
+}
+
+.botanicus-cs .typespec .sans {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.botanicus-cs .typespec small {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.botanicus-cs .kit {
+  margin-top: 40px;
+  background: #FAF7F0;
+  color: #1E382B;
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .kit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .kit h3 {
+  font-family: var(--body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5A655E;
+  margin-bottom: 10px;
+}
+
+.botanicus-cs .kit .btnrow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.botanicus-cs .kbtn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font: 600 0.9375rem var(--body);
+  cursor: pointer;
+  border: 1.5px solid #AB5529;
+  background: #AB5529;
+  color: #FFFFFF;
+}
+
+.botanicus-cs .kbtn:hover {
+  background: #8F4521;
+  border-color: #8F4521;
+}
+
+.botanicus-cs .kbtn.ghost {
+  background: transparent;
+  color: #1E382B;
+  border-color: #1E382B;
+}
+
+.botanicus-cs .kbtn.ghost:hover {
+  background: #F1EBDD;
+}
+
+.botanicus-cs .kit :focus-visible {
+  outline: 3px solid #1E382B;
+  outline-offset: 3px;
+}
+
+.botanicus-cs .chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.botanicus-cs .chips button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1.5px solid #C9BFA5;
+  background: #FFFFFF;
+  color: #1E382B;
+  font: 500 0.875rem var(--body);
+  cursor: pointer;
+}
+
+.botanicus-cs .chips button[aria-pressed="true"] {
+  background: #1E382B;
+  border-color: #1E382B;
+  color: #FAF7F0;
+}
+
+.botanicus-cs .chips button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+.botanicus-cs .acc {
+  border: 1px solid #E5DEC9;
+  border-radius: 16px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.botanicus-cs .acc details {
+  border-bottom: 1px solid #E5DEC9;
+}
+
+.botanicus-cs .acc details:last-child {
+  border-bottom: 0;
+}
+
+.botanicus-cs .acc summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.botanicus-cs .acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.botanicus-cs .acc summary::after {
+  content: "+";
+  font-family: var(--mono);
+}
+
+.botanicus-cs .acc details[open] summary::after {
+  content: "–";
+}
+
+.botanicus-cs .acc details p {
+  padding: 0 16px 14px;
+  font-size: 0.9375rem;
+  color: #5A655E;
+}
+
+.botanicus-cs .kit .selnote {
+  font-size: 0.8125rem;
+  color: #5A655E;
+  margin-top: 8px;
+}
+
+/* outcome */
+.botanicus-cs .quote {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 40px);
+  display: grid;
+  gap: 18px;
+}
+
+.botanicus-cs .quote blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.botanicus-cs .quote figcaption {
+  color: var(--muted);
+}
+
+.botanicus-cs .reflect {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+@media (min-width: 820px) {
+  .botanicus-cs .reflect {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.botanicus-cs .reflect div {
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.botanicus-cs .botanicus-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 28px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  background: transparent;
+}
+
+/* side nav layout */
+.botanicus-cs .layout {
+  display: grid;
+  gap: 0;
+  padding-block: 8px 40px;
+}
+
+@media (min-width: 1000px) {
+  .botanicus-cs .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px;
+    max-width: 1280px;
+  }
+}
+
+.botanicus-cs .side,
+.botanicus-cs .content {
+  min-width: 0;
+}
+
+.botanicus-cs .content .wrap {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.botanicus-cs .content section.block {
+  padding-block: 56px;
+}
+
+.botanicus-cs .side nav {
+  position: sticky;
+  top: 16px;
+  padding-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.botanicus-cs .side .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  background: var(--card);
+  cursor: pointer;
+  font-family: var(--body);
+  text-align: left;
+}
+
+.botanicus-cs .side ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+
+.botanicus-cs .side ol a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin-left: -14px;
+  border-left: 2px solid transparent;
+}
+
+.botanicus-cs .side ol a:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.botanicus-cs .side ol a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--soft);
+  border-left-color: var(--clay);
+}
+
+@media (max-width: 999px) {
+  .botanicus-cs .side {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+    margin-inline: -16px;
+  }
+
+  .botanicus-cs .side nav {
+    position: static;
+    padding: 8px 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .botanicus-cs .side nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .botanicus-cs .side .back {
+    flex: none;
+    min-height: 40px;
+    font-size: 0.8125rem;
+  }
+
+  .botanicus-cs .side ol {
+    display: flex;
+    border-left: 0;
+    padding: 0;
+    gap: 4px;
+  }
+
+  .botanicus-cs .side ol a {
+    white-space: nowrap;
+    margin-left: 0;
+    border-left: 0;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 999px) {
+  .botanicus-cs .side {
+    margin-inline: -32px;
+  }
+
+  .botanicus-cs .side nav {
+    padding: 8px 32px;
+  }
+}
+
+.botanicus-cs .livelink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: #FAF7F0;
+  color: #1E382B;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botanicus-cs .phases {
+  margin: 28px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.botanicus-cs .phbar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 64px;
+}
+
+.botanicus-cs .phbar li {
+  background: var(--c);
+  color: var(--t);
+  padding: 10px 12px;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.botanicus-cs .phbar b {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.botanicus-cs .phbar span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .botanicus-cs .phbar {
+    flex-direction: column;
+  }
+
+  .botanicus-cs .phbar li {
+    flex: none !important;
+  }
+}
+
+.botanicus-cs .subh {
+  font-size: 1.4rem;
+  margin: 40px 0 16px;
+}
+
+.botanicus-cs .tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  max-width: 100%;
+}
+
+.botanicus-cs .bm {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+  font-size: 0.875rem;
+}
+
+.botanicus-cs .bm th,
+.botanicus-cs .bm td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.botanicus-cs .bm thead th {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.botanicus-cs .bm tbody th {
+  font-weight: 600;
+}
+
+.botanicus-cs .bm tr:last-child > * {
+  border-bottom: 0;
+}
+
+.botanicus-cs .bm .ours {
+  background: var(--soft);
+  font-weight: 500;
+}
+
+.botanicus-cs .journeys {
+  display: grid;
+  gap: 18px;
+}
+
+.botanicus-cs .journey {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.botanicus-cs .journey h4 {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.botanicus-cs .jgrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.botanicus-cs .jgrid li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.botanicus-cs .stage {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.botanicus-cs .was,
+.botanicus-cs .now {
+  font-size: 0.875rem;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.botanicus-cs .was {
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  border-left: 3px solid var(--bad);
+}
+
+.botanicus-cs .now {
+  background: color-mix(in srgb, var(--good) 12%, transparent);
+  border-left: 3px solid var(--good);
+}
+
+.botanicus-cs .key {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  margin-right: 6px;
+}
+
+.botanicus-cs .pairs {
+  display: grid;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.botanicus-cs .pair2 {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.botanicus-cs .pair2 h3 {
+  font-size: 1.3rem;
+}
+
+.botanicus-cs .pair2 figcaption p {
+  color: var(--muted);
+}
+
+.botanicus-cs .two {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .botanicus-cs .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.botanicus-cs .two > div {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.botanicus-cs .two img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.botanicus-cs .tagb {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #A3271E;
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.botanicus-cs .tagb.now {
+  background: #2E6B45;
+}
+
+.botanicus-cs .stars {
+  color: #8A5A12;
+  letter-spacing: 2px;
+}
+
+:root[data-theme="dark"] .botanicus-cs .stars {
+  color: #E3B13C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .botanicus-cs .stars {
+    color: #E3B13C;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botanicus-cs .phone .reel {
+    animation: botanicus-drift 12s ease-in-out infinite alternate;
+    background-size: 120% 120%;
+  }
+
+  @keyframes botanicus-drift {
+    from {
+      background-position: 0% 0%;
+    }
+    to {
+      background-position: 100% 100%;
+    }
+  }
+}

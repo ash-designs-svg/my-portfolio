@@ -3,6 +3,7 @@ import NmcdCaseStudy from './NmcdCaseStudy';
 import SharraeLyonCaseStudy from './SharraeLyonCaseStudy';
 import DynastyShopCaseStudy from './DynastyShopCaseStudy';
 import TinyTownCaseStudy from './TinyTownCaseStudy';
+import BotanicusCaseStudy from './BotanicusCaseStudy';
 import StandaloneCaseStudyPage from './StandaloneCaseStudyPage';
 
 export default function CaseStudyModal({ caseStudy, onClose }) {
@@ -22,6 +23,8 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
     };
   }, [onClose]);
 
+  const isBotanicus = caseStudy?.id === 'botanicus-art-ensemble';
+
   const renderCaseStudy = () => {
     switch (caseStudy?.id) {
       case 'nmcd-internship':
@@ -32,6 +35,8 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
         return <DynastyShopCaseStudy onClose={onClose} />;
       case 'tiny-town-ar':
         return <TinyTownCaseStudy onClose={onClose} />;
+      case 'botanicus-art-ensemble':
+        return <BotanicusCaseStudy onClose={onClose} />;
       default:
         return <StandaloneCaseStudyPage caseStudy={caseStudy} onClose={onClose} />;
     }
@@ -43,10 +48,10 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
         className="modal-container"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: '#141417',
+          background: isBotanicus ? 'transparent' : '#141417',
           color: '#f8fafc',
           borderRadius: '20px',
-          width: '96vw',
+          width: 'min(96vw, 100%)',
           maxWidth: '1240px',
           maxHeight: '92vh',
           display: 'flex',

@@ -295,7 +295,7 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
 
     const scrollContainer = rootEl.closest('.modal-container');
     const getTopRelative = (el) => {
-      if (!scrollContainer) return el.offsetTop;
+      if (!scrollContainer) return el.getBoundingClientRect().top + window.scrollY;
       const cRect = scrollContainer.getBoundingClientRect();
       const eRect = el.getBoundingClientRect();
       return eRect.top - cRect.top + scrollContainer.scrollTop;
@@ -350,7 +350,7 @@ export default function NmcdCaseStudy({ onClose, onSelectProjectId }) {
     e.preventDefault();
     const el = rootRef.current?.querySelector(`#${id}`);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ block: 'start' });
       if (SECTIONS.some((s) => s.id === id)) {
         setActiveSection(id);
       }

@@ -8,27 +8,16 @@
 ## 🌟 Overview
 Welcome to the official portfolio codebase for **Ashdeep Kaur Sehmbi**. This website showcases interactive UX case studies, human-centred methodologies, design systems, and responsive front-end engineering.
 
-Live site: [Ashdeep Designs](https://g.dev/ashdeepdesigns)
+Live site: [Ashdeep Designs](https://ashdeepdesigns.com)
 
 ---
 
-## 🛠️ Technical Toolkit & Stack
+## How it works
 
-- **Core & Framework**: React, Vite, HTML5, CSS3, JavaScript (ES6+)
-- **Design & Prototyping**: Figma, Adobe Creative Suite (Photoshop, Illustrator, Premiere Pro), Miro, FigJam
-- **Methodology & Research**: Usability Testing, Accessibility Audits (WCAG 2.1 / AODA), Persona Creation, Information Architecture
-- **Iconography & Styling**: Lucide React, Google Web Fonts (*Fraunces*, *Space Grotesk*, *JetBrains Mono*)
-
----
-
-## 📂 Key Projects Featured
-
-1. **Tiny Town AR** — Augmented Reality city exploration companion app for a physical Toronto scale model (*Humber BDES-2503*).
-2. **Personal Mythology Builder** — Gamified social interaction tool applying behavioral psychology for introverts.
-3. **Life Lens** — Award-winning mobile habit & well-being app (*Top 3 Finish at Flourish Hackathon*).
-4. **Vintage Car Show** — Visitor journey mapping & exhibit wayfinding.
-5. **Greywater Cove** — Interaction design & diegetic environmental UI.
-6. **Toronto Zoo Redesign** — Park wayfinding & offline trail navigation.
+- React and Vite. `npm run build` pre-renders the homepage and one HTML page per case study.
+- Text, links and project details for the homepage live in `src/content.js`.
+- Each case study is a component in `src/cases`, served at `/work/<id>`.
+- Fonts are self-hosted through Fontsource.
 
 ---
 

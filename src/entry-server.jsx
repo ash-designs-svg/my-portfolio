@@ -1,11 +1,13 @@
-import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import App from './App.jsx';
+import Home from './pages/Home.jsx';
+import CasePage from './pages/CasePage.jsx';
+import { caseLoaders } from './cases/loaders.js';
 
-export function render() {
-  return renderToString(
-    <StrictMode>
-      <App />
-    </StrictMode>
-  );
+export { work, SITE } from './content.js';
+
+export const renderHome = () => renderToString(<Home />);
+
+export async function renderCase(id) {
+  const { default: Study } = await caseLoaders[id]();
+  return renderToString(<CasePage id={id} Study={Study} />);
 }

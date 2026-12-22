@@ -16,7 +16,7 @@ Live site: [Ashdeep Designs](https://ashdeepdesigns.com)
 
 - React and Vite. `npm run build` pre-renders the homepage and one HTML page per case study.
 - Text, links and project details for the homepage live in `src/content.js`.
-- Each case study is a component in `src/cases`, served at `/work/<id>`.
+- Each case study is a short component in `src/cases` (Problem, Solution, Result), served at `/work/<id>`.
 - Fonts are self-hosted through Fontsource.
 
 ---

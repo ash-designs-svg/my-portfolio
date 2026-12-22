@@ -11,14 +11,6 @@
   },
   "dependencies": {
     "@fontsource-variable/anek-latin": "^5.3.1",
-    "@fontsource/cinzel-decorative": "^5.3.1",
-    "@fontsource/fraunces": "^5.3.2",
-    "@fontsource/hanken-grotesk": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/jost": "^5.3.1",
-    "@fontsource/playfair-display": "^5.3.1",
-    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

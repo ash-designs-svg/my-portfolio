@@ -33,8 +33,8 @@ export default function Home() {
             <div className="hero-copy">
               <h1 id="hero-title">I fix websites that are hard to read and harder to use.</h1>
               <p>
-                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto who started out as a programmer. I
-                audit and redesign sites for small businesses and non‑profits.
+                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto. I audit and
+                redesign sites for small businesses and non‑profits.
               </p>
               <p className="hero-actions">
                 <a className="button" href="#work">See my work</a>
@@ -60,14 +60,13 @@ export default function Home() {
           <div className="shell">
             <h2 id="work-title">Real clients, real constraints</h2>
             <p className="section-lead">Drag across the before and after screens to see what changed.</p>
-            {work.map((w) => (
-              <article key={w.id} className="project">
+            {work.map((w, i) => (
+              <article key={w.id} className={`project ${['wide', '', 'flip', 'wide'][i]}`}>
                 <div className="project-copy">
                   <p className="project-client">{w.client}</p>
                   <h3><a href={`/work/${w.id}`}>{w.title}</a></h3>
-                  <p>{w.summary}</p>
+                  <p className="project-summary">{w.summary}</p>
                   <p className="project-result">{w.result}</p>
-                  <p className="project-role">{w.role}</p>
                   <a className="text-link" href={`/work/${w.id}`}>
                     Read the case study<span className="sr-only">: {w.client}</span>
                   </a>

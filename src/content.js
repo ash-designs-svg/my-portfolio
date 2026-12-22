@@ -6,44 +6,52 @@ export const SITE = 'https://ashdeepdesigns.com';
 export const HOME_META = {
   title: 'Ashdeep Kaur Sehmbi | UX Designer, Toronto',
   description:
-    'UX designer in Toronto with a programming background. Case studies in accessibility audits and redesigns for real small businesses and non-profits.',
+    'UX designer in Toronto. Case studies in accessibility audits and redesigns for real small businesses and non-profits.',
 };
 
 export const work = [
   {
     id: 'nmcd-internship',
     client: 'NMCD Inc.',
-    title: 'One clear next step for a coaching company',
-    summary:
-      'A 224-hour internship: a design system, a landing page redesign tested with real people, reviews of three sister sites and a UX workshop for founders.',
-    result: 'Testers rated the redesigned page 4.8 out of 5 (4 participants).',
-    role: 'UX design intern, March to August 2026',
-    metaTitle: 'NMCD Internship Case Study | Ashdeep Designs',
+    title: 'Making a coaching website easier to scan and trust',
+    summary: 'A tested landing page redesign for a Toronto coaching company, almost two thirds shorter on a phone.',
+    result: 'Testers rated it 4.8 out of 5 for ease of use.',
+    role: 'UX design intern, March to August 2026. Figma and GoHighLevel.',
+    metaTitle: 'NMCD Case Study | Ashdeep Designs',
+    tint: '#cfc6ee',
+    live: 'https://www.nmcdinc.com/',
+    liveLabel: 'Visit NMCD’s current site',
+    final: { src: '/images/nmcd/w-hero.webp', w: 900, h: 563, alt: 'The redesigned NMCD landing page, with a cut-out portrait on navy.', caption: 'The final design, after usability testing.' },
+    phone: { src: '/images/nmcd/w-mob-after.webp', alt: 'The same page on a phone.' },
     ratio: '900 / 560',
-    before: { src: '/images/nmcd/w-before-top.webp', alt: 'Before: the NMCD hero with a circular framed photo, a small logo and two similar buttons.' },
-    after: { src: '/images/nmcd/w-hero.webp', alt: 'After: the same hero with a cut-out photo on navy, a larger logo and a roomier menu.' },
+    before: { src: '/images/nmcd/w-before-top.webp', alt: 'Before: the NMCD hero with a circular framed photo and a small logo.' },
+    after: { src: '/images/nmcd/w-hero.webp', alt: 'After: the same hero with a cut-out photo on navy and a larger logo.' },
   },
   {
     id: 'the-dynasty-shop',
     client: 'The Dynasty Shop',
     title: 'Pretty in pink, hard to read',
-    summary:
-      "An accessibility audit of a Toronto wellness brand's Shopify store. I fixed unreadable buttons, a shop page that sent people back home and a confusing booking page, all inside the store's existing theme.",
-    result: 'Button contrast went from 2.0:1 to 9.6:1, and several fixes are already live.',
-    role: 'Lead UX designer and evaluator, July to August 2026',
+    summary: 'An accessibility audit and redesign for a wellness store, built from fixes the founder could make herself.',
+    result: 'Button contrast went from 2.0:1 to 9.6:1, live on her store.',
+    role: 'Lead UX designer, July to August 2026. Figma, WebAIM and Shopify.',
     metaTitle: 'Dynasty Shop Case Study | Ashdeep Designs',
-    ratio: '900 / 628',
-    image: { src: '/images/dynasty/m-home.webp', alt: 'My redesign of The Dynasty Shop home page, with a readable hero and a clear Shop Remedies button.' },
+    tint: '#ffc4dc',
+    live: 'https://thedynastyshop.com/',
+    final: { src: '/images/dynasty/new-shop.webp', w: 900, h: 640, alt: 'The Dynasty Shop collection page, with filters and clear product photos.', caption: 'The shop page, live in December 2026.' },
+    ratio: '900 / 445',
+    image: { src: '/images/dynasty/new-buttons.webp', alt: 'The live booking page, with a solid berry button that is easy to read.' },
   },
   {
     id: 'botanicus-art-ensemble',
     client: 'Botanicus Art Ensemble',
     title: 'Art you walk with',
-    summary:
-      "The old website made a lively community arts group look closed. I audited it, restructured it and rebuilt it in Wix so first-time visitors know they're invited to join in.",
-    result: 'Four overlapping About pages became one story, and the new site is live.',
-    role: 'UX/UI designer and Wix build, 80-hour placement, completed November 2026',
+    summary: 'A community arts group whose old website made it look closed. The new one invites people to join in.',
+    result: 'The new site is live.',
+    role: 'UX/UI designer, October to November 2026. Designed and built in Wix Studio.',
     metaTitle: 'Botanicus Case Study | Ashdeep Designs',
+    tint: '#b9dcae',
+    live: 'https://malteselorraine.wixsite.com/botanicalae',
+    final: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With over a photo of performers in the park.', caption: 'The new home page, live now.' },
     ratio: '1024 / 640',
     before: { src: '/images/botanicus/before-home.webp', alt: 'Before: a faint uppercase title over a photo and a short administrative paragraph.' },
     after: { src: '/images/botanicus/after-home.webp', alt: 'After: the headline Art You Walk With over a photo of performers in the park.' },
@@ -52,11 +60,12 @@ export const work = [
     id: 'sharrae-lyon',
     client: 'Sharrae Lyon',
     title: 'Six button labels, one next step',
-    summary:
-      'A UX audit and two landing page options for Story as Medicine, a storytelling practice. White text sat on busy photos and every button asked for something different.',
-    result: 'Every main button now leads to one action. The client approved the direction and launch is pending.',
-    role: 'Lead UX and UI designer, May to June 2026',
+    summary: 'A clearer landing page for a storytelling practice, so organizations know exactly how to start.',
+    result: 'The client approved the direction, and launch is pending.',
+    role: 'Lead UX and UI designer, May to June 2026. Figma, WebAIM and GoHighLevel.',
     metaTitle: 'Story as Medicine Case Study | Ashdeep Designs',
+    tint: '#f0cdb0',
+    final: { src: '/images/sharrae/o2-hero.webp', w: 896, h: 363, alt: 'The redesigned hero, with the title Story as Medicine on a dark green overlay and a Book Alignment Call button.', caption: 'One of the two final directions I presented.' },
     ratio: '900 / 366',
     before: { src: '/images/sharrae/b-hero.webp', alt: 'Before: white and italic text placed straight onto a busy photo, outlined in red in my audit.' },
     after: { src: '/images/sharrae/o2-hero.webp', alt: 'After: the title Story as Medicine over a photo with a dark green overlay and a Book Alignment Call button.' },
@@ -85,9 +94,7 @@ export const education = [
 export const recognition = [
   'Top 3 finish, Flourish Hackathon, for Life Lens, a well-being and goal-tracking app',
   'Administration Award 2025, Elixir Real Estate',
-  'Promising Star Award, 2023 and 2024',
   'TCPS 2: CORE 2022, ethical conduct for research involving humans',
-  'UX Foundations: Information Architecture',
 ];
 
 export const skills = [
@@ -97,8 +104,8 @@ export const skills = [
 ];
 
 export const quotes = [
-  { name: 'Monique Evans', role: 'Founder, The Dynasty Shop', source: 'LinkedIn', text: 'I highly recommend Ashdeep for UX and website design work. She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website.' },
-  { name: 'Lorraine', role: 'Client, Botanicus Art Ensemble', source: 'Google review', text: 'Ashdeep was exceptional to work with! She quickly grasped our vision and provided brilliant suggestions to modernize and update our website. She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors. Her attention to detail was fastidious, and the final result exceeded all our expectations. Highly recommended!' },
-  { name: 'Nik-Keisha Moodie', role: 'Founder, NMCD Inc., internship supervisor', source: 'LinkedIn', text: 'I had the pleasure of having Ashdeep Kaur Sehmbi join NMCD Inc. as a UX Design Intern, and throughout her internship, I watched her grow beyond simply completing UX design tasks into thinking more strategically about how user experience supports business goals. Ashdeep contributed to several projects, including UX research and user testing, heuristic evaluations, landing page optimization, design systems, and user journey mapping.' },
-  { name: 'Sharrae Lyon', role: 'CEO, YAYE Inc.', source: 'LinkedIn', text: "Participating in Nik-Keisha Moodie’s Build a Dream Readiness Pathway program gave me the incredible opportunity to receive a UI/UX design audit from Ashdeep. Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online. Can't wait to launch the new look!" },
+  { name: 'Monique Evans', role: 'Founder, The Dynasty Shop', source: 'LinkedIn', text: 'She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible.' },
+  { name: 'Lorraine', role: 'Client, Botanicus Art Ensemble', source: 'Google review', text: 'She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors.' },
+  { name: 'Nik-Keisha Moodie', role: 'Founder, NMCD Inc., internship supervisor', source: 'LinkedIn', text: 'I watched her grow beyond simply completing UX design tasks into thinking more strategically about how user experience supports business goals.' },
+  { name: 'Sharrae Lyon', role: 'CEO, YAYE Inc.', source: 'LinkedIn', text: "Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online." },
 ];

@@ -201,7 +201,7 @@ button { cursor: pointer; }
 /* Play */
 .play { background: var(--play); color: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .play :focus-visible { outline-color: var(--primary); }
-.play-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem); }
+.play-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .arch { display: block; aspect-ratio: 6 / 5; overflow: hidden; border-radius: 999px 999px 0 0; border: 10px solid var(--primary); border-bottom: 0; }
 .arch img { width: 100%; height: 100%; object-fit: cover; }
 .petpal > .text-link + .text-link { margin-left: 1.5rem; }

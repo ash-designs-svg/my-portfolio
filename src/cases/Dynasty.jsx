@@ -1,4 +1,3 @@
-import ContrastDemo from '../components/ContrastDemo.jsx';
 import Count from '../components/Count.jsx';
 import Swap from '../components/Swap.jsx';
 import { Matrix, Options } from '../components/process.jsx';
@@ -44,9 +43,6 @@ export default function Dynasty() {
         <Decision title="Keep the pink. Fix the button." text="Pink is the brand, so it stayed. Deep Berry now marks everything you can click.">
           <Shot src="/images/dynasty/new-buttons.webp" w={900} h={445} alt="The live booking page, with a solid berry View All Services button on white." />
         </Decision>
-      </Solution>
-      <ContrastDemo title="Try the fix yourself" />
-      <div className="shell case-continue">
         <Decision layout="side" title="No more way back to the start" text="Best Sellers replaced the “Home Page” tile. The founder made the change herself, no developer needed.">
           <Swap
             ratio="900 / 640"
@@ -54,7 +50,7 @@ export default function Dynasty() {
             before={{ src: '/images/dynasty/b-shop.webp', alt: 'The old shop page, with a tile labelled Home Page circled in red.' }}
           />
         </Decision>
-      </div>
+      </Solution>
       <Result
         stat={<>2.0 to <Count from={2} to={9.6} /></>}
         lead="Button contrast, before and after. WCAG asks for 4.5."

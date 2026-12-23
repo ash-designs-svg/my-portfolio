@@ -5,7 +5,7 @@ import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
 import Photos from '../components/Photos.jsx';
 import Play from '../components/Play.jsx';
-import { education, experience, LINKEDIN, quotes, recognition, skills, work } from '../content.js';
+import { education, experience, quotes, recognition, RESUME, skills, work } from '../content.js';
 
 const Entries = ({ items }) => (
   <ul className="entries">
@@ -38,8 +38,8 @@ export default function Home() {
               </p>
               <p className="hero-actions">
                 <a className="button" href="#work">See my work</a>
-                <a className="text-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                  Résumé on LinkedIn
+                <a className="text-link" href={RESUME} target="_blank" rel="noopener">
+                  My résumé (PDF)
                 </a>
               </p>
             </div>

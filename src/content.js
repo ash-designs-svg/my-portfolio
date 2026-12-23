@@ -1,5 +1,6 @@
 export const EMAIL = 'ashdeep.humber@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/ashdeepsehmbi/';
+export const RESUME = '/ashdeep-kaur-sehmbi-resume.pdf';
 export const INSTAGRAM = 'https://www.instagram.com/ashdeepdesigns/';
 export const SITE = 'https://ashdeepdesigns.com';
 
@@ -47,7 +48,7 @@ export const work = [
     title: 'Art you walk with',
     metaDescription: 'A community arts group whose old website made it look closed. The new one invites people to join in.',
     result: 'An arts group that looked closed now invites you in.',
-    role: 'UX/UI designer, October to November 2026. Designed and built in Wix Studio.',
+    role: 'UX/UI designer, September to November 2026. Designed and built in Wix Studio.',
     metaTitle: 'Botanicus Case Study | Ashdeep Designs',
     tint: 'var(--tint-leaf)',
     live: 'https://malteselorraine.wixsite.com/botanicalae',
@@ -65,7 +66,7 @@ export const work = [
     role: 'Lead UX and UI designer, May to June 2026. Figma, WebAIM and GoHighLevel.',
     metaTitle: 'Story as Medicine Case Study | Ashdeep Designs',
     tint: 'var(--tint-clay)',
-    final: { src: '/images/sharrae/o2-hero.webp', w: 896, h: 363, alt: 'The redesigned hero, with the title Story as Medicine on a dark green overlay and a Book Alignment Call button.', caption: 'One of the two final directions I presented.' },
+    final: { src: '/images/sharrae/o2-hero.webp', w: 896, h: 363, alt: 'The redesigned hero, with the title Story as Medicine on a dark green overlay and a Book Alignment Call button.', caption: 'The design Sharrae approved.' },
     ratio: '900 / 366',
     before: { src: '/images/sharrae/b-hero.webp', alt: 'Before: white and italic text placed straight onto a busy photo, outlined in red in my audit.' },
     after: { src: '/images/sharrae/o2-hero.webp', alt: 'After: the title Story as Medicine over a photo with a dark green overlay and a Book Alignment Call button.' },
@@ -79,11 +80,13 @@ export const photos = [
 ];
 
 export const experience = [
-  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'October to November 2026' },
+  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'September to November 2026' },
   { role: 'Vice President', org: 'Humber UX Society', when: 'September 2026 to present' },
   { role: 'UX Design Intern', org: 'NMCD Inc.', when: 'March to August 2026' },
-  { role: 'Senior Peer Mentor and Design System Lead', org: 'HumberMentors', when: '2026' },
-  { role: 'Design Lead', org: 'Panjabi Student Association, Humber', when: '2026' },
+  { role: 'Design System Lead', org: 'HumberMentors', when: 'May 2026 to present' },
+  { role: 'Senior Peer Mentor', org: 'Humber Polytechnic', when: 'January 2026 to present' },
+  { role: 'Design Lead', org: 'Panjabi Student Association, Humber', when: 'January to May 2026' },
+  { role: 'Office Administrator and Digital Marketing', org: 'Elixir Real Estate', when: 'December 2023 to present' },
 ];
 
 export const education = [

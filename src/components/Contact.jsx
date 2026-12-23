@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EMAIL, INSTAGRAM, LINKEDIN } from '../content.js';
+import { EMAIL, INSTAGRAM, LINKEDIN, RESUME } from '../content.js';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -59,6 +59,7 @@ export default function Contact() {
           </p>
           <span className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
           <p className="contact-links">
+            <a href={RESUME} target="_blank" rel="noopener">Résumé</a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
           </p>

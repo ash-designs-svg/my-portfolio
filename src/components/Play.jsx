@@ -38,8 +38,17 @@ export default function Play() {
             </div>
             <h3>PetPal</h3>
             <p>
-              A Tamagotchi-style companion with a small round screen. I built it on an ESP32-S3.
+              A pocket companion with a fish that sloshes when you tilt it and naps when
+              you leave it alone. It tracks habits and runs your music. I built it on an ESP32-S3.
             </p>
+            <a
+              className="text-link"
+              href="https://medium.com/@ashdeep.humber/tamogatchi-cd0d6e3054a9"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read how I built it<span className="sr-only"> on Medium (opens in a new tab)</span>
+            </a>
           </article>
 
           <article className="portal">

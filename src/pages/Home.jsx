@@ -32,10 +32,10 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="shell hero-row">
             <div className="hero-copy">
-              <h1 id="hero-title">I fix websites that are hard to read and harder to use.</h1>
+              <h1 id="hero-title">I find where people get stuck, then fix it.</h1>
               <p>
-                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto, looking for
-                a UX or product design internship.
+                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto, open to
+                student, internship and co-op roles in 2027.
               </p>
               <p className="hero-actions">
                 <a className="button" href="#work">See my work</a>

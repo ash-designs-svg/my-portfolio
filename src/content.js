@@ -14,7 +14,7 @@ export const work = [
   {
     id: 'nmcd-internship',
     screen: { src: '/images/nmcd/w-tested.webp', w: 900, h: 2662, alt: 'The redesigned NMCD landing page.' },
-    methods: 'Audit, design system, usability testing, workshop',
+    methods: 'Audit, usability testing, design system, finance form',
     client: 'NMCD Inc.',
     title: 'Eleven screens become four',
     metaDescription: 'A tested landing page redesign for a Toronto coaching company, almost two thirds shorter on a phone.',

@@ -51,8 +51,12 @@ export default function Nmcd() {
         <Decision layout="side" title="Swipe, don’t scroll" text="Swipeable services, smaller photos, tighter testimonials.">
           <ScrollRace />
         </Decision>
-        <Decision title="“Where do I contact her?”" text="Testers kept looking in the footer. So I put the answer there.">
-          <Shot src="/images/nmcd/new-footer.webp" w={900} h={240} alt="The new footer, with contact details, quick links and social icons on navy." />
+        <Decision
+          layout="side"
+          title="Make a money form feel safe"
+          text="I evaluated Higher Heights, a tool that gives people a snapshot of their finances. In my sample redesign, you see how long it takes, the phone number is optional and the privacy note sits right by the button."
+        >
+          <Shot className="shot-form" src="/images/nmcd/money-form.webp" w={578} h={638} alt="My sample form for a financial snapshot, with a time estimate, an optional phone field and a privacy note under the button." />
         </Decision>
         <Decision
           layout="flip"

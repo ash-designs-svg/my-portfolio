@@ -301,6 +301,7 @@ button { cursor: pointer; }
 .story-pet svg { width: 100%; filter: drop-shadow(0 6px 0 rgb(8 56 61 / .18)); }
 .case-solution { padding-top: clamp(1rem, 3vw, 2rem); }
 .shot { width: 100%; border-radius: 6px; }
+.shot-form { width: min(100%, 460px); outline: 1px solid var(--line); }
 .shot-small { width: min(100%, 560px); margin-top: 2.5rem; }
 .decision { margin-top: clamp(2rem, 4vw, 3rem); }
 .decision + .decision { margin-top: clamp(4.5rem, 9vw, 7.5rem); }

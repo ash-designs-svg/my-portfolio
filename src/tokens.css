@@ -1,23 +1,23 @@
 /* Brand tokens. Same names and values as the Ashdeep Designs brand kit. */
-/* Colours come from Ash's own photos: the teal blazer, the marigold in her
-   sunset painting and the rani pink in the dance photo. */
+/* Change --primary to recolour the whole brand. Ink text on it must stay at 4.5:1 or more.
+   The ink comes from Ash's teal blazer and the pink from her dance photo. */
 :root {
   --ground: #f4f8f8;
   --raised: #ffffff;
   --ink: #08383d;
   --soft: #4b6669;
   --line: #c9d9da;
-  --marigold: #ffb31a;
+  --primary: #c3b1ff;
   --rani: #c4165c;
   --frame: #08383d;
   --band: #08383d;
   --on-band: #f4f8f8;
-  --hero: var(--marigold);
-  --on-hero: #08383d;
+  --hero: #ffffff;
+  --on-hero: var(--ink);
   --focus: #c4165c;
 
   /* One tint per case study */
-  --tint-lilac: #cfc6ee;
+  --tint-sky: #b3dcf5;
   --tint-blush: #ffc4dc;
   --tint-leaf: #b9dcae;
   --tint-clay: #f0cdb0;
@@ -26,6 +26,7 @@
 }
 :root[data-theme='dark'] {
   --ground: #06262a;
+  --hero: #06262a;
   --raised: #0c3439;
   --ink: #eaf4f3;
   --soft: #9fbabb;
@@ -33,6 +34,6 @@
   --rani: #ff8fbd;
   --frame: #3a7078;
   --band: #0e444b;
-  --focus: #ffb31a;
+  --focus: #c3b1ff;
   color-scheme: dark;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Cursor from './Cursor.jsx';
 import Logo from './Logo.jsx';
 
 const LINKS = [
@@ -43,6 +44,7 @@ export default function Header() {
           <span className="sr-only">Dark mode</span>
         </button>
       </div>
+      <Cursor />
     </header>
   );
 }

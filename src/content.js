@@ -19,7 +19,7 @@ export const work = [
     result: 'A coaching site people can scan. Testers rated it 4.8 out of 5 for ease of use.',
     role: 'UX design intern, March to August 2026. Figma and GoHighLevel.',
     metaTitle: 'NMCD Case Study | Ashdeep Designs',
-    tint: 'var(--tint-lilac)',
+    tint: 'var(--tint-sky)',
     live: 'https://www.nmcdinc.com/',
     liveLabel: 'Visit NMCD’s current site',
     final: { src: '/images/nmcd/w-hero.webp', w: 900, h: 563, alt: 'The redesigned NMCD landing page, with a cut-out portrait on navy.', caption: 'The final design, after usability testing.' },

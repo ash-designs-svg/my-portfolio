@@ -43,14 +43,16 @@ export default function Home() {
                 </a>
               </p>
             </div>
-            <img
+            <div className="hero-photo">
+              <img
               className="hero-portrait"
               src="/images/hero-portrait.webp"
               alt="Ashdeep smiling, wearing a dark teal blazer"
               width="720"
               height="889"
               fetchPriority="high"
-            />
+              />
+            </div>
           </div>
         </section>
 

@@ -5,7 +5,8 @@ import Header from '../components/Header.jsx';
 import Laptop from '../components/Laptop.jsx';
 import Photos from '../components/Photos.jsx';
 import Play from '../components/Play.jsx';
-import { education, internships, otherWork, quotes, recognition, RESUME, skills, volunteering, work } from '../content.js';
+import Skills from '../components/Skills.jsx';
+import { education, internships, otherWork, quotes, recognition, RESUME, volunteering, work } from '../content.js';
 
 const Entries = ({ items }) => (
   <ul className="entries">
@@ -77,6 +78,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Skills />
+
         <Play />
 
         <section id="about" className="about" aria-labelledby="about-title">
@@ -99,15 +102,6 @@ export default function Home() {
               <Entries items={otherWork} />
               <h3>Education</h3>
               <Entries items={education} />
-              <h3>Skills</h3>
-              <dl className="skills">
-                {skills.map((s) => (
-                  <div key={s.name}>
-                    <dt>{s.name}</dt>
-                    <dd>{s.items}</dd>
-                  </div>
-                ))}
-              </dl>
               <h3>Recognition</h3>
               <ul className="recognition">
                 {recognition.map((r) => <li key={r}>{r}</li>)}

@@ -4,6 +4,7 @@ import Logo from './Logo.jsx';
 
 const LINKS = [
   ['Work', '/#work'],
+  ['Skills', '/#skills'],
   ['Play', '/#play'],
   ['About', '/#about'],
   ['Contact', '/#contact'],

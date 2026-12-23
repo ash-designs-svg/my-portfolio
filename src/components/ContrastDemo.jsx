@@ -19,7 +19,7 @@ const verdict = (ratio) => {
   return { mood: 'happy', text: 'Easy to read. It passes WCAG AAA.' };
 };
 
-export default function ContrastDemo({ title = 'Help my pet read this button', source = true }) {
+export default function ContrastDemo({ title }) {
   const [value, setValue] = useState(0);
   const rgb = FROM.map((c, i) => Math.round(c + ((TO[i] - c) * value) / 100));
   const ratio = contrastWithWhite(rgb);
@@ -41,12 +41,6 @@ export default function ContrastDemo({ title = 'Help my pet read this button', s
             aria-label="Button contrast"
             aria-valuetext={`${shown} to 1. ${text}`}
           />
-          {source && (
-            <p className="demo-source">
-              The numbers are real: 2.0:1 before and 9.6:1 after, from{' '}
-              <a href="/work/the-dynasty-shop">my Dynasty Shop audit</a>.
-            </p>
-          )}
         </div>
         <div className="demo-result">
           <span className="demo-button" aria-hidden="true" style={{ background: `rgb(${rgb.join(',')})` }}>

@@ -45,7 +45,7 @@ export default function Dynasty() {
           <Shot src="/images/dynasty/new-buttons.webp" w={900} h={445} alt="The live booking page, with a solid berry View All Services button on white." />
         </Decision>
       </Solution>
-      <ContrastDemo title="Try the fix yourself" source={false} />
+      <ContrastDemo title="Try the fix yourself" />
       <div className="shell case-continue">
         <Decision layout="side" title="No more way back to the start" text="Best Sellers replaced the “Home Page” tile. The founder made the change herself, no developer needed.">
           <Swap

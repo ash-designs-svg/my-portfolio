@@ -1,5 +1,4 @@
 import Contact from '../components/Contact.jsx';
-import ContrastDemo from '../components/ContrastDemo.jsx';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
 import Laptop from '../components/Laptop.jsx';
@@ -57,11 +56,9 @@ export default function Home() {
           </div>
         </section>
 
-        <ContrastDemo />
-
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="shell">
-            <h2 id="work-title">Real clients, real constraints</h2>
+            <h2 id="work-title" className="sr-only">Work</h2>
             <div className="projects">
               {work.map((w) => (
                 <article key={w.id} className="project">

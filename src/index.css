@@ -143,8 +143,14 @@ button { cursor: pointer; }
 .laptop-screen img { width: 100%; height: auto; transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
 .laptop-base { position: relative; height: 0; padding-bottom: 3%; border-radius: 3px 3px 14px 14px; background: linear-gradient(#e6edee, #b4c3c5); box-shadow: 0 10px 18px -8px rgb(8 56 61 / .45); }
 .laptop-base::before { content: ''; position: absolute; left: 42%; right: 42%; top: 0; height: 32%; border-radius: 0 0 6px 6px; background: #93a6a9; }
-:is(.project:hover, .project:focus-within, .case-final:hover) .laptop-screen img { transform: translateY(min(0px, calc(-100% + 100cqh))); transition: transform var(--time) cubic-bezier(.45, .05, .4, 1) .15s; }
+:is(.project:hover, .project:focus-within) .laptop-screen img { transform: translateY(min(0px, calc(-100% + 100cqh))); transition: transform var(--time) cubic-bezier(.45, .05, .4, 1) .15s; }
 .project:hover .laptop-lid { transform: scale(1.015); }
+.laptop-lid { position: relative; }
+.laptop-scroll .laptop-screen, .laptop-scroll .mini-phone { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #93a6a9 transparent; }
+.laptop-scroll .mini-phone { scrollbar-width: none; }
+.scroll-hint { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; padding: .5rem .9rem .35rem; border-radius: 6px; background: var(--primary); color: #08383d; font-weight: 650; line-height: 1.1; pointer-events: none; animation: hint-bob 1.6s ease-in-out infinite; transition: opacity .3s; }
+.scroll-hint.gone { opacity: 0; }
+@keyframes hint-bob { 50% { transform: translateY(6px); } }
 .mini-phone { position: absolute; right: 1%; bottom: -1%; width: 17%; aspect-ratio: 9 / 18.5; overflow: hidden; border-radius: 14px; border: 4px solid #0b1f22; background: #fff; box-shadow: 0 10px 18px -8px rgb(8 56 61 / .5); }
 .mini-phone img { width: 100%; }
 

@@ -21,7 +21,7 @@ export default function CasePage({ id }) {
             <h1>{w.title}</h1>
             <p className="case-role">{w.role}</p>
             <div className="case-final">
-              <Laptop screen={w.screen} phone={w.phone} eager />
+              <Laptop screen={w.screen} phone={w.phone} scroll />
             </div>
             <p className="case-caption">
               {w.final.caption}

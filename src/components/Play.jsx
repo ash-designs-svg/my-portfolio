@@ -49,6 +49,9 @@ export default function Play() {
             >
               Read how I built it<span className="sr-only"> on Medium (opens in a new tab)</span>
             </a>
+            <a className="text-link" href="https://youtube.com/shorts/xpiRuIIIF9k" target="_blank" rel="noopener noreferrer">
+              Watch it move<span className="sr-only"> on YouTube (opens in a new tab)</span>
+            </a>
           </article>
 
           <article className="portal">
@@ -67,7 +70,7 @@ export default function Play() {
             </a>
             <p>
               A 3D world in your browser. Leave a modern city through a time portal and climb down to a
-              jade-coloured stepwell. Made for a course at Humber.
+              jade-coloured stepwell. Built in Arrival.Space.
             </p>
           </article>
         </div>

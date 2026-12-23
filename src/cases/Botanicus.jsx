@@ -1,7 +1,9 @@
 import Compare from '../components/Compare.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
-import { Decision, Problem, Result, Solution } from './blocks.jsx';
+import { Hours, Notes, Sitemap } from '../components/process.jsx';
+import Todo from '../components/Todo.jsx';
+import { Decision, Problem, Process, Result, Solution, Step } from './blocks.jsx';
 
 const home = work.find((w) => w.id === 'botanicus-art-ensemble');
 const beats = [
@@ -14,6 +16,21 @@ export default function Botanicus() {
   return (
     <>
       <Problem beats={beats} />
+      <Process lead="80 hours, no event dates and very few photos.">
+        <Step title="I split the time before I started" text="More than a third went to understanding the problem before any design.">
+          <Hours phases={[['Discover', 15], ['Define', 15], ['Design', 20], ['Build', 18], ['Wrap up', 12]]} />
+        </Step>
+        <Step title="I designed for two visitors" text="Two personas, a volunteer and a grant officer, arrive with very different questions.">
+          <Notes notes={['Are beginners welcome?', 'How much time will it take?', 'Is this group still active?']} />
+        </Step>
+        <Step title="I cut the map down" text="Every old page had to earn its place in one of five.">
+          <Sitemap
+            before={['Home', 'Who We Are', 'History', 'Mission & Vision', 'Founder tribute', 'Art Club', 'Teaching Garden', 'The Archway', 'Fieldhouse Study', 'Archives', 'Contact']}
+            after={['Home', 'About Us', 'What We Do', 'Gallery & Archives', 'Contact & Visit']}
+          />
+          <Todo>Your Botanicus wireframes or a page from your UI kit.</Todo>
+        </Step>
+      </Process>
       <Solution>
         <Decision title="Open with an invitation" text="“Art you walk with” tells you what you’ll do, not who they are.">
           <Compare {...home} />
@@ -38,6 +55,7 @@ export default function Botanicus() {
         text="Launched in November 2026, so there’s no visitor data yet."
         quote="She quickly grasped our vision and provided brilliant suggestions to modernize and update our website."
         by="Lorraine Maltese, artistic director"
+        learned="When a client can’t give you dates or photos, design for the gap instead of hiding it."
         next="Watch a first-time visitor try to sign up."
       />
     </>

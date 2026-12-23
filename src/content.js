@@ -13,6 +13,7 @@ export const HOME_META = {
 export const work = [
   {
     id: 'nmcd-internship',
+    methods: 'Audit, design system, usability testing, workshop',
     client: 'NMCD Inc.',
     title: 'Eleven screens become four',
     metaDescription: 'A tested landing page redesign for a Toronto coaching company, almost two thirds shorter on a phone.',
@@ -30,6 +31,7 @@ export const work = [
   },
   {
     id: 'the-dynasty-shop',
+    methods: 'Accessibility audit, prioritization, redesign',
     client: 'The Dynasty Shop',
     title: 'Pretty in pink, hard to read',
     metaDescription: 'An accessibility audit and redesign for a wellness store, built from fixes the founder could make herself.',
@@ -44,6 +46,7 @@ export const work = [
   },
   {
     id: 'botanicus-art-ensemble',
+    methods: 'Research, information architecture, Wix build',
     client: 'Botanicus Art Ensemble',
     title: 'Art you walk with',
     metaDescription: 'A community arts group whose old website made it look closed. The new one invites people to join in.',
@@ -59,6 +62,7 @@ export const work = [
   },
   {
     id: 'sharrae-lyon',
+    methods: 'UX audit, two design directions',
     client: 'Sharrae Lyon',
     title: 'Six button labels, one next step',
     metaDescription: 'A clearer landing page for a storytelling practice, so organizations know exactly how to start.',
@@ -79,14 +83,20 @@ export const photos = [
   { src: '/images/hobbies/nature.webp', alt: 'Me crouching by a rocky creek in the woods', caption: 'Wandering in nature' },
 ];
 
-export const experience = [
-  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'September to November 2026' },
+export const internships = [
+  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'September to November 2026', what: 'Redesigned and built the new website, from audit to launch.' },
+  { role: 'UX Design Intern', org: 'NMCD Inc.', when: 'March to August 2026', what: 'Audited, tested and redesigned pages for the company and its clients, and co-ran a UX workshop.' },
+];
+
+export const otherWork = [
+  { role: 'Office Administrator and Digital Marketing', org: 'Elixir Real Estate', when: 'December 2023 to present' },
+];
+
+export const volunteering = [
   { role: 'Vice President', org: 'Humber UX Society', when: 'September 2026 to present' },
-  { role: 'UX Design Intern', org: 'NMCD Inc.', when: 'March to August 2026' },
   { role: 'Design System Lead', org: 'HumberMentors', when: 'May 2026 to present' },
   { role: 'Senior Peer Mentor', org: 'Humber Polytechnic', when: 'January 2026 to present' },
   { role: 'Design Lead', org: 'Panjabi Student Association, Humber', when: 'January to May 2026' },
-  { role: 'Office Administrator and Digital Marketing', org: 'Elixir Real Estate', when: 'December 2023 to present' },
 ];
 
 export const education = [

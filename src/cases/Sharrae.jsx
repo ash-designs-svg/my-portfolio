@@ -2,7 +2,9 @@ import Compare from '../components/Compare.jsx';
 import OneLabel, { LabelPile } from '../components/OneLabel.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
-import { Decision, Problem, Result, Solution } from './blocks.jsx';
+import { Options, Pins } from '../components/process.jsx';
+import Todo from '../components/Todo.jsx';
+import { Decision, Problem, Process, Result, Solution, Step } from './blocks.jsx';
 
 const hero = work.find((w) => w.id === 'sharrae-lyon');
 const beats = [
@@ -15,6 +17,29 @@ export default function Sharrae() {
   return (
     <>
       <Problem beats={beats} ratio="2 / 1" />
+      <Process lead="Three weeks, five findings, two directions.">
+        <Step title="I found where people get stuck" text="Five issues, ranked by how much they get in the way. Three are right here.">
+          <Pins
+            src="/images/sharrae/b-hero.webp"
+            alt="The original hero with three numbered findings."
+            ratio="900 / 371"
+            pins={[
+              { x: 57, y: 18, text: 'White text sits straight on a busy photo.' },
+              { x: 57, y: 50, text: 'Bold everywhere, so nothing stands out.' },
+              { x: 40, y: 80, text: 'One of six different button labels on the page.' },
+            ]}
+          />
+        </Step>
+        <Step title="I took it in two directions" text="Same fixes, two moods. I walked Sharrae through both, live.">
+          <Options
+            options={[
+              { name: 'Green', note: 'Calm and made for organizations. Sharrae picked this one.', src: '/images/sharrae/o2-full.webp', alt: 'The full green page design.', chosen: true },
+              { name: 'Light', note: 'Warm and personal, with photos up front.', src: '/images/sharrae/o1-full.webp', alt: 'The full light page design.' },
+            ]}
+          />
+          <Todo>Early sketches or Figma frames for Story as Medicine.</Todo>
+        </Step>
+      </Process>
       <Solution>
         <Decision title="Six labels become one" text="One name for the main action, so nobody has to guess.">
           <OneLabel />
@@ -35,6 +60,7 @@ export default function Sharrae() {
         text="It isn’t live yet, so there are no booking numbers to share."
         quote="Her expert insights provided clear, industry-standard recommendations to elevate my website."
         by="Sharrae Lyon, CEO of YAYE Inc."
+        learned="The smallest fix had the biggest effect: using the same words on the main button."
         next="Test it with an older reader, then count booked calls."
       />
     </>

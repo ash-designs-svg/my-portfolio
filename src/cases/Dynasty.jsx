@@ -1,7 +1,9 @@
 import ContrastDemo from '../components/ContrastDemo.jsx';
 import Count from '../components/Count.jsx';
 import Swap from '../components/Swap.jsx';
-import { Decision, Problem, Result, Shot, Solution } from './blocks.jsx';
+import { Matrix, Options } from '../components/process.jsx';
+import Todo from '../components/Todo.jsx';
+import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const beats = [
   { line: 'You want to book a massage.', src: '/images/dynasty/b-book.webp', focus: '50% 50%', mood: 'curious', alt: 'The old booking banner for facials, waxing and massage.' },
@@ -13,6 +15,31 @@ export default function Dynasty() {
   return (
     <>
       <Problem beats={beats} ratio="2.1 / 1" />
+      <Process lead="Eleven problems, one founder, no developer. So what comes first?">
+        <Step title="I walked the store like a shopper" text="Five pages, on desktop and phone, checked against usability heuristics and WCAG 2.1.">
+          <Shot src="/images/dynasty/b-blog.webp" w={900} h={639} alt="An audit screenshot of the old blog page, with every title in pink capital letters." />
+          <Todo>A screenshot of your audit report or your notes from the August 4 call with Monique.</Todo>
+        </Step>
+        <Step title="I ranked every fix" text="High impact, low effort went first. Those are the ones that went live first, too.">
+          <Matrix
+            fixes={[
+              { name: 'Darken the buttons', x: 20, y: 14, first: true },
+              { name: 'Swap the Home Page tile', x: 27, y: 32, first: true },
+              { name: 'Add filters', x: 76, y: 22 },
+              { name: 'Fix ALL CAPS titles', x: 22, y: 62 },
+              { name: 'Style the disclaimer', x: 34, y: 80 },
+            ]}
+          />
+        </Step>
+        <Step title="I gave her a choice" text="One version kept her layout, one reorganized it. I ruled out custom booking tools, because she’d need a developer to run them.">
+          <Options
+            options={[
+              { name: 'Option 1', note: 'Keeps her two sections. The live page follows this one.', src: '/images/dynasty/m-book1.webp', alt: 'Option 1 for the booking page, with two clear sections.', chosen: true },
+              { name: 'Option 2', note: 'One treatment menu with tabs.', src: '/images/dynasty/m-book2.webp', alt: 'Option 2 for the booking page, a tabbed treatment menu.' },
+            ]}
+          />
+        </Step>
+      </Process>
       <Solution>
         <Decision title="Keep the pink. Fix the button." text="Pink is the brand, so it stayed. Deep Berry now marks everything you can click.">
           <Shot src="/images/dynasty/new-buttons.webp" w={900} h={445} alt="The live booking page, with a solid berry View All Services button on white." />
@@ -34,6 +61,7 @@ export default function Dynasty() {
         text="It’s live on her store today. I don’t have sales or booking numbers yet."
         quote="She worked quickly, communicated clearly, and made thoughtful recommendations."
         by="Monique Evans, founder of The Dynasty Shop"
+        learned="The fixes that went live first were the ones designed to fit her theme. A plan people can use beats a perfect redesign."
         next="Compare booking clicks before and after in Shopify."
       />
     </>

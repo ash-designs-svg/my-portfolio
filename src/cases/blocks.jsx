@@ -10,6 +10,26 @@ export const Problem = ({ beats, frame, ratio }) => (
   </section>
 );
 
+export const Process = ({ lead, children }) => (
+  <section className="case-part" aria-labelledby="process">
+    <div className="shell">
+      <h2 id="process">Process</h2>
+      <p className="case-statement">{lead}</p>
+      <ol className="steps">{children}</ol>
+    </div>
+  </section>
+);
+
+export const Step = ({ title, text, children }) => (
+  <li className="step">
+    <div className="step-copy">
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
+    <div className="step-visual">{children}</div>
+  </li>
+);
+
 export const Solution = ({ children }) => (
   <section className="case-part case-solution" aria-labelledby="solution">
     <div className="shell">
@@ -29,7 +49,7 @@ export const Decision = ({ title, text, layout = 'stack', children }) => (
   </div>
 );
 
-export const Result = ({ stat, lead, text, quote, by, next }) => (
+export const Result = ({ stat, lead, text, quote, by, learned, next }) => (
   <section className="case-result" aria-labelledby="result">
     <div className="shell case-result-row">
       <div>
@@ -44,6 +64,8 @@ export const Result = ({ stat, lead, text, quote, by, next }) => (
         <figcaption>{by}</figcaption>
       </figure>
       <div className="case-next">
+        <h3>What I learned</h3>
+        <p>{learned}</p>
         <h3>What I’d do next</h3>
         <p>{next}</p>
       </div>

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
 import Photos from '../components/Photos.jsx';
 import Play from '../components/Play.jsx';
-import { education, experience, quotes, recognition, RESUME, skills, work } from '../content.js';
+import { education, internships, otherWork, quotes, recognition, RESUME, skills, volunteering, work } from '../content.js';
 
 const Entries = ({ items }) => (
   <ul className="entries">
@@ -33,8 +33,8 @@ export default function Home() {
             <div className="hero-copy">
               <h1 id="hero-title">I fix websites that are hard to read and harder to use.</h1>
               <p>
-                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto, open to UX and
-                product design roles.
+                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto, looking for
+                a UX or product design internship.
               </p>
               <p className="hero-actions">
                 <a className="button" href="#work">See my work</a>
@@ -68,6 +68,7 @@ export default function Home() {
                   <p className="project-client">{w.client}</p>
                   <h3><a href={`/work/${w.id}`}>{w.title}</a></h3>
                   <p className="project-result">{w.result}</p>
+                  <p className="project-methods">{w.methods}</p>
                   <a className="text-link" href={`/work/${w.id}`}>
                     Read the case study<span className="sr-only">: {w.client}</span>
                   </a>
@@ -98,8 +99,12 @@ export default function Home() {
             <Photos />
 
             <div className="record">
-              <h3>Experience</h3>
-              <Entries items={experience} />
+              <h3>Internships</h3>
+              <Entries items={internships} />
+              <h3>Volunteering and leadership</h3>
+              <Entries items={volunteering} />
+              <h3>Other work</h3>
+              <Entries items={otherWork} />
               <h3>Education</h3>
               <Entries items={education} />
               <h3>Skills</h3>

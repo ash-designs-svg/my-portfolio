@@ -119,7 +119,7 @@ export function Sitemap({ before, after }) {
         <ul>{before.map((p, i) => <li key={p} style={{ '--i': i }}>{p}</li>)}</ul>
       </div>
       <div className="sitemap-new">
-        <strong>My plan</strong>
+        <strong>After</strong>
         <ul>{after.map((p, i) => <li key={p} style={{ '--i': i }}>{p}</li>)}</ul>
       </div>
     </div>

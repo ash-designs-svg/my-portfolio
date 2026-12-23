@@ -26,7 +26,7 @@ export default function Botanicus() {
         <Step title="I cut the map down" text="Every old page had to earn its place in one of five.">
           <Sitemap
             before={['Home', 'Who We Are', 'History', 'Mission & Vision', 'Founder tribute', 'Art Club', 'Teaching Garden', 'The Archway', 'Fieldhouse Study', 'Archives', 'Contact']}
-            after={['Home', 'About Us', 'What We Do', 'Gallery & Archives', 'Contact & Visit']}
+            after={['Home', 'About', 'Gallery', 'Projects', 'Contact Us']}
           />
           <Todo>Your Botanicus wireframes or a page from your UI kit.</Todo>
         </Step>
@@ -37,14 +37,14 @@ export default function Botanicus() {
         </Decision>
         <Decision layout="flip" title="Four pages become one story" text="A short timeline, and a tribute to the founder.">
           <Swap
-            ratio="900 / 885"
+            ratio="900 / 816"
             after={{ src: '/images/botanicus/after-about.webp', alt: 'The new About page, with a four-step timeline and a tribute card over a forest photo.' }}
             before={{ src: '/images/botanicus/before-history.webp', alt: 'The old history page, a long column of small text.' }}
           />
         </Decision>
-        <Decision layout="side" title="“How would you like to join?”" text="One form for volunteers, artists, donors and hosts.">
+        <Decision layout="side" title="“How would you like to participate?”" text="One form for volunteers, artists, donors and hosts.">
           <Swap
-            ratio="900 / 598"
+            ratio="900 / 531"
             after={{ src: '/images/botanicus/after-contact.webp', alt: 'The new contact page, with a single form on a gold background.' }}
             before={{ src: '/images/botanicus/before-contact.webp', alt: 'The old contact page, with an email address and a zoomed-out highway map.' }}
           />

@@ -56,8 +56,7 @@ export const work = [
     role: 'UX/UI designer, September to November 2026. Designed and built in Wix Studio.',
     metaTitle: 'Botanicus Case Study | Ashdeep Designs',
     tint: 'var(--tint-leaf)',
-    live: 'https://malteselorraine.wixsite.com/botanicalae',
-    final: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With over a photo of performers in the park.', caption: 'The new home page, live now.' },
+    final: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With over a photo of performers in the park.', caption: 'The new home page.' },
     ratio: '1024 / 640',
     before: { src: '/images/botanicus/before-home.webp', alt: 'Before: a faint uppercase title over a photo and a short administrative paragraph.' },
     after: { src: '/images/botanicus/after-home.webp', alt: 'After: the headline Art You Walk With over a photo of performers in the park.' },
@@ -115,15 +114,15 @@ export const recognition = [
 export const skills = [
   { icon: 'testing', tint: 'var(--tint-sky)', name: 'Usability testing', proof: 'Four people, four tasks, one prototype. Their comments changed the final design.', link: 'NMCD case study', href: '/work/nmcd-internship' },
   { icon: 'access', tint: 'var(--tint-blush)', name: 'Accessibility audits', proof: 'WCAG 2.1 checks that took button contrast from 2.0 to 9.6.', link: 'Dynasty Shop case study', href: '/work/the-dynasty-shop' },
-  { icon: 'structure', tint: 'var(--tint-leaf)', name: 'Information architecture', proof: 'Eleven old pages, planned down to five clear ones.', link: 'Botanicus case study', href: '/work/botanicus-art-ensemble' },
+  { icon: 'structure', tint: 'var(--tint-leaf)', name: 'Information architecture', proof: 'Eleven old pages became five clear ones.', link: 'Botanicus case study', href: '/work/botanicus-art-ensemble' },
   { icon: 'system', tint: 'var(--primary)', name: 'Design systems', proof: 'Colours, type, spacing and components, built in Figma.', link: 'NMCD case study', href: '/work/nmcd-internship' },
   { icon: 'interface', tint: 'var(--tint-clay)', name: 'Interface design', proof: 'Two full directions for one page. The client picked her favourite.', link: 'Sharrae Lyon case study', href: '/work/sharrae-lyon' },
   { icon: 'workshop', tint: 'var(--tint-sky)', name: 'Workshops', proof: 'Designed and co-ran a one-hour UX session for founders.', link: 'See the slides', href: 'https://drive.google.com/file/d/1oKbcXzZyit8qNYeh8r_ex0ZiuOotGDqg/view' },
 ];
 
 export const tools = [
-  { icon: 'design', name: 'Design', items: ['Figma', 'Illustrator', 'Premiere Pro', 'Canva'] },
-  { icon: 'research', name: 'Research and planning', items: ['Miro', 'WebAIM', 'Trello'] },
+  { icon: 'design', name: 'Design', items: ['Figma', 'FigJam', 'Illustrator', 'Premiere Pro', 'Canva'] },
+  { icon: 'research', name: 'Research and planning', items: ['Miro', 'WebAIM', 'Trello', 'Excel', 'PowerPoint'] },
   { icon: 'build', name: 'Build', items: ['Wix Studio', 'Shopify', 'GoHighLevel', 'HTML and CSS', 'GitHub', 'Claude Code', 'Arduino'] },
 ];
 

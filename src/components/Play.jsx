@@ -51,7 +51,7 @@ export default function Play() {
             >
               Read how I built it<span className="sr-only"> on Medium (opens in a new tab)</span>
             </a>
-            <a className="text-link" href="https://youtube.com/shorts/xpiRuIIIF9k" target="_blank" rel="noopener noreferrer">
+            <a className="text-link" href="https://youtu.be/L1LKSZdK4Mw" target="_blank" rel="noopener noreferrer">
               Watch it move<span className="sr-only"> on YouTube (opens in a new tab)</span>
             </a>
           </article>

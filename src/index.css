@@ -199,7 +199,6 @@ button { cursor: pointer; }
 .notes svg { position: absolute; width: 44px; margin-left: -22px; opacity: 0; animation: note 1.5s ease-out; }
 @keyframes dance { 15%, 45%, 75% { transform: rotate(-5deg); } 30%, 60%, 90% { transform: rotate(5deg); } }
 @keyframes note { 0% { opacity: 0; transform: scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -210px) rotate(var(--r)); } }
-.portal .arch img { transform-origin: 50% 49%; transition: transform 1.4s cubic-bezier(.5, 0, .2, 1); }
 .portal:is(:hover, :focus-within) .arch img { transform: scale(2.6); }
 
 /* About */
@@ -462,6 +461,6 @@ button { cursor: pointer; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .pet-heart, .notes { display: none; }
-  .portal .arch img, .laptop-screen img, .laptop-lid { transform: none !important; }
+  .laptop-screen img, .laptop-lid { transform: none !important; }
   .photos button:hover { rotate: none !important; }
 }

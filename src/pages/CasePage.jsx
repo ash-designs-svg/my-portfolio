@@ -1,5 +1,6 @@
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
+import PetFace from '../components/PetFace.jsx';
 import { cases } from '../cases/index.js';
 import { work } from '../content.js';
 
@@ -39,8 +40,11 @@ export default function CasePage({ id }) {
       </main>
       <aside className="next-project" aria-label="Next case study">
         <div className="shell">
-          <p>Next case study: {next.client}</p>
-          <a href={`/work/${next.id}`}>{next.title}</a>
+          <div>
+            <p>Next: {next.client}</p>
+            <a href={`/work/${next.id}`}>{next.title}</a>
+          </div>
+          <PetFace mood="curious" className="next-pet" />
         </div>
       </aside>
       <Footer />

@@ -38,8 +38,7 @@ export default function Play() {
             </div>
             <h3>PetPal</h3>
             <p>
-              A Tamagotchi-style companion I built on an ESP32-S3 board with a small round screen. This
-              is its music player, in my hand.
+              A Tamagotchi-style companion with a small round screen. I built it on an ESP32-S3.
             </p>
           </article>
 
@@ -58,9 +57,8 @@ export default function Play() {
               <span className="portal-cta">Step through the portal<span className="sr-only"> (opens in a new tab)</span></span>
             </a>
             <p>
-              A 3D world you can walk through in your browser. You leave a modern city through a time
-              portal, pass carved timber havelis and royal pavilions, and end at the bottom of a
-              jade-coloured stepwell. I made it in Arrival.Space for a third-year course at Humber.
+              A 3D world in your browser. Leave a modern city through a time portal and climb down to a
+              jade-coloured stepwell. Made for a course at Humber.
             </p>
           </article>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Logo from './Logo.jsx';
 
 const LINKS = [
   ['Work', '/#work'],
@@ -28,7 +29,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="shell site-header-row">
-        <a className="logo" href="/">Ashdeep Designs</a>
+        <a className="logo" href="/"><Logo /></a>
         <nav aria-label="Main">
           {LINKS.map(([name, href]) => (
             <a key={name} href={href}>{name}</a>

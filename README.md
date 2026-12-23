@@ -15,6 +15,7 @@ Live site: [Ashdeep Designs](https://ashdeepdesigns.com)
 ## How it works
 
 - React and Vite. `npm run build` pre-renders the homepage and one HTML page per case study.
+- Colours and other brand tokens live in `src/tokens.css`. Logo files are in `public/brand`.
 - Text, links and project details for the homepage live in `src/content.js`.
 - Each case study is a short component in `src/cases` (Problem, Solution, Result), served at `/work/<id>`.
 - Fonts are self-hosted through Fontsource.

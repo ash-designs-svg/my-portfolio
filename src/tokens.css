@@ -1,0 +1,38 @@
+/* Brand tokens. Same names and values as the Ashdeep Designs brand kit. */
+/* Colours come from Ash's own photos: the teal blazer, the marigold in her
+   sunset painting and the rani pink in the dance photo. */
+:root {
+  --ground: #f4f8f8;
+  --raised: #ffffff;
+  --ink: #08383d;
+  --soft: #4b6669;
+  --line: #c9d9da;
+  --marigold: #ffb31a;
+  --rani: #c4165c;
+  --frame: #08383d;
+  --band: #08383d;
+  --on-band: #f4f8f8;
+  --hero: var(--marigold);
+  --on-hero: #08383d;
+  --focus: #c4165c;
+
+  /* One tint per case study */
+  --tint-lilac: #cfc6ee;
+  --tint-blush: #ffc4dc;
+  --tint-leaf: #b9dcae;
+  --tint-clay: #f0cdb0;
+  --play: #b51253;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --ground: #06262a;
+  --raised: #0c3439;
+  --ink: #eaf4f3;
+  --soft: #9fbabb;
+  --line: #24505a;
+  --rani: #ff8fbd;
+  --frame: #3a7078;
+  --band: #0e444b;
+  --focus: #ffb31a;
+  color-scheme: dark;
+}

@@ -23,7 +23,7 @@ for (const w of work) {
   html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, url);
   html = swap(html, /(<meta property="og:url" content=")[^"]*(")/, url);
   for (const key of ['name="description"', 'property="og:description"', 'name="twitter:description"'])
-    html = swap(html, new RegExp(`(<meta ${key} content=")[^"]*(")`), esc(w.summary));
+    html = swap(html, new RegExp(`(<meta ${key} content=")[^"]*(")`), esc(w.metaDescription));
   for (const key of ['property="og:title"', 'name="twitter:title"'])
     html = swap(html, new RegExp(`(<meta ${key} content=")[^"]*(")`), esc(w.metaTitle));
   for (const key of ['property="og:image"', 'name="twitter:image"'])

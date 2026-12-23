@@ -51,7 +51,7 @@ export default function Contact() {
         <div>
           <h2 id="contact-title">Got a page people struggle with?</h2>
           <p className="contact-lead">
-            I'm open to UX and product design roles, and I like hearing about websites that need help.
+            Or a role on your design team? I’d love to hear about both.
           </p>
           <p className="contact-email">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

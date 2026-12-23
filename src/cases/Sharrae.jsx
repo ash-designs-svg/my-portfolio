@@ -1,39 +1,28 @@
 import Compare from '../components/Compare.jsx';
-import OneLabel from '../components/OneLabel.jsx';
+import OneLabel, { LabelPile } from '../components/OneLabel.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
 import { Decision, Problem, Result, Solution } from './blocks.jsx';
 
 const hero = work.find((w) => w.id === 'sharrae-lyon');
+const beats = [
+  { line: 'Your team could use a storytelling workshop. You land here.', src: '/images/sharrae/b-hero.webp', mood: 'curious', focus: '30% 50%', alt: 'The old hero, with text over a busy photo.' },
+  { line: 'What does it say?', src: '/images/sharrae/b-hero.webp', zoom: 2, focus: '22% 62%', mood: 'squint', alt: 'A close-up of the text over the photo, hard to read.' },
+  { line: 'Never mind. You’re ready to book. Which button?', scene: <LabelPile />, mood: 'dizzy' },
+];
 
 export default function Sharrae() {
   return (
     <>
-      <Problem lead="The page had one job, and six different buttons for it.">
-        <p className="case-text">
-          Sharrae Lyon runs storytelling workshops for organizations. Her page exists to get them to
-          book a first call, but every button said something different, and the headline disappeared
-          into a busy photo.
-        </p>
-      </Problem>
+      <Problem beats={beats} ratio="2 / 1" />
       <Solution>
-        <Decision
-          title="Six labels become one"
-          text="Visitors shouldn’t have to wonder whether “Inquire,” “Apply” and “Book” lead to different places. I chose one label for the main action."
-        >
+        <Decision title="Six labels become one" text="One name for the main action, so nobody has to guess.">
           <OneLabel />
         </Decision>
-        <Decision
-          title="Put the words where people can read them"
-          text="A dark green overlay sits behind the headline, so the photo sets the mood without competing with the text. Sharrae can adjust it herself in GoHighLevel."
-        >
+        <Decision title="Let people read it" text="A dark overlay keeps the photo’s mood and gives the words room.">
           <Compare {...hero} />
         </Decision>
-        <Decision
-          layout="side"
-          title="Say what the offer is"
-          text="“The Story Dose” had a name and no explanation. Now it’s a 90-minute, $500 sample session, shown next to the longer programs it leads to."
-        >
+        <Decision layout="side" title="Say what it is" text="“The Story Dose” was only a name. Now it’s a 90-minute, $500 sample session.">
           <Swap
             ratio="896 / 529"
             after={{ src: '/images/sharrae/o2-offer.webp', alt: 'The new offer section, with a Story Dose card explaining the $500 sample session.' }}
@@ -42,11 +31,11 @@ export default function Sharrae() {
         </Decision>
       </Solution>
       <Result
-        lead="Sharrae approved the direction, and the launch is next."
-        text="I designed two versions and walked her through both in a live demo. The page isn’t live yet, so there are no booking numbers to share."
-        quote="Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online."
+        lead="Sharrae approved the direction. Launch is next."
+        text="It isn’t live yet, so there are no booking numbers to share."
+        quote="Her expert insights provided clear, industry-standard recommendations to elevate my website."
         by="Sharrae Lyon, CEO of YAYE Inc."
-        next="Once it launches, test it with an older reader and someone on a phone, and track how many visitors book a call."
+        next="Test it with an older reader, then count booked calls."
       />
     </>
   );

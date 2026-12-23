@@ -15,7 +15,7 @@ const Entries = ({ items }) => (
         <div>
           <h4>{e.role}</h4>
           <p className="entry-org">{e.org}</p>
-          <p>{e.what}</p>
+          {e.what && <p>{e.what}</p>}
         </div>
       </li>
     ))}
@@ -33,8 +33,8 @@ export default function Home() {
             <div className="hero-copy">
               <h1 id="hero-title">I fix websites that are hard to read and harder to use.</h1>
               <p>
-                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto. I audit and
-                redesign sites for small businesses and non‑profits.
+                I'm Ashdeep Kaur Sehmbi, a UX designer in Toronto, open to UX and
+                product design roles.
               </p>
               <p className="hero-actions">
                 <a className="button" href="#work">See my work</a>
@@ -59,13 +59,12 @@ export default function Home() {
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="shell">
             <h2 id="work-title">Real clients, real constraints</h2>
-            <p className="section-lead">Drag across the before and after screens to see what changed.</p>
+            <p className="section-lead">Drag to see what changed.</p>
             {work.map((w, i) => (
               <article key={w.id} className={`project ${['wide', '', 'flip', 'wide'][i]}`}>
                 <div className="project-copy">
                   <p className="project-client">{w.client}</p>
                   <h3><a href={`/work/${w.id}`}>{w.title}</a></h3>
-                  <p className="project-summary">{w.summary}</p>
                   <p className="project-result">{w.result}</p>
                   <a className="text-link" href={`/work/${w.id}`}>
                     Read the case study<span className="sr-only">: {w.client}</span>
@@ -90,12 +89,8 @@ export default function Home() {
             <h2 id="about-title">Most designers start with a sketch. I started with a compiler.</h2>
             <div className="about-bio">
               <p>
-                I studied computer programming at Sheridan, then moved to user experience design at
-                Humber because I wanted technology to feel human and work for everyone.
-              </p>
-              <p>
-                I don't just design how an interface looks. I understand the code that makes it run, so I
-                can design fixes that small teams can build and maintain with the tools they have.
+                I studied programming, then moved to UX because I wanted technology to feel human. So
+                I design fixes that small teams can actually build and keep.
               </p>
             </div>
             <Photos />
@@ -114,7 +109,7 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <h3>Recognition and certificates</h3>
+              <h3>Recognition</h3>
               <ul className="recognition">
                 {recognition.map((r) => <li key={r}>{r}</li>)}
               </ul>

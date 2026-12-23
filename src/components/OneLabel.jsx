@@ -9,13 +9,23 @@ const LABELS = [
   ['Book Your Discovery Call', 22, 37, 4],
 ];
 
+const spot = (x, y, r) => ({ '--x': `${50 + x}%`, '--y': `${50 + y}%`, '--r': `${r}deg` });
+
+export const LabelPile = () => (
+  <div className="labels-stage" role="img" aria-label={`Six different buttons: ${LABELS.map(([l]) => l).join(', ')}`}>
+    {LABELS.map(([label, x, y, r]) => (
+      <span key={label} style={spot(x, y, r)}>{label}</span>
+    ))}
+  </div>
+);
+
 export default function OneLabel() {
   const [one, setOne] = useState(false);
   return (
     <div className="labels">
       <div className={`labels-stage ${one ? 'one' : ''}`} role="img" aria-label={one ? 'One button: Book Alignment Call' : `Six buttons: ${LABELS.map(([l]) => l).join(', ')}`}>
         {LABELS.map(([label, x, y, r]) => (
-          <span key={label} style={{ '--x': `${50 + x}%`, '--y': `${50 + y}%`, '--r': `${r}deg` }}>{label}</span>
+          <span key={label} style={spot(x, y, r)}>{label}</span>
         ))}
         <b>Book Alignment Call</b>
       </div>

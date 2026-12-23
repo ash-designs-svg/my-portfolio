@@ -1,8 +1,8 @@
-import Compare from '../components/Compare.jsx';
 import Contact from '../components/Contact.jsx';
 import ContrastDemo from '../components/ContrastDemo.jsx';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
+import Laptop from '../components/Laptop.jsx';
 import Photos from '../components/Photos.jsx';
 import Play from '../components/Play.jsx';
 import { education, internships, otherWork, quotes, recognition, RESUME, skills, volunteering, work } from '../content.js';
@@ -61,27 +61,19 @@ export default function Home() {
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="shell">
             <h2 id="work-title">Real clients, real constraints</h2>
-            <p className="section-lead">Drag to see what changed.</p>
-            {work.map((w, i) => (
-              <article key={w.id} className={`project ${['wide', '', 'flip', 'wide'][i]}`}>
-                <div className="project-copy">
+            <div className="projects">
+              {work.map((w) => (
+                <article key={w.id} className="project">
+                  <div className="project-thumb" style={{ background: w.tint }}>
+                    <Laptop screen={w.screen} phone={w.phone} />
+                  </div>
                   <p className="project-client">{w.client}</p>
                   <h3><a href={`/work/${w.id}`}>{w.title}</a></h3>
                   <p className="project-result">{w.result}</p>
                   <p className="project-methods">{w.methods}</p>
-                  <a className="text-link" href={`/work/${w.id}`}>
-                    Read the case study<span className="sr-only">: {w.client}</span>
-                  </a>
-                </div>
-                {w.before ? (
-                  <Compare {...w} />
-                ) : (
-                  <div className="compare" style={{ aspectRatio: w.ratio }}>
-                    <img src={w.image.src} alt={w.image.alt} loading="lazy" />
-                  </div>
-                )}
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -126,7 +118,7 @@ export default function Home() {
 
         <section className="quotes" aria-labelledby="quotes-title">
           <div className="shell">
-            <h2 id="quotes-title">What clients say</h2>
+            <h2 id="quotes-title">What people say about working with me</h2>
             <div className="quotes-grid">
               {quotes.map((q) => (
                 <figure key={q.name}>

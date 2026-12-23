@@ -1,5 +1,6 @@
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
+import Laptop from '../components/Laptop.jsx';
 import PetFace from '../components/PetFace.jsx';
 import { cases } from '../cases/index.js';
 import { work } from '../content.js';
@@ -20,10 +21,7 @@ export default function CasePage({ id }) {
             <h1>{w.title}</h1>
             <p className="case-role">{w.role}</p>
             <div className="case-final">
-              <img src={w.final.src} alt={w.final.alt} width={w.final.w} height={w.final.h} fetchPriority="high" />
-              {w.phone && (
-                <span className="case-phone"><img src={w.phone.src} alt={w.phone.alt} /></span>
-              )}
+              <Laptop screen={w.screen} phone={w.phone} eager />
             </div>
             <p className="case-caption">
               {w.final.caption}

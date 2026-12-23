@@ -13,6 +13,7 @@ export const HOME_META = {
 export const work = [
   {
     id: 'nmcd-internship',
+    screen: { src: '/images/nmcd/w-tested.webp', w: 900, h: 2662, alt: 'The redesigned NMCD landing page.' },
     methods: 'Audit, design system, usability testing, workshop',
     client: 'NMCD Inc.',
     title: 'Eleven screens become four',
@@ -31,6 +32,7 @@ export const work = [
   },
   {
     id: 'the-dynasty-shop',
+    screen: { src: '/images/dynasty/l-shop.webp', w: 900, h: 843, alt: 'The Dynasty Shop’s live shop page, with filters and clear product photos.' },
     methods: 'Accessibility audit, prioritization, redesign',
     client: 'The Dynasty Shop',
     title: 'Pretty in pink, hard to read',
@@ -42,10 +44,10 @@ export const work = [
     live: 'https://thedynastyshop.com/',
     final: { src: '/images/dynasty/new-shop.webp', w: 900, h: 640, alt: 'The Dynasty Shop collection page, with filters and clear product photos.', caption: 'The shop page, live in December 2026.' },
     ratio: '900 / 445',
-    image: { src: '/images/dynasty/new-buttons.webp', alt: 'The live booking page, with a solid berry button that is easy to read.' },
   },
   {
     id: 'botanicus-art-ensemble',
+    screen: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With.' },
     methods: 'Research, information architecture, Wix build',
     client: 'Botanicus Art Ensemble',
     title: 'Art you walk with',
@@ -62,6 +64,7 @@ export const work = [
   },
   {
     id: 'sharrae-lyon',
+    screen: { src: '/images/sharrae/o2-full.webp', w: 896, h: 1874, alt: 'The approved Story as Medicine page, with a dark green hero.' },
     methods: 'UX audit, two design directions',
     client: 'Sharrae Lyon',
     title: 'Six button labels, one next step',
@@ -116,8 +119,9 @@ export const skills = [
 ];
 
 export const quotes = [
-  { name: 'Monique Evans', role: 'Founder, The Dynasty Shop', source: 'LinkedIn', text: 'I highly recommend Ashdeep for UX and website design work.' },
-  { name: 'Lorraine', role: 'Client, Botanicus Art Ensemble', source: 'Google review', text: 'She was especially thoughtful and sensitive to our accessibility needs.' },
-  { name: 'Nik-Keisha Moodie', role: 'Founder, NMCD Inc., internship supervisor', source: 'LinkedIn', text: 'I watched her grow beyond simply completing UX design tasks into thinking more strategically.' },
-  { name: 'Sharrae Lyon', role: 'CEO, YAYE Inc.', source: 'LinkedIn', text: "Her expert insights provided clear, industry-standard recommendations to elevate my website." },
+  { name: "Nik-Keisha Moodie", role: "Founder, NMCD Inc., internship supervisor", source: "LinkedIn", text: "I had the pleasure of having Ashdeep Kaur Sehmbi join NMCD Inc. as a UX Design Intern, and throughout her internship, I watched her grow beyond simply completing UX design tasks into thinking more strategically about how user experience supports business goals. Ashdeep contributed to several projects, including UX research and user testing, heuristic evaluations, landing page optimization, design systems, and user journey mapping." },
+  { name: "Monique Evans", role: "Founder, The Dynasty Shop", source: "LinkedIn", text: "I highly recommend Ashdeep for UX and website design work. She completed a thorough UX audit of my website and created a redesigned version that was much more cohesive, user-friendly, and accessible. She worked quickly, communicated clearly, and made thoughtful recommendations that helped improve the overall structure, flow, and user experience of my website." },
+  { name: "Lorraine", role: "Client, Botanicus Art Ensemble", source: "Google review", text: "Ashdeep was exceptional to work with! She quickly grasped our vision and provided brilliant suggestions to modernize and update our website. She was especially thoughtful and sensitive to our accessibility needs, ensuring the site is easy to navigate, fast, and fully accommodating for neurodivergent and visually impaired visitors. Her attention to detail was fastidious, and the final result exceeded all our expectations. Highly recommended!" },
+  { name: "Sharrae Lyon", role: "CEO, YAYE Inc.", source: "LinkedIn", text: "Participating in Nik-Keisha Moodie’s Build a Dream Readiness Pathway program gave me the incredible opportunity to receive a UI/UX design audit from Ashdeep. Her expert insights provided clear, industry-standard recommendations to elevate my website, making it seamless and intuitive for clients to navigate my business online. Can't wait to launch the new look!" },
+  { name: "Gurkanwal Toor", role: "Colleague", source: "LinkedIn", text: "Working with Ashdeep is truly a pleasure. Your professionalism, leadership, and dedication consistently set a high standard. You handle every challenge with confidence and efficiency while always supporting those around you. Your commitment to excellence makes you a valued leader and an outstanding professional." },
 ];

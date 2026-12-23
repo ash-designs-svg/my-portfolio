@@ -16,6 +16,7 @@ export default function Play() {
         <div className="play-grid">
           <article className="petpal">
             <div className="petpal-photo">
+              <div className="arch">
               <img
                 key={plays}
                 className={plays ? 'dance' : ''}
@@ -25,6 +26,7 @@ export default function Play() {
                 height="800"
                 loading="lazy"
               />
+              </div>
               {plays > 0 && (
                 <span key={`n${plays}`} className="notes" aria-hidden="true">
                   {NOTES.map((n) => (
@@ -55,23 +57,17 @@ export default function Play() {
           </article>
 
           <article className="portal">
-            <a href="https://arrival.space/30884739_7009" target="_blank" rel="noopener noreferrer">
-              <span className="portal-arch">
-                <img
-                  src="/images/play-portal.webp"
-                  alt="A modern street ending in a carved orange archway with a glowing circular portal inside it"
-                  width="1200"
-                  height="630"
-                  loading="lazy"
-                />
-              </span>
-              <h3>Stepping into Indian Craftsmanship</h3>
-              <span className="portal-cta">Step through the portal<span className="sr-only"> (opens in a new tab)</span></span>
+            <a className="arch" href="https://arrival.space/30884739_7009" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+              <img src="/images/play-portal.webp" alt="" width="1200" height="630" loading="lazy" />
             </a>
+            <h3>Stepping into Indian Craftsmanship</h3>
             <p>
-              A 3D world in your browser. Leave a modern city through a time portal and climb down to a
-              jade-coloured stepwell. Built in Arrival.Space.
+              A 3D world in your browser. Leave a modern city through a time portal and climb down to
+              a jade-coloured stepwell. Built in Arrival.Space.
             </p>
+            <a className="text-link" href="https://arrival.space/30884739_7009" target="_blank" rel="noopener noreferrer">
+              Step through the portal<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </article>
         </div>
       </div>

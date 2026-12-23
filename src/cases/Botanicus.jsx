@@ -51,8 +51,8 @@ export default function Botanicus() {
         </Decision>
       </Solution>
       <Result
-        lead="It’s live, and it finally looks as alive as they are."
-        text="Launched in November 2026, so there’s no visitor data yet."
+        lead="The site finally looked as alive as they are."
+        text="I handed it over in November 2026, and the client runs it now. I don’t have visitor data."
         quote="She quickly grasped our vision and provided brilliant suggestions to modernize and update our website."
         by="Lorraine Maltese, artistic director"
         learned="When a client can’t give you dates or photos, design for the gap instead of hiding it."

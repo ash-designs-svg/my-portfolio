@@ -52,11 +52,11 @@ export const work = [
     client: 'Botanicus Art Ensemble',
     title: 'Art you walk with',
     metaDescription: 'A community arts group whose old website made it look closed. The new one invites people to join in.',
-    result: 'An arts group that looked closed now invites you in.',
+    result: 'An arts group looked closed. I redesigned its site to invite you in.',
     role: 'UX/UI designer, September to November 2026. Designed and built in Wix Studio.',
     metaTitle: 'Botanicus Case Study | Ashdeep Designs',
     tint: 'var(--tint-leaf)',
-    final: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With over a photo of performers in the park.', caption: 'The new home page.' },
+    final: { src: '/images/botanicus/after-home.webp', w: 1024, h: 640, alt: 'The new Botanicus home page, with the headline Art You Walk With over a photo of performers in the park.', caption: 'My design, as handed over in November 2026.' },
     ratio: '1024 / 640',
     before: { src: '/images/botanicus/before-home.webp', alt: 'Before: a faint uppercase title over a photo and a short administrative paragraph.' },
     after: { src: '/images/botanicus/after-home.webp', alt: 'After: the headline Art You Walk With over a photo of performers in the park.' },
@@ -86,7 +86,7 @@ export const photos = [
 ];
 
 export const internships = [
-  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'September to November 2026', what: 'Redesigned and built the new website, from audit to launch.' },
+  { role: 'UX Design Intern', org: 'Botanicus Art Ensemble', when: 'September to November 2026', what: 'Redesigned and built the new website, from audit to handover.' },
   { role: 'UX Design Intern', org: 'NMCD Inc.', when: 'March to August 2026', what: 'Audited, tested and redesigned pages for the company and its clients, and co-ran a UX workshop.' },
 ];
 

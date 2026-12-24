@@ -4,6 +4,7 @@ import { EMAIL, INSTAGRAM, LINKEDIN, RESUME } from '../content.js';
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [failed, setFailed] = useState({ link: `mailto:${EMAIL}`, reason: '' });
 
   const copy = async () => {
     try {
@@ -26,7 +27,7 @@ export default function Contact() {
     }
     setStatus('sending');
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
         method: 'POST',
@@ -35,10 +36,16 @@ export default function Contact() {
         body: JSON.stringify({ ...fields, _subject: 'New portfolio message', _template: 'table' }),
       });
       const body = await res.json().catch(() => null);
-      if (!res.ok || String(body?.success) === 'false') throw new Error('rejected');
+      if (!res.ok || String(body?.success) === 'false') throw new Error(body?.message || `The form service answered ${res.status}.`);
       form.reset();
       setStatus('sent');
-    } catch {
+    } catch (err) {
+      // Keep what they wrote, so the email link opens with the message already in it.
+      const text = `${fields.message}\n\n${fields.name}`;
+      setFailed({
+        link: `mailto:${EMAIL}?subject=${encodeURIComponent('Message from your portfolio')}&body=${encodeURIComponent(text)}`,
+        reason: err.name === 'AbortError' ? 'The form service took longer than 20 seconds.' : err.message,
+      });
       setStatus('failed');
     } finally {
       clearTimeout(timer);
@@ -85,7 +92,8 @@ export default function Contact() {
             {status === 'sent' && 'Message sent. I’ll reply by email.'}
             {status === 'failed' && (
               <>
-                Your message didn’t send. Please <a href={`mailto:${EMAIL}`}>email me</a> instead.
+                Your message didn’t send. Please <a href={failed.link}>email it to me</a> instead. Your words are already in the email.
+                {__SHOW_TODOS__ && <><br />Only on the preview: {failed.reason}</>}
               </>
             )}
           </p>

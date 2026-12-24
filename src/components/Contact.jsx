@@ -49,9 +49,9 @@ export default function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="shell contact-grid">
         <div>
-          <h2 id="contact-title">Got a page people struggle with?</h2>
+          <h2 id="contact-title">Have a spot on your design team?</h2>
           <p className="contact-lead">
-            Or a role on your design team? I’d love to hear about both.
+            I’m open to student, internship and co-op roles in 2027. I’d love to hear what your team is working on.
           </p>
           <p className="contact-email">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

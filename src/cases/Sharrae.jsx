@@ -3,7 +3,6 @@ import OneLabel, { LabelPile } from '../components/OneLabel.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
 import { Options, Pins } from '../components/process.jsx';
-import Todo from '../components/Todo.jsx';
 import { Decision, Problem, Process, Result, Solution, Step } from './blocks.jsx';
 
 const hero = work.find((w) => w.id === 'sharrae-lyon');
@@ -37,7 +36,6 @@ export default function Sharrae() {
               { name: 'Light', note: 'Warm and personal, with photos up front.', src: '/images/sharrae/o1-full.webp', alt: 'The full light page design.' },
             ]}
           />
-          <Todo>Early sketches or Figma frames for Story as Medicine.</Todo>
         </Step>
       </Process>
       <Solution>

@@ -1,7 +1,6 @@
 import Count from '../components/Count.jsx';
 import Swap from '../components/Swap.jsx';
 import { Matrix, Options } from '../components/process.jsx';
-import Todo from '../components/Todo.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const beats = [
@@ -16,8 +15,7 @@ export default function Dynasty() {
       <Problem beats={beats} ratio="2.1 / 1" />
       <Process lead="Eleven problems, one founder, no developer. So what comes first?">
         <Step title="I walked the store like a shopper" text="Five pages, on desktop and phone, checked against usability heuristics and WCAG 2.1.">
-          <Shot src="/images/dynasty/b-blog.webp" w={900} h={639} alt="An audit screenshot of the old blog page, with every title in pink capital letters." />
-          <Todo>A screenshot of your audit report or your notes from the August 4 call with Monique.</Todo>
+          <Shot src="/images/dynasty/report.webp" w={1124} h={707} alt="A page from my audit report. A tile called Home Page sits among the products, and the fix is to replace it with a category like Best Sellers." />
         </Step>
         <Step title="I ranked every fix" text="High impact, low effort went first. Those are the ones that went live first, too.">
           <Matrix

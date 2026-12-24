@@ -1,7 +1,6 @@
 import Count from '../components/Count.jsx';
 import ScrollRace from '../components/ScrollRace.jsx';
 import { Notes, Pins, Versions } from '../components/process.jsx';
-import Todo from '../components/Todo.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const OLD = '/images/nmcd/w-mob-before.webp';
@@ -30,8 +29,8 @@ export default function Nmcd() {
           />
         </Step>
         <Step title="I set up a small system" text="Colours, type and an 8-point grid in Figma, so every later fix matched.">
+          <Shot src="/images/nmcd/ds-style.webp" w={900} h={705} alt="The colour and type pages from the design system: navy, white, lavender and black, with heading, body and button styles." />
           <Shot src="/images/nmcd/ds-cards.webp" w={900} h={609} alt="Testimonial and service card components from the design system." />
-          <Todo>A photo or screenshot of your NMCD wireframes, from the week of March 16.</Todo>
         </Step>
         <Step title="I watched four people use it" text="Four tasks each on a Figma prototype, thinking out loud.">
           <Notes notes={['Where do I contact her?', 'Which button do I press?', 'Images look a bit blurry.', 'I can’t see the text clearly.']} />

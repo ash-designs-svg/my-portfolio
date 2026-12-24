@@ -2,8 +2,7 @@ import Compare from '../components/Compare.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
 import { Hours, Notes, Sitemap } from '../components/process.jsx';
-import Todo from '../components/Todo.jsx';
-import { Decision, Problem, Process, Result, Solution, Step } from './blocks.jsx';
+import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const home = work.find((w) => w.id === 'botanicus-art-ensemble');
 const beats = [
@@ -28,7 +27,9 @@ export default function Botanicus() {
             before={['Home', 'Who We Are', 'History', 'Mission & Vision', 'Founder tribute', 'Art Club', 'Teaching Garden', 'The Archway', 'Fieldhouse Study', 'Archives', 'Contact']}
             after={['Home', 'About', 'Gallery', 'Projects', 'Contact Us']}
           />
-          <Todo>Your Botanicus wireframes or a page from your UI kit.</Todo>
+        </Step>
+        <Step title="I tried the idea in a prototype" text="Gather, move, co-create. Three steps explain the event to someone who has never seen one. The photos are left out here.">
+          <Shot src="/images/botanicus/prototype.webp" w={900} h={1087} alt="My first Botanicus prototype, with the headline Art You Walk With and three cards: Gather, Move and Co-create." />
         </Step>
       </Process>
       <Solution>

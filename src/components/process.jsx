@@ -58,26 +58,6 @@ export function Notes({ notes }) {
   );
 }
 
-// Every version of one screen, in order.
-export function Versions({ versions, ratio }) {
-  const [at, setAt] = useState(versions.length - 1);
-  return (
-    <div className="versions">
-      <div className="versions-frame" style={{ aspectRatio: ratio }}>
-        {versions.map((v, i) => (
-          <img key={v.src} src={v.src} alt={v.alt} aria-hidden={i !== at} className={i === at ? 'on' : ''} loading="lazy" />
-        ))}
-      </div>
-      <div className="versions-tabs" role="group" aria-label="Versions">
-        {versions.map((v, i) => (
-          <button key={v.name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{v.name}</button>
-        ))}
-      </div>
-      <p aria-live="polite">{versions[at].note}</p>
-    </div>
-  );
-}
-
 // Fixes plotted by effort and impact.
 export function Matrix({ fixes }) {
   const [ref, seen] = useSeen();

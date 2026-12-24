@@ -1,6 +1,6 @@
 import Count from '../components/Count.jsx';
 import ScrollRace from '../components/ScrollRace.jsx';
-import { Findings, Notes, Pins, Screens, Versions } from '../components/process.jsx';
+import { Findings, Notes, Pins, Screens } from '../components/process.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const OLD = '/images/nmcd/w-mob-before.webp';
@@ -43,14 +43,6 @@ export default function Nmcd() {
               ['No contact details in the footer', 'Medium', 'Added a footer with contact details and links.'],
               ['Italics in Services were hard to read', 'Medium', 'Removed the italics and bolded the key lines.'],
               ['Photos looked blurry', 'Medium', 'Replaced them with sharp cut-outs.'],
-            ]}
-          />
-          <Versions
-            ratio="900 / 562"
-            versions={[
-              { name: 'Original', src: '/images/nmcd/w-before-top.webp', alt: 'The original hero with a framed circle photo.', note: 'A small logo and a heavy circular frame.' },
-              { name: 'After the audit', src: '/images/nmcd/w-audit-top.webp', alt: 'The hero after the audit, with a rectangular photo.', note: 'A bigger logo, more room in the menu and a plain photo.' },
-              { name: 'After testing', src: '/images/nmcd/w-hero.webp', alt: 'The hero after testing, with a cut-out photo on navy.', note: 'A sharper, cut-out photo, after a tester said images looked blurry.' },
             ]}
           />
         </Step>

@@ -63,19 +63,19 @@ export const work = [
   },
   {
     id: 'sharrae-lyon',
-    screen: { src: '/images/sharrae/o2-full.webp', w: 896, h: 1874, alt: 'The approved Story as Medicine page, with a dark green hero.' },
+    screen: { src: '/images/sharrae/o1-top.webp', w: 900, h: 1640, alt: 'The Story as Medicine page Sharrae chose, with a large headline on white and green Apply Now buttons.' },
     methods: 'UX audit, two design directions',
     client: 'Sharrae Lyon',
     title: 'Six button labels, one next step',
-    metaDescription: 'A clearer landing page for a storytelling practice, so organizations know exactly how to start.',
+    metaDescription: 'A clearer landing page for a storytelling practice, so visitors know exactly how to start.',
     result: 'A workshop page with one clear way to start. Client approved, launch pending.',
     role: 'UX designer, through my NMCD internship. July to August 2026. Figma, WebAIM and GoHighLevel.',
     metaTitle: 'Story as Medicine Case Study | Ashdeep Designs',
     tint: 'var(--tint)',
-    final: { src: '/images/sharrae/o2-hero.webp', w: 896, h: 363, alt: 'The redesigned hero, with the title Story as Medicine on a dark green overlay and a Book Alignment Call button.', caption: 'The design Sharrae approved.' },
-    ratio: '900 / 366',
+    final: { src: '/images/sharrae/o1-first.webp', w: 900, h: 531, alt: 'The redesigned hero: a large headline on plain white, photos beside it and one Apply Now button.', caption: 'The design Sharrae chose.' },
+    ratio: '900 / 531',
     before: { src: '/images/sharrae/b-hero.webp', alt: 'Before: white and italic text placed straight onto a busy photo, outlined in red in my audit.' },
-    after: { src: '/images/sharrae/o2-hero.webp', alt: 'After: the title Story as Medicine over a photo with a dark green overlay and a Book Alignment Call button.' },
+    after: { src: '/images/sharrae/o1-first.webp', alt: 'After: a large headline on plain white, with photos beside it and one Apply Now button.' },
   },
 ];
 
@@ -116,7 +116,7 @@ export const skills = [
   { icon: 'access', tint: 'var(--tint)', name: 'Accessibility audits', proof: 'WCAG 2.1 checks that took button contrast from 2.0 to 9.6.', link: 'Dynasty Shop case study', href: '/work/the-dynasty-shop' },
   { icon: 'structure', tint: 'var(--tint)', name: 'Information architecture', proof: 'Fourteen old pages became five clear ones.', link: 'Botanicus case study', href: '/work/botanicus-art-ensemble' },
   { icon: 'system', tint: 'var(--tint)', name: 'Design systems', proof: 'Colours, type, spacing and components, built in Figma.', link: 'NMCD case study', href: '/work/nmcd-internship' },
-  { icon: 'interface', tint: 'var(--tint)', name: 'Interface design', proof: 'Two full directions for one page. The client chose one for her work with organizations.', link: 'Sharrae Lyon case study', href: '/work/sharrae-lyon' },
+  { icon: 'interface', tint: 'var(--tint)', name: 'Interface design', proof: 'Two full directions for one page. The client chose the lighter one.', link: 'Sharrae Lyon case study', href: '/work/sharrae-lyon' },
   { icon: 'workshop', tint: 'var(--tint)', name: 'Workshops', proof: 'Designed and co-ran a one-hour UX session for founders.', link: 'See the slides', href: 'https://drive.google.com/file/d/1oKbcXzZyit8qNYeh8r_ex0ZiuOotGDqg/view' },
 ];
 

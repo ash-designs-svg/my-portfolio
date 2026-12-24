@@ -1,7 +1,7 @@
 import Count from '../components/Count.jsx';
 import ScrollRace from '../components/ScrollRace.jsx';
 import { Findings, Notes, Pins, Screens } from '../components/process.jsx';
-import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
+import { Decision, More, MoreItem, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const OLD = '/images/nmcd/w-mob-before.webp';
 const beats = [
@@ -55,27 +55,6 @@ export default function Nmcd() {
         <Decision layout="side" title="Swipe, don’t scroll" text="Swipeable services, smaller photos, tighter testimonials.">
           <ScrollRace />
         </Decision>
-        <Decision
-          layout="side"
-          title="Make a money form feel safe"
-          text="I evaluated Higher Heights, a tool that gives people a snapshot of their finances. In my sample redesign, you see how long it takes, the phone number is optional and the privacy note sits right by the button."
-        >
-          <Shot className="shot-form" src="/images/nmcd/money-form.webp" w={578} h={638} alt="My sample form for a financial snapshot, with a time estimate, an optional phone field and a privacy note under the button." />
-        </Decision>
-        <Decision
-          layout="flip"
-          title="Then I taught founders to spot it"
-          text={
-            <>
-              A one-hour workshop, co-run with NMCD’s founder.{' '}
-              <a href="https://drive.google.com/file/d/1oKbcXzZyit8qNYeh8r_ex0ZiuOotGDqg/view" target="_blank" rel="noopener noreferrer">
-                See the slides
-              </a>
-            </>
-          }
-        >
-          <Shot src="/images/nmcd/s01.webp" w={900} h={507} alt="Title slide: UX Workshop, Building Your Digital Home, UX for Landing Pages." />
-        </Decision>
       </Solution>
       <Result
         stat={<><Count to={4.8} /> out of 5</>}
@@ -86,6 +65,15 @@ export default function Nmcd() {
         learned="The same problems showed up on every site. Fixing the system, then teaching it, went further than fixing one page."
         next="Test one clear hero button. Testers still hesitated between two."
       />
+      <More title="Also from this internship">
+        <MoreItem title="A money form that feels safe" image={{ src: '/images/nmcd/money-form.webp', w: 578, h: 638, alt: 'My sample form, with an optional phone field and a privacy note under the button.' }}>
+          A sample redesign for Higher Heights, a personal finance tool. The phone number is optional and the privacy note sits by the button.
+        </MoreItem>
+        <MoreItem title="A UX workshop for founders" image={{ src: '/images/nmcd/s01.webp', w: 900, h: 507, alt: 'Title slide: UX Workshop, Building Your Digital Home, UX for Landing Pages.' }}>
+          One hour, co-run with NMCD’s founder.{' '}
+          <a href="https://drive.google.com/file/d/1oKbcXzZyit8qNYeh8r_ex0ZiuOotGDqg/view" target="_blank" rel="noopener noreferrer">See the slides</a>
+        </MoreItem>
+      </More>
     </>
   );
 }

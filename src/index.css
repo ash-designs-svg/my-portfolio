@@ -488,3 +488,10 @@ button { cursor: pointer; }
   .screens ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tree > ul > li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Other work from the same internship */
+.more { padding-bottom: clamp(5rem, 10vw, 8rem); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem; }
+.more-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: bottom; border-radius: 6px; outline: 1px solid var(--line); }
+.more-grid h3 { margin: 1.1rem 0 .3rem; font-size: 1.5rem; }
+@media (max-width: 700px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }

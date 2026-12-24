@@ -23,11 +23,11 @@ export default function OneLabel() {
   const [one, setOne] = useState(false);
   return (
     <div className="labels">
-      <div className={`labels-stage ${one ? 'one' : ''}`} role="img" aria-label={one ? 'One button: Book Alignment Call' : `Six buttons: ${LABELS.map(([l]) => l).join(', ')}`}>
+      <div className={`labels-stage ${one ? 'one' : ''}`} role="img" aria-label={one ? 'One button: Apply Now' : `Six buttons: ${LABELS.map(([l]) => l).join(', ')}`}>
         {LABELS.map(([label, x, y, r]) => (
           <span key={label} style={spot(x, y, r)}>{label}</span>
         ))}
-        <b>Book Alignment Call</b>
+        <b>Apply Now</b>
       </div>
       <button type="button" onClick={() => setOne(!one)}>{one ? 'Bring back all six' : 'Make it one'}</button>
     </div>

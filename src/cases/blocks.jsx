@@ -76,3 +76,21 @@ export const Result = ({ stat, lead, text, quote, by, learned, next }) => (
 export const Shot = ({ src, alt, w, h, className }) => (
   <img className={`shot ${className || ''}`} src={src} alt={alt} width={w} height={h} loading="lazy" />
 );
+
+// Smaller pieces from the same job that sit outside the main story.
+export const More = ({ title, children }) => (
+  <section className="case-part more" aria-labelledby="more">
+    <div className="shell">
+      <h2 id="more">{title}</h2>
+      <div className="more-grid">{children}</div>
+    </div>
+  </section>
+);
+
+export const MoreItem = ({ title, image, children }) => (
+  <div>
+    <img src={image.src} alt={image.alt} width={image.w} height={image.h} loading="lazy" />
+    <h3>{title}</h3>
+    <p>{children}</p>
+  </div>
+);

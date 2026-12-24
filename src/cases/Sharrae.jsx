@@ -1,4 +1,3 @@
-import Compare from '../components/Compare.jsx';
 import OneLabel, { LabelPile } from '../components/OneLabel.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
@@ -32,8 +31,8 @@ export default function Sharrae() {
         <Step title="I took it in two directions" text="Same fixes, two moods. I walked Sharrae through both, live.">
           <Options
             options={[
-              { name: 'Green', note: 'Calm and structured. Sharrae chose it for her work with organizations.', src: '/images/sharrae/o2-full.webp', alt: 'The full green page design.', chosen: true },
-              { name: 'Light', note: 'Warm and personal. She saw it fitting her one-to-one clients.', src: '/images/sharrae/o1-full.webp', alt: 'The full light page design.' },
+              { name: 'Light', note: 'Warm and personal, with the words on white. Sharrae chose this one.', src: '/images/sharrae/o1-top.webp', alt: 'The light page design, from the hero to the offerings.', chosen: true },
+              { name: 'Green', note: 'Calm and structured, made for organizations.', src: '/images/sharrae/o2-full.webp', alt: 'The green page design.' },
             ]}
           />
         </Step>
@@ -42,23 +41,23 @@ export default function Sharrae() {
         <Decision title="Six labels become one" text="One name for the main action, so nobody has to guess.">
           <OneLabel />
         </Decision>
-        <Decision title="Let people read it" text="A dark overlay keeps the photo’s mood and gives the words room.">
-          <Compare {...hero} />
+        <Decision title="Let people read it" text="The words moved off the photo and onto plain white.">
+          <Swap ratio="900 / 531" after={hero.after} before={hero.before} />
         </Decision>
-        <Decision layout="side" title="Say what it is" text="“The Story Dose” was only a name. Now it’s a 90-minute, $500 sample session.">
+        <Decision layout="side" title="Say what it is" text="Offers were only names, like “The Story Dose.” Now each one gets a line that says what you’ll do.">
           <Swap
-            ratio="896 / 529"
-            after={{ src: '/images/sharrae/o2-offer.webp', alt: 'The new offer section, with a Story Dose card explaining the $500 sample session.' }}
+            ratio="900 / 530"
+            after={{ src: '/images/sharrae/o1-cards.webp', alt: 'Three offers, The Story Hour, The Story Drop and 1:1 Mentorships, each with a short description, above one Apply Now button.' }}
             before={{ src: '/images/sharrae/b-dose.webp', alt: 'The old offer section: the words The Story Dose with no description.' }}
           />
         </Decision>
       </Solution>
       <Result
-        lead="Sharrae approved the direction. Launch is next."
+        lead="Sharrae chose this direction. Launch is next."
         text="It isn’t live yet, so there are no booking numbers to share."
         quote="Her expert insights provided clear, industry-standard recommendations to elevate my website."
         by="Sharrae Lyon, CEO of YAYE Inc."
-        learned="The smallest fix had the biggest effect: using the same words on the main button."
+        learned="The clearest fix was also the smallest: the same words on every main button."
         next="Test it with an older reader, then count booked calls."
       />
     </>

@@ -110,29 +110,72 @@ export function Options({ options }) {
 }
 
 // Old pages gather into the new ones.
-export function Sitemap({ before, after }) {
-  const [ref, seen] = useSeen();
+// One version of a site map. Filled or outlined boxes are pages, plain text is a section on that page.
+export const SiteTree = ({ title, note, rows, after }) => (
+  <figure className={`tree ${after ? 'tree-after' : ''}`}>
+    <figcaption><strong>{title}</strong> {note}</figcaption>
+    <ul>
+      {rows.map(([name, items]) => (
+        <li key={name}>
+          <span className={after || !items ? 'page' : 'group'}>{name}</span>
+          {items && <ul>{items.map((x) => <li key={x} className={after ? '' : 'page'}>{x}</li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+  </figure>
+);
+
+// A long phone page cut at every screen, so anyone can count them.
+export const Screens = ({ title, src, height, screen = 844 }) => {
+  const count = Math.ceil(height / screen);
   return (
-    <div ref={ref} className={`sitemap ${seen ? 'seen' : ''}`}>
-      <div>
-        <strong>Before</strong>
-        <ul>{before.map((p, i) => <li key={p} style={{ '--i': i }}>{p}</li>)}</ul>
-      </div>
-      <div className="sitemap-new">
-        <strong>After</strong>
-        <ul>{after.map((p, i) => <li key={p} style={{ '--i': i }}>{p}</li>)}</ul>
-      </div>
-    </div>
+    <figure className="screens">
+      <figcaption><strong>{title}</strong> {count} screens</figcaption>
+      <ol aria-label={`${title}, shown as ${count} phone screens`}>
+        {Array.from({ length: count }, (_, n) => (
+          <li key={n}>
+            <svg viewBox={`0 ${n * screen} 390 ${screen}`} aria-hidden="true"><image href={src} width="390" height={height} /></svg>
+            {n + 1}
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
-}
+};
 
 export function Hours({ phases }) {
+  const most = Math.max(...phases.map(([, h]) => h));
   const [ref, seen] = useSeen();
   return (
     <ul ref={ref} className={`hours ${seen ? 'seen' : ''}`}>
       {phases.map(([name, hours], i) => (
-        <li key={name} style={{ '--h': hours, '--i': i }}><span>{name}</span><b>{hours} h</b></li>
+        <li key={name} style={{ '--h': hours / most, '--i': i }}><span>{name}</span><b><i>{hours} h</i></b></li>
       ))}
     </ul>
   );
 }
+
+// What testers or the audit found, how serious it was, and what changed.
+export const Findings = ({ caption, rows }) => (
+  <table className="findings">
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">What happened</th><th scope="col">How serious</th><th scope="col">What I did</th></tr></thead>
+    <tbody>
+      {rows.map(([what, level, did]) => (
+        <tr key={what}><th scope="row">{what}</th><td>{level}</td><td>{did}</td></tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+export const Contrast = ({ label, items }) => (
+  <ul className="contrast">
+    {items.map((c) => (
+      <li key={c.hex}>
+        <span style={{ background: c.hex }}>{label}</span>
+        <b>{c.ratio}</b>
+        {c.verdict}
+      </li>
+    ))}
+  </ul>
+);

@@ -1,6 +1,6 @@
 import Count from '../components/Count.jsx';
 import Swap from '../components/Swap.jsx';
-import { Matrix, Options } from '../components/process.jsx';
+import { Contrast, Matrix, Options } from '../components/process.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const beats = [
@@ -40,6 +40,13 @@ export default function Dynasty() {
       <Solution>
         <Decision title="Keep the pink. Fix the button." text="Pink is the brand, so it stayed. Deep Berry now marks everything you can click.">
           <Shot src="/images/dynasty/new-buttons.webp" w={900} h={445} alt="The live booking page, with a solid berry View All Services button on white." />
+          <Contrast
+            label="View all services"
+            items={[
+              { hex: '#fe99c9', ratio: '2.0 to 1', verdict: 'Old pink. Fails WCAG AA.' },
+              { hex: '#831843', ratio: '9.6 to 1', verdict: 'Deep Berry. Passes, with room to spare.' },
+            ]}
+          />
         </Decision>
         <Decision layout="side" title="No more way back to the start" text="Best Sellers replaced the “Home Page” tile. The founder made the change herself, no developer needed.">
           <Swap

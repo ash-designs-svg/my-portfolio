@@ -1,6 +1,6 @@
 import Count from '../components/Count.jsx';
 import ScrollRace from '../components/ScrollRace.jsx';
-import { Notes, Pins, Versions } from '../components/process.jsx';
+import { Findings, Notes, Pins, Screens, Versions } from '../components/process.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const OLD = '/images/nmcd/w-mob-before.webp';
@@ -33,9 +33,18 @@ export default function Nmcd() {
           <Shot src="/images/nmcd/ds-cards.webp" w={900} h={609} alt="Testimonial and service card components from the design system." />
         </Step>
         <Step title="I watched four people use it" text="Four tasks each on a Figma prototype, thinking out loud.">
-          <Notes notes={['Where do I contact her?', 'Which button do I press?', 'Images look a bit blurry.', 'I can’t see the text clearly.']} />
+          <Notes notes={['Where do I contact her?', 'I’m looking for evidence.', 'Images look a bit blurry.', 'I can’t see the text clearly.']} />
         </Step>
-        <Step title="Then I changed it again" text="Testers’ comments led to a sharper photo and a real footer.">
+        <Step title="Then I changed it again" text="Three fixes came straight from the test. One is still open.">
+          <Findings
+            caption="From my usability testing report"
+            rows={[
+              ['People mixed up “Request Proposal” and “Book a Strategy Call”', 'High', 'Still open. The page has two buttons, so this is my next test.'],
+              ['No contact details in the footer', 'Medium', 'Added a footer with contact details and links.'],
+              ['Italics in Services were hard to read', 'Medium', 'Removed the italics and bolded the key lines.'],
+              ['Photos looked blurry', 'Medium', 'Replaced them with sharp cut-outs.'],
+            ]}
+          />
           <Versions
             ratio="900 / 562"
             versions={[
@@ -47,6 +56,10 @@ export default function Nmcd() {
         </Step>
       </Process>
       <Solution>
+        <Decision title="Count the screens" text="Both pages on the same phone (390 by 844), cut at every screen.">
+          <Screens title="Old page" src="/images/nmcd/w-mob-before.webp" height={8908} />
+          <Screens title="My redesign" src="/images/nmcd/w-mob-after.webp" height={3335} />
+        </Decision>
         <Decision layout="side" title="Swipe, don’t scroll" text="Swipeable services, smaller photos, tighter testimonials.">
           <ScrollRace />
         </Decision>
@@ -74,8 +87,8 @@ export default function Nmcd() {
       </Solution>
       <Result
         stat={<><Count to={4.8} /> out of 5</>}
-        lead="How testers rated it for ease of use."
-        text="Four people tried it. They called it “regal,” “commanding” and “trustworthy.”"
+        lead="The average rating from my usability test."
+        text="Four people is a small group, so I read it as a good sign, not final proof. They called the brand “regal,” “commanding” and “trustworthy.”"
         quote="I watched her grow beyond simply completing UX design tasks into thinking more strategically."
         by="Nik-Keisha Moodie, founder of NMCD Inc."
         learned="The same problems showed up on every site. Fixing the system, then teaching it, went further than fixing one page."

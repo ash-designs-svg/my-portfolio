@@ -1,7 +1,7 @@
 import Compare from '../components/Compare.jsx';
 import Swap from '../components/Swap.jsx';
 import { work } from '../content.js';
-import { Hours, Notes, Sitemap } from '../components/process.jsx';
+import { Hours, Notes, SiteTree } from '../components/process.jsx';
 import { Decision, Problem, Process, Result, Shot, Solution, Step } from './blocks.jsx';
 
 const home = work.find((w) => w.id === 'botanicus-art-ensemble');
@@ -15,17 +15,36 @@ export default function Botanicus() {
   return (
     <>
       <Problem beats={beats} />
-      <Process lead="80 hours, no event dates and very few photos.">
-        <Step title="I split the time before I started" text="More than a third went to understanding the problem before any design.">
-          <Hours phases={[['Discover', 15], ['Define', 15], ['Design', 20], ['Build', 18], ['Wrap up', 12]]} />
+      <Process lead="No event dates and very few photos.">
+        <Step title="I started with research" text="My timesheet: 80 hours planned, 95 logged. The first two weeks went to the audit, benchmark and personas, before I drew anything.">
+          <Hours phases={[['Week 1: plan', 4], ['Week 2: audit, personas', 21.5], ['Week 3: sketches', 11], ['Week 4: prototype', 9.5], ['Weeks 5 to 8', 49]]} />
         </Step>
-        <Step title="I designed for two visitors" text="Two personas, a volunteer and a grant officer, arrive with very different questions.">
+        <Step title="I designed for two visitors" text="Two personas, a volunteer and a grant officer, built from my call with the artistic director.">
           <Notes notes={['Are beginners welcome?', 'How much time will it take?', 'Is this group still active?']} />
         </Step>
-        <Step title="I cut the map down" text="Every old page had to earn its place in one of five.">
-          <Sitemap
-            before={['Home', 'Who We Are', 'History', 'Mission & Vision', 'Founder tribute', 'Art Club', 'Teaching Garden', 'The Archway', 'Fieldhouse Study', 'Archives', 'Contact']}
-            after={['Home', 'About', 'Gallery', 'Projects', 'Contact Us']}
+        <Step title="I cut the map down" text="Old project pages became sections, so nobody has to dig two levels down.">
+          <SiteTree
+            title="Before"
+            note="14 pages, and the way to join was a plain email address."
+            rows={[
+              ['Home'],
+              ['About', ['Who We Are', 'History', 'Mission & Vision', 'Kristen’s Obituary', 'Our Supporters']],
+              ['Projects', ['Art Club', 'Teaching Garden', 'The Archway', 'Fieldhouse Study', 'Festivals & Events', 'Community Visioning 2016']],
+              ['Archives'],
+              ['Contact'],
+            ]}
+          />
+          <SiteTree
+            after
+            title="After"
+            note="5 pages, all in the menu. Plain text is a section on that page."
+            rows={[
+              ['Home', ['Art you walk with', 'Our story', 'Gather, move, co-create']],
+              ['About', ['Our mission', '20-year timeline', 'Tribute to Kristen Fahrig']],
+              ['Gallery', ['Photos from past events']],
+              ['Projects', ['Archway, Art Club, Teaching Garden, Festivals & Events, Fieldhouse Study']],
+              ['Contact Us', ['One form for everyone']],
+            ]}
           />
         </Step>
         <Step title="I tried the idea in a prototype" text="Gather, move, co-create. Three steps explain the event to someone who has never seen one. The photos are left out here.">

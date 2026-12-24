@@ -16,7 +16,7 @@ export default function Sharrae() {
   return (
     <>
       <Problem beats={beats} ratio="2 / 1" />
-      <Process lead="Three weeks, five findings, two directions.">
+      <Process lead="Two weeks, five findings, two directions.">
         <Step title="I found where people get stuck" text="Five issues, ranked by how much they get in the way. Three are right here.">
           <Pins
             src="/images/sharrae/b-hero.webp"
@@ -32,8 +32,8 @@ export default function Sharrae() {
         <Step title="I took it in two directions" text="Same fixes, two moods. I walked Sharrae through both, live.">
           <Options
             options={[
-              { name: 'Green', note: 'Calm and made for organizations. Sharrae picked this one.', src: '/images/sharrae/o2-full.webp', alt: 'The full green page design.', chosen: true },
-              { name: 'Light', note: 'Warm and personal, with photos up front.', src: '/images/sharrae/o1-full.webp', alt: 'The full light page design.' },
+              { name: 'Green', note: 'Calm and structured. Sharrae chose it for her work with organizations.', src: '/images/sharrae/o2-full.webp', alt: 'The full green page design.', chosen: true },
+              { name: 'Light', note: 'Warm and personal. She saw it fitting her one-to-one clients.', src: '/images/sharrae/o1-full.webp', alt: 'The full light page design.' },
             ]}
           />
         </Step>

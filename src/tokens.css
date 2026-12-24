@@ -8,20 +8,16 @@
   --soft: #4b6669;
   --line: #c9d9da;
   --primary: #c3b1ff;
-  --rani: #c4165c;
+  --rani: #c4165c; /* only the smile in the logo */
   --frame: #08383d;
   --band: #08383d;
   --on-band: #f4f8f8;
   --hero: #ffffff;
   --on-hero: var(--ink);
-  --focus: #c4165c;
+  --focus: #08383d;
 
-  /* One tint per case study */
-  --tint-sky: #b3dcf5;
-  --tint-blush: #ffc4dc;
-  --tint-leaf: #b9dcae;
-  --tint-clay: #f0cdb0;
-  --play: #b51253;
+  /* The palette is ink, lilac and white. --tint is lilac at its lightest. */
+  --tint: #e6deff;
   color-scheme: light;
 }
 :root[data-theme='dark'] {

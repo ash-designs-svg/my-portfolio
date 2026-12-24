@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const COLOURS = ['var(--primary)', 'var(--tint-blush)', 'var(--tint-leaf)', 'var(--tint-sky)'];
+const COLOURS = ['var(--primary)', 'var(--tint)'];
 
 // A lilac dot trails the pointer and opens into a ring over anything you can click.
 // Inside the hero it leaves small shapes behind the text. The normal cursor always stays visible.

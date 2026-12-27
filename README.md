@@ -1,49 +1,41 @@
-# Ashdeep Kaur Sehmbi — UX/UI Design & Creative Portfolio
+# Ashdeep Designs
 
-> **UX/UI Designer & Creative Technologist** | Bridging Programming & Human-Centred Design  
-> *Dean's Honour List at Humber College | Computer Programming Graduate at Sheridan College*
+The portfolio of Ashdeep Kaur Sehmbi, UX designer in Toronto. Live at [ashdeepdesigns.com](https://ashdeepdesigns.com).
 
----
+## Change something
 
-## 🌟 Overview
-Welcome to the official portfolio codebase for **Ashdeep Kaur Sehmbi**. This website showcases interactive UX case studies, human-centred methodologies, design systems, and responsive front-end engineering.
+| To change | Edit |
+|---|---|
+| Home page text, links, roles, skills, testimonials | `src/content.js` |
+| A case study | `src/cases/` (one file each) |
+| Colours | `src/tokens.css` |
+| Résumé | Replace `public/ashdeep-kaur-sehmbi-resume.pdf`, keeping the same name |
+| Images | `public/images/` (WebP, under 250 KB) |
+| Logos and the icon | `public/brand/` and `public/favicon.svg` |
 
-Live site: [Ashdeep Designs](https://ashdeepdesigns.com)
+## Run it
 
----
+```bash
+npm install
+npm run dev      # opens at http://localhost:5173
+npm run build    # makes the real pages in dist/
+npm test         # checks the built pages (run build first)
+```
+
+The first time you run the tests, also run `npx playwright install chromium`.
+
+## Put it live
+
+Vercel builds every push. A push to `main` goes live at ashdeepdesigns.com. A push to any other branch gets its own preview link.
+
+**If something breaks:** in Vercel, open the project, go to Deployments, pick the last good one and choose Instant Rollback.
+
+## What the tests check
+
+Every page loads with no missing files, fits phones and laptops, and passes automatic accessibility checks in light and dark mode. Links work, old shared links still open, the contact form handles success and failure, and search engines get what they need. GitHub runs the tests on every push to `main` and every Monday.
 
 ## How it works
 
-- React and Vite. `npm run build` pre-renders the homepage and one HTML page per case study.
-- Colours and other brand tokens live in `src/tokens.css`. Logo files are in `public/brand`.
-- Text, links and project details for the homepage live in `src/content.js`.
-- Each case study is a short component in `src/cases` (Problem, Solution, Result), served at `/work/<id>`.
-- Fonts are self-hosted through Fontsource.
-
----
-
-## 💻 Local Development Setup
-
-To run this portfolio locally on your machine:
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/ash-designs-svg/my-portfolio.git
-
-# 2. Navigate to the project directory
-cd my-portfolio
-
-# 3. Install dependencies
-npm install
-
-# 4. Start the local development server
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the live site.
-
----
-
-## 📜 License & Copyright
+React and Vite. The build writes a full HTML page for the home page, each case study and the 404 page, so everything can be read without JavaScript. The contact form sends through FormSubmit to the address in `src/content.js`.
 
 © 2026 Ashdeep Kaur Sehmbi. All rights reserved.

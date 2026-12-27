@@ -88,6 +88,7 @@ export default function Contact() {
           <button type="submit" className="button" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending' : 'Send message'}
           </button>
+          <p className="form-note">Your message is sent to my inbox by FormSubmit.</p>
           <p role="status">
             {status === 'sent' && 'Message sent. I’ll reply by email.'}
             {status === 'failed' && (

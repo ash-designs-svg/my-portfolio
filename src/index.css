@@ -57,14 +57,11 @@ button { cursor: pointer; }
 .site-header { background: var(--hero); color: var(--on-hero); }
 .site-header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; }
 .logo { margin-right: auto; padding: .5rem 0; }
-.logo-svg { height: 40px; width: auto; overflow: visible; }
-.logo-smile { stroke: var(--rani); }
-.case .logo-smile { stroke: #a80f4b; }
-.logo-eye { transform-box: fill-box; transform-origin: 50% 60%; }
-.logo:hover .logo-eye { animation: blink-once .45s; }
-.logo:hover .logo-smile { animation: smile .45s cubic-bezier(.3, 1.8, .5, 1); transform-box: fill-box; transform-origin: center; }
-@keyframes blink-once { 50% { transform: scaleY(.12); } }
-@keyframes smile { 50% { transform: scale(1.25); } }
+.logo-svg { display: block; height: 38px; width: auto; overflow: visible; }
+.logo-piece { fill: var(--violet); }
+.case .logo-piece { fill: #8d66bf; }
+.logo:hover .logo-piece { animation: fit .5s cubic-bezier(.3, 1.3, .5, 1); }
+@keyframes fit { from { transform: translate(-120px, 40px); opacity: 0; } 60% { opacity: 1; } }
 .site-header nav { display: flex; gap: clamp(.75rem, 2.5vw, 2rem); }
 .site-header nav a {
   display: inline-flex; align-items: center; min-height: 44px; font-weight: 550;
@@ -413,7 +410,7 @@ button { cursor: pointer; }
   .quotes-grid { columns: 1; }
 }
 @media (max-width: 600px) {
-  .logo-svg { height: 34px; }
+  .logo-svg { height: 30px; }
   .sticky li { font-size: 1.1rem; padding: .8rem .9rem .6rem; min-height: 104px; }
   .matrix-plot span { font-size: .9rem; padding: .4rem .55rem .2rem; }
   .site-header-row { flex-wrap: wrap; gap: 0 1rem; padding-top: .5rem; }

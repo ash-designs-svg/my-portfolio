@@ -11,7 +11,7 @@ The portfolio of Ashdeep Kaur Sehmbi, UX designer in Toronto. Live at [ashdeepde
 | Colours | `src/tokens.css` |
 | Résumé | Replace `public/ashdeep-kaur-sehmbi-resume.pdf`, keeping the same name |
 | Images | `public/images/` (WebP, under 250 KB) |
-| Logos and the icon | `public/brand/` and `public/favicon.svg` |
+| Logos and the icon | `public/brand/`, `public/favicon.svg` and `public/apple-touch-icon.png` |
 
 ## Run it
 

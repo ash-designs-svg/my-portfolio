@@ -1,6 +1,6 @@
 /* Brand tokens. Same names and values as the Ashdeep Designs brand kit. */
 /* Change --primary to recolour the whole brand. Ink text on it must stay at 4.5:1 or more.
-   The ink comes from Ash's teal blazer and the pink from her dance photo. */
+   The ink comes from Ash's teal blazer. */
 :root {
   --ground: #f4f8f8;
   --raised: #ffffff;
@@ -8,7 +8,7 @@
   --soft: #4b6669;
   --line: #c9d9da;
   --primary: #c3b1ff;
-  --rani: #c4165c; /* only the smile in the logo */
+  --violet: #8d66bf; /* the logo piece at small sizes, where lilac is too pale */
   --frame: #08383d;
   --band: #08383d;
   --on-band: #f4f8f8;
@@ -27,7 +27,7 @@
   --ink: #eaf4f3;
   --soft: #9fbabb;
   --line: #24505a;
-  --rani: #ff8fbd;
+  --violet: #c3b1ff;
   --frame: #3a7078;
   --band: #0e444b;
   --focus: #c3b1ff;

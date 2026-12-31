@@ -17,7 +17,7 @@ export default function Dynasty() {
         <Step title="I walked the store like a shopper" text="Five pages, on desktop and phone, checked against usability heuristics and WCAG 2.1.">
           <Shot src="/images/dynasty/report.webp" w={1124} h={707} alt="A page from my audit report. A tile called Home Page sits among the products, and the fix is to replace it with a category like Best Sellers." />
         </Step>
-        <Step title="I ranked every fix" text="High impact, low effort went first. Those are the ones that went live first, too.">
+        <Step title="I ranked every fix" text="Here are five of the eleven. High impact, low effort went first. Those are the ones that went live first, too.">
           <Matrix
             fixes={[
               { name: 'Darken the buttons', x: 20, y: 14, first: true },

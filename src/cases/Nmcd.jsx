@@ -58,11 +58,11 @@ export default function Nmcd() {
       </Solution>
       <Result
         stat={<><Count to={4.8} /> out of 5</>}
-        lead="The average rating from my usability test."
+        lead="Average ease-of-use rating from my usability test."
         text="Four people is a small group, so I read it as a good sign, not final proof. They called the brand “regal,” “commanding” and “trustworthy.”"
         quote="I watched her grow beyond simply completing UX design tasks into thinking more strategically."
         by="Nik-Keisha Moodie, founder of NMCD Inc."
-        learned="The same problems showed up on every site. Fixing the system, then teaching it, went further than fixing one page."
+        learned="Unclear buttons came up on all three sites: NMCD, The Dynasty Shop and Sharrae Lyon’s. Fixing the system, then teaching it, went further than fixing one page."
         next="Test one clear hero button. Testers still hesitated between two."
       />
       <More title="Also from this internship">

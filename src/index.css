@@ -279,7 +279,7 @@ button { cursor: pointer; }
 .story-view > img { object-fit: var(--fit); object-position: var(--at); transform-origin: var(--at); transform: scale(1); transition: opacity .35s, transform 1.1s cubic-bezier(.4, 0, .1, 1); }
 .story-view > img.on { transform: scale(var(--zoom)); }
 .story-view .labels-stage { height: 100%; border-radius: 0; }
-.story-pet { position: absolute; right: clamp(-2.5rem, -2vw, -.5rem); bottom: 5%; width: clamp(96px, 12vw, 158px); }
+.story-pet { position: absolute; right: -.5rem; bottom: 5%; width: clamp(96px, 12vw, 158px); }
 .story-phone + .story-pet { right: 12%; }
 .story-pet svg { width: 100%; filter: drop-shadow(0 6px 0 rgb(8 56 61 / .18)); }
 .case-solution { padding-top: clamp(1rem, 3vw, 2rem); }
@@ -345,7 +345,9 @@ button { cursor: pointer; }
 .pins.seen button { opacity: 1; transform: none; transition: opacity .2s, transform .45s cubic-bezier(.3, 1.8, .5, 1); transition-delay: calc(var(--i) * .15s); }
 .pins button span { display: grid; place-items: center; width: 34px; height: 34px; margin: 5px; padding-top: .15rem; border-radius: 50%; background: #fff; color: #08383d; border: 3px solid #08383d; font-weight: 750; line-height: 1; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1), background .2s; }
 .pins button[aria-pressed='true'] span { background: #08383d; color: #fff; border-color: #fff; transform: scale(1.18); }
-.pins p { margin-top: .75rem; min-height: 1.6em; font-weight: 550; }
+.pins-list { list-style: none; display: grid; gap: .45rem; margin-top: 1rem; }
+.pins-list li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); line-height: 1.4; }
+.pins-list .on { font-weight: 650; }
 
 .sticky { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .sticky li { display: grid; align-content: center; min-height: 128px; padding: 1.1rem 1.25rem .9rem; background: var(--hero); color: #08383d; font-size: 1.3rem; font-weight: 600; line-height: 1.2; opacity: 0; transform: translateY(-26px) rotate(8deg); }
@@ -403,13 +405,20 @@ button { cursor: pointer; }
   .story-stage { top: 0; z-index: 1; height: 56svh; padding: 1rem 0; background: var(--ground); order: -1; }
   .story { display: flex; flex-direction: column; }
   .story-stage { align-self: stretch; }
-  .story-lines p { min-height: 46svh; align-items: flex-start; padding-top: 1.25rem; }
+  .story-lines p { min-height: 30svh; align-items: flex-start; padding-top: 1.25rem; }
+  .story-lines p:last-child { min-height: 20svh; }
   .story-pet { right: 0; bottom: 2%; }
   .case-result-pet { width: 130px; justify-self: start; order: -1; }
   .record > :nth-child(even) { margin-bottom: 2.5rem; }
   .quotes-grid { columns: 1; }
 }
 @media (max-width: 600px) {
+  .case-part { padding-top: 3rem; }
+  .step { padding-bottom: 3rem; }
+  .decision + .decision { margin-top: 3.5rem; }
+  .case-result { margin-top: 3.5rem; padding: 3rem 0; }
+  .play, .about, .quotes, .contact { padding-block: 3.5rem; }
+  .quotes figure { padding-bottom: 2rem; }
   .logo-svg { height: 30px; }
   .sticky li { font-size: 1.1rem; padding: .8rem .9rem .6rem; min-height: 104px; }
   .matrix-plot span { font-size: .9rem; padding: .4rem .55rem .2rem; }

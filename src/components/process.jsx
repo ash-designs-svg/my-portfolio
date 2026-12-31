@@ -41,7 +41,11 @@ export function Pins({ src, alt, ratio, pins }) {
           </button>
         ))}
       </div>
-      <p aria-live="polite"><strong>{at + 1}</strong> {pins[at].text}</p>
+      <ol className="pins-list">
+        {pins.map((p, i) => (
+          <li key={p.text} className={i === at ? 'on' : ''}><strong>{i + 1}</strong> {p.text}</li>
+        ))}
+      </ol>
     </div>
   );
 }
